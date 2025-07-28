@@ -1,14 +1,27 @@
-import { Button } from "./components/Button";
+import { Button, type Variant } from "./components/Button";
 
 export default function App() {
+  const variants: string[] = [
+    "primary",
+    "white",
+    "secondary",
+    "success",
+    "info",
+    "warning",
+    "help",
+    "danger",
+  ];
   return (
-    <div>
-      <Button size="md" variant="primary">
-        Bro UI
-      </Button>
-      <Button size="md" variant="secondary">
-        Bro UI
-      </Button>
+    <div className="bg-gray-400 p-10">
+      <h1 className="text-3xl font-bold my-5">Buttons</h1>
+      <div className="flex gap-10">
+        {variants.map((variant: string, index: number) => (
+          <Button size="md" variant={variant as Variant} key={variant + index}>
+            {variant}
+          </Button>
+        ))}
+      </div>
+      <h1 className="text-3xl font-bold my-5">Inputs</h1>
     </div>
   );
 }
