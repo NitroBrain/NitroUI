@@ -16,7 +16,12 @@ export default function App() {
       <h1 className="text-3xl font-bold my-5">Buttons</h1>
       <div className="flex gap-10">
         {variants.map((variant: string, index: number) => (
-          <Button size="md" variant={variant as Variant} key={variant + index}>
+          <Button
+            size="md"
+            variant={variant as Variant}
+            appearance={"outlined"}
+            key={variant + index}
+          >
             {variant}
           </Button>
         ))}
