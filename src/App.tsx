@@ -10,18 +10,18 @@ export default function App() {
     "warning",
     "help",
     "danger",
+    "text",
   ];
   return (
     <div className="bg-gray-400 p-10">
       <h1 className="text-3xl font-bold my-5">Buttons</h1>
-      <div className="flex gap-10">
+      <div className="flex gap-5">
         {variants.map((variant: string, index: number) => (
           <Button
             size="md"
             variant={variant as Variant}
             appearance={"filled"}
             key={variant + index}
-            loading
           >
             {variant}
           </Button>

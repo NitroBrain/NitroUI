@@ -10,7 +10,8 @@ export type Variant =
   | "info"
   | "warning"
   | "help"
-  | "danger";
+  | "danger"
+  | "text";
 
 export type Appearance = "filled" | "outlined";
 
@@ -99,6 +100,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         filled: "bg-red-500 text-white hover:bg-red-600 focus:ring-red-300",
         outlined:
           "border border-red-600 text-red-600 bg-transparent hover:bg-red-50 focus:ring-red-300",
+      },
+      text: {
+        filled:
+          "bg-transparent text-gray-800 hover:bg-gray-100 focus:ring-gray-200",
+        outlined:
+          "bg-transparent text-gray-800 hover:underline focus:ring-gray-200",
       },
     };
 
