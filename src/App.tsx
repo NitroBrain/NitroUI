@@ -19,8 +19,9 @@ export default function App() {
           <Button
             size="md"
             variant={variant as Variant}
-            appearance={"outlined"}
+            appearance={"filled"}
             key={variant + index}
+            loading
           >
             {variant}
           </Button>
