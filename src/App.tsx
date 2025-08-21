@@ -1,3 +1,4 @@
+import { Alert } from "./components/Alert/Alert";
 import { Button, type Variant } from "./components/Button";
 
 export default function App() {
@@ -27,7 +28,16 @@ export default function App() {
           </Button>
         ))}
       </div>
-      <h1 className="text-3xl font-bold my-5">Inputs</h1>
+      <h1 className="text-3xl font-bold my-5">Alert</h1>
+      <div className="flex flex-col gap-5">
+        {variants.map(variant =>
+          <Alert title="Hello" variant={variant as Variant}>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum tenetur quos recusandae dignissimos qui eos id reprehenderit harum mollitia animi, sit dolore asperiores minima ipsa laboriosam eligendi, labore vitae magni?
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Sed, odit ducimus provident iure magnam laudantium ipsam nihil. At blanditiis omnis voluptatibus velit voluptatum ducimus eligendi, aliquam, autem minus modi voluptates.
+      </Alert>
+)}
+      </div>
     </div>
   );
 }
+
