@@ -18,6 +18,7 @@ export default function App() {
     "danger",
     "text",
   ];
+  const cardVariants = ["default", "glass", "gradient", "minimal", "outlined"] as const;
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -49,24 +50,20 @@ export default function App() {
       </div>
 
       <h1 className="text-3xl font-bold my-5">Card</h1>
-      <Card
-        title="Modern UI Design"
-        description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum tenetur quos recusandae dignissimos qui eos id reprehenderit harum mollitia animi, sit dolore asperiores minima ipsa laboriosam eligendi, labore vitae magni? Lorem ipsum dolor sit, amet consectetur adipisicing elit. Sed, odit ducimus provident iure magnam laudantium ipsam nihil. At blanditiis omnis voluptatibus velit voluptatum ducimus eligendi, aliquam, autem minus modi voluptates."
-        imageUrl="https://wallpapercave.com/wp/wp2476372.png"
-        buttonLabel="Get Started"
-        onButtonClick={() => alert("Button clicked!")}
-        size="lg"
-        orientation="horizontal"
-      />
-
-      <Card
-        title="Modern UI Design"
-        description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum tenetur quos recusandae dignissimos qui eos id reprehenderit harum mollitia animi, sit dolore asperiores minima ipsa laboriosam eligendi, labore vitae magni? Lorem ipsum dolor sit, amet consectetur adipisicing elit. Sed, odit ducimus provident iure magnam laudantium ipsam nihil. At blanditiis omnis voluptatibus velit voluptatum ducimus eligendi, aliquam, autem minus modi voluptates."
-        imageUrl="https://wallpapercave.com/wp/wp2476372.png"
-        buttonLabel="Get Started"
-        onButtonClick={() => alert("Button clicked!")}
-        size="lg"
-      />
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6 min-h-screen bg-gradient-to-r from-[#2dd4bf]  to-[#1f2937]">
+        {cardVariants.map((variant) => (
+          <Card
+            key={variant}
+            title={`Variant: ${variant}`}
+            description={`This is the ${variant} style card.`}
+            variant={variant}
+            size="lg"
+            buttonLabel="View"
+            onButtonClick={() => alert(`Clicked ${variant}`)}
+            imageUrl="https://www.thewowstyle.com/wp-content/uploads/2015/01/nature-desktop-background-1691.jpg"
+          />
+        ))}
+      </div>
 
       <h1 className="text-3xl font-bold my-5">Input</h1>
       <div className="p-8 min-h-screen grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
