@@ -1,5 +1,6 @@
 import { Alert } from "./components/Alert/Alert";
 import { Button, type Variant } from "./components/Button";
+import Card from "./components/Card/Card";
 
 export default function App() {
   const variants: string[] = [
@@ -37,6 +38,25 @@ export default function App() {
       </Alert>
 )}
       </div>
+      <br /><br /><br />
+<Card
+  title="Modern UI Design"
+  description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum tenetur quos recusandae dignissimos qui eos id reprehenderit harum mollitia animi, sit dolore asperiores minima ipsa laboriosam eligendi, labore vitae magni? Lorem ipsum dolor sit, amet consectetur adipisicing elit. Sed, odit ducimus provident iure magnam laudantium ipsam nihil. At blanditiis omnis voluptatibus velit voluptatum ducimus eligendi, aliquam, autem minus modi voluptates."
+  imageUrl="https://wallpapercave.com/wp/wp2476372.png"
+  buttonLabel="Get Started"
+  onButtonClick={() => alert("Button clicked!")}
+  size="lg"
+  orientation="horizontal"
+/>
+
+<Card
+  title="Modern UI Design"
+  description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum tenetur quos recusandae dignissimos qui eos id reprehenderit harum mollitia animi, sit dolore asperiores minima ipsa laboriosam eligendi, labore vitae magni? Lorem ipsum dolor sit, amet consectetur adipisicing elit. Sed, odit ducimus provident iure magnam laudantium ipsam nihil. At blanditiis omnis voluptatibus velit voluptatum ducimus eligendi, aliquam, autem minus modi voluptates."
+  imageUrl="https://wallpapercave.com/wp/wp2476372.png"
+  buttonLabel="Get Started"
+  onButtonClick={() => alert("Button clicked!")}
+  size="lg"
+/>
     </div>
   );
 }
