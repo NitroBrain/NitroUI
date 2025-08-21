@@ -1,32 +1,24 @@
-import { Button, type Variant } from "./components/Button";
+import Carousel from "./components/Carousel/Carousel";
 
 export default function App() {
-  const variants: string[] = [
-    "primary",
-    "white",
-    "secondary",
-    "success",
-    "info",
-    "warning",
-    "help",
-    "danger",
+  const carouselItems = [
+    <img
+      key="1"
+      src="https://images.unsplash.com/photo-1755282464755-ef4e95c6bae1"
+      alt="Slide 1"
+      className="w-full h-64 object-cover"
+    />,
+    <img
+      key="3"
+      src="https://images.unsplash.com/photo-1618143336431-06143b6747e3"
+      alt="Slide 3"
+      className="w-full h-64 object-cover"
+    />
   ];
   return (
-    <div className="bg-gray-400 p-10">
-      <h1 className="text-3xl font-bold my-5">Buttons</h1>
-      <div className="flex gap-10">
-        {variants.map((variant: string, index: number) => (
-          <Button
-            size="md"
-            variant={variant as Variant}
-            appearance={"outlined"}
-            key={variant + index}
-          >
-            {variant}
-          </Button>
-        ))}
-      </div>
-      <h1 className="text-3xl font-bold my-5">Inputs</h1>
+    <div className="p-8 bg-white min-h-screen flex flex-col items-center gap-6">
+      <h2 className="text-2xl font-semibold text-gray-900">Carousel</h2>
+      <Carousel items={carouselItems} autoSlide={true} autoSlideInterval={5000} />
     </div>
   );
 }
