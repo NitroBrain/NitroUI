@@ -5,6 +5,9 @@ import Card from "./components/Card/Card";
 import Modal from "./components/Modal/Modal";
 import Input from "./components/Input/Input";
 import Carousel from "./components/Carousel/Carousel";
+import TabsDemo from "./Demos/TabsDemo";
+import AccordionDemo from "./Demos/AccordionDemo";
+import SwitchDemo from "./Demos/SwitchDemo";
 
 export default function App() {
 
@@ -166,6 +169,10 @@ export default function App() {
       <div className="p-8 bg-white min-h-screen flex flex-col items-center gap-6">
         <Carousel items={carouselItems} autoSlide={true} autoSlideInterval={5000} />
       </div>
+
+      <TabsDemo />
+      <AccordionDemo />
+      <SwitchDemo />
     </div>
   );
 }
