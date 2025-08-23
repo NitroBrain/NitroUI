@@ -1,7 +1,17 @@
 import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { AlertTriangle, CheckCircle, Circle, HelpCircle, Info, XCircle } from "lucide-react";
 
-type Variant = "primary" | "white" | "secondary" | "success" | "info" | "warning" | "help" | "danger" | "text";
+type Variant =
+  | "primary"
+  | "white"
+  | "secondary"
+  | "success"
+  | "info"
+  | "warning"
+  | "help"
+  | "danger"
+  | "text";
 
 type SelectOption = {
   id: string;
@@ -16,7 +26,7 @@ const variants: Record<Variant, { filled: string; outlined: string; icon: React.
     icon: Info,
   },
   white: {
-    filled: "bg-white text-gray-800 border border-gray-300 hover:bg-gray-100",
+    filled: "bg-gray-300 text-gray-800 border border-gray-300 hover:bg-gray-100",
     outlined: "border border-gray-500 text-gray-600 bg-transparent hover:bg-gray-50",
     icon: Circle,
   },
@@ -78,22 +88,18 @@ const Select: React.FC<SelectProps> = ({
   const handleOptionClick = (id: string) => {
     setSelectedOptionId(id);
     setIsOpen(false);
-    if (onOptionSelect) {
-      onOptionSelect(id);
-    }
+    onOptionSelect?.(id);
   };
 
   const selectedOption = options.find((option) => option.id === selectedOptionId);
   const SelectedIcon = selectedOption?.icon || variants[variant].icon;
-
-  // Extract the border color from the outlined variant
   const borderColor = variants[variant].outlined.match(/border-([\w-]+)-([\d]+)/)?.[0] || "border-gray-500";
 
   return (
     <div className={`w-full max-w-xs ${borderColor} rounded-xl ${className}`}>
       <button
         className={`w-full rounded-xl ${variants[variant].outlined} px-3 py-2 text-sm font-medium tracking-tighter flex items-center justify-between focus:outline-none`}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => setIsOpen((prev) => !prev)}
       >
         <span className="flex items-center gap-2">
           {selectedOption && SelectedIcon && <SelectedIcon className="h-4 w-4 flex-shrink-0" />}
@@ -108,33 +114,36 @@ const Select: React.FC<SelectProps> = ({
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
         </svg>
       </button>
-      {isOpen && (
-        <div
-          className={`mt-1 w-full bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 ease-in-out opacity-0 scale-y-95 ${
-            isOpen ? "opacity-100 scale-y-100" : ""
-          }`}
-        >
-          {options.map((option) => {
-            const Icon = option.icon || variants[variant].icon;
-            return (
-              <button
-                key={option.id}
-                className={`w-full text-left px-3 py-2 text-sm font-medium tracking-tighter transition-all duration-200 ease-in-out ${
-                  selectedOptionId === option.id
-                    ? variants[variant].filled
-                    : variants[variant].outlined
-                } hover:text-opacity-80 focus:outline-none`}
-                onClick={() => handleOptionClick(option.id)}
-              >
-                <div className="flex items-center gap-2">
-                  <Icon className="h-4 w-4 flex-shrink-0" />
-                  {option.label}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      )}
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, scaleY: 0.9 }}
+            animate={{ opacity: 1, scaleY: 1 }}
+            exit={{ opacity: 0, scaleY: 0.9 }}
+            transition={{ duration: 0.2 }}
+            className={`origin-top border ${borderColor} mt-1 w-full bg-white rounded-xl shadow-lg overflow-hidden`}
+          >
+            {options.map((option) => {
+              const Icon = option.icon || variants[variant].icon;
+              return (
+                <button
+                  key={option.id}
+                  className={`w-full text-left px-3 py-2 text-sm font-medium tracking-tighter transition-all duration-200 ease-in-out ${
+                    selectedOptionId === option.id ? variants[variant].filled : ""
+                  } hover:text-opacity-80`}
+                  onClick={() => handleOptionClick(option.id)}
+                >
+                  <div className="flex items-center gap-2">
+                    <Icon className="h-4 w-4 flex-shrink-0" />
+                    {option.label}
+                  </div>
+                </button>
+              );
+            })}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
