@@ -8,6 +8,7 @@ import Carousel from "./components/Carousel/Carousel";
 import TabsDemo from "./Demos/TabsDemo";
 import AccordionDemo from "./Demos/AccordionDemo";
 import SwitchDemo from "./Demos/SwitchDemo";
+import SelectDemo from "./Demos/SelectDemo";
 
 export default function App() {
 
@@ -173,6 +174,7 @@ export default function App() {
       <TabsDemo />
       <AccordionDemo />
       <SwitchDemo />
+      <SelectDemo />
     </div>
   );
 }
