@@ -12,6 +12,7 @@ import SelectDemo from "./Demos/SelectDemo";
 import SpeedDialDemo from "./Demos/SpeedDialDemo";
 import DrawerDemo from "./Demos/DrawerDemo";
 import NavbarDemo from "./Demos/NavbarDemo";
+import SidebarDemo from "./Demos/SidebarDemo";
 
 export default function App() {
 
@@ -181,6 +182,7 @@ export default function App() {
       <SpeedDialDemo /> 
       <DrawerDemo />
       <NavbarDemo />
+      <SidebarDemo />
     </div>
   );
 }
