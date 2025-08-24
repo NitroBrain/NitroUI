@@ -9,6 +9,9 @@ import TabsDemo from "./Demos/TabsDemo";
 import AccordionDemo from "./Demos/AccordionDemo";
 import SwitchDemo from "./Demos/SwitchDemo";
 import SelectDemo from "./Demos/SelectDemo";
+import SpeedDialDemo from "./Demos/SpeedDialDemo";
+import DrawerDemo from "./Demos/DrawerDemo";
+import NavbarDemo from "./Demos/NavbarDemo";
 
 export default function App() {
 
@@ -175,6 +178,9 @@ export default function App() {
       <AccordionDemo />
       <SwitchDemo />
       <SelectDemo />
+      <SpeedDialDemo /> 
+      <DrawerDemo />
+      <NavbarDemo />
     </div>
   );
 }
