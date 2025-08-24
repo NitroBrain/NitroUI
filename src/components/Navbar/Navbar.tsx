@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Menu, X, Search } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import Input from "../Input/Input";
 
 type Variant =
   | "primary"
@@ -54,12 +55,10 @@ const Navbar: React.FC<NavbarProps> = ({
   return (
     <nav className={`w-full rounded-xl shadow-sm ${variants[variant]} ${className}`}>
       <div className="flex items-center justify-between px-4 py-3">
-        {/* Logo */}
         <div className="flex items-center space-x-2">
           {logo || <span className="text-lg font-bold">Logo</span>}
         </div>
 
-        {/* Desktop Menu */}
         <div className="hidden md:flex md:space-x-6">
           {items.map((item) => (
             <a
@@ -72,10 +71,9 @@ const Navbar: React.FC<NavbarProps> = ({
           ))}
         </div>
 
-        {/* Search Bar */}
         {search && (
           <div className="hidden md:block relative">
-            <input
+            <Input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -86,10 +84,8 @@ const Navbar: React.FC<NavbarProps> = ({
           </div>
         )}
 
-        {/* User Menu */}
         {userMenu && <div className="hidden md:block">{userMenu}</div>}
 
-        {/* Mobile Menu Toggle */}
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden p-2 rounded-full hover:bg-gray-100"
@@ -98,7 +94,6 @@ const Navbar: React.FC<NavbarProps> = ({
         </button>
       </div>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
