@@ -22,7 +22,7 @@ interface NavItem {
 
 interface NavbarProps {
   variant?: Variant;
-  items: NavItem[];
+  items?: NavItem[];
   logo?: React.ReactNode;
   search?: boolean;
   userMenu?: React.ReactNode;
@@ -53,13 +53,15 @@ const Navbar: React.FC<NavbarProps> = ({
   const [searchQuery, setSearchQuery] = useState("");
 
   return (
-    <nav className={`w-full rounded-xl shadow-sm ${variants[variant]} ${className}`}>
+    <nav className={`w-full border rounded-xl ${variants[variant]} ${className}`}>
       <div className="flex items-center justify-between px-4 py-3">
-        <div className="flex items-center space-x-2">
-          {logo || <span className="text-lg font-bold">Logo</span>}
-        </div>
+        {logo && (
+          <div className="flex items-center space-x-2">
+            <span className="text-lg font-bold">{logo}</span>
+          </div>
+        )}
 
-        <div className="hidden md:flex md:space-x-6">
+        {items && <div className="hidden md:flex md:space-x-6">
           {items.map((item) => (
             <a
               key={item.id}
@@ -70,6 +72,7 @@ const Navbar: React.FC<NavbarProps> = ({
             </a>
           ))}
         </div>
+        }
 
         {search && (
           <div className="hidden md:block relative">
@@ -104,7 +107,7 @@ const Navbar: React.FC<NavbarProps> = ({
           >
             {search && (
               <div className="relative mb-2">
-                <input
+                <Input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -114,7 +117,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
               </div>
             )}
-            {items.map((item) => (
+            {items && items.map((item) => (
               <a
                 key={item.id}
                 href={item.href}
