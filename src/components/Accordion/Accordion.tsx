@@ -1,12 +1,15 @@
 import React, { useState } from "react";
-import { Info, Circle, CheckCircle, AlertTriangle, HelpCircle, XCircle, ChevronDown } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Info, Circle, CheckCircle, AlertTriangle,
+  HelpCircle, XCircle, ChevronDown
+} from "lucide-react";
 
-type Variant = "primary" | "white" | "secondary" | "success" | "info" | "warning" | "help" | "danger" | "text";
-type AccordionItem = {
-  id: string;
-  header: string;
-  content: React.ReactNode;
-};
+type Variant =
+  | "primary" | "white" | "secondary" | "success"
+  | "info" | "warning" | "help" | "danger" | "text";
+
+type AccordionItem = { id: string; header: string; content: React.ReactNode };
 
 const variants: Record<
   Variant,
@@ -89,7 +92,7 @@ const Accordion: React.FC<AccordionProps> = ({
   const toggleItem = (id: string) => {
     if (allowMultiple) {
       setOpenIds((prev) =>
-        prev.includes(id) ? prev.filter((itemId) => itemId !== id) : [...prev, id]
+        prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
       );
     } else {
       setOpenIds((prev) => (prev.includes(id) ? [] : [id]));
@@ -98,38 +101,57 @@ const Accordion: React.FC<AccordionProps> = ({
 
   return (
     <div className={`w-full max-w-2xl ${className}`}>
-      {items.map((item) => (
-        <div key={item.id} className="mb-2 last:mb-0">
-          <button
-            className={`flex items-center gap-3 w-full p-3 text-left transition-all duration-300 ease-out ${
-              openIds.includes(item.id) ? variants[variant].filled : variants[variant].outlined
-            } rounded-xl hover:bg-gradient-to-r hover:from-white/10 hover:to-transparent focus:outline-none focus:ring-2 ${
-              variants[variant].focusRing || "focus:ring-gray-200"
-            }`}
-            onClick={() => toggleItem(item.id)}
-            aria-expanded={openIds.includes(item.id)}
-            aria-controls={`accordion-content-${item.id}`}
-          >
-            <Icon className="w-4 h-4 flex-shrink-0" />
-            <span className="text-sm font-medium tracking-tighter flex-1">{item.header}</span>
-            <ChevronDown
-              className={`w-4 h-4 transition-transform duration-300 ease-out ${
-                openIds.includes(item.id) ? "rotate-180" : ""
+      {items.map((item) => {
+        const isOpen = openIds.includes(item.id);
+        return (
+          <div key={item.id} className="mb-2 last:mb-0">
+            <button
+              className={`flex items-center gap-3 w-full p-3 text-left transition-all duration-300 ease-out ${
+                isOpen ? variants[variant].filled : variants[variant].outlined
+              } rounded-xl focus:outline-none focus:ring-2 ${
+                variants[variant].focusRing || "focus:ring-gray-200"
               }`}
-            />
-          </button>
-          <div
-            id={`accordion-content-${item.id}`}
-            className={`overflow-hidden transition-all duration-500 ease-out ${
-              openIds.includes(item.id)
-                ? "max-h-96 opacity-100 translate-y-0"
-                : "max-h-0 opacity-0 translate-y-2"
-            }`}
-          >
-            <div className="p-3 pl-10 bg-white text-gray-800 text-sm tracking-tight">{item.content}</div>
+              onClick={() => toggleItem(item.id)}
+              aria-expanded={isOpen}
+              aria-controls={`accordion-content-${item.id}`}
+            >
+              <Icon className="w-4 h-4 flex-shrink-0" />
+              <span className="text-sm font-medium tracking-tighter flex-1">
+                {item.header}
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-300 ease-out ${
+                  isOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  key="content"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                  id={`accordion-content-${item.id}`}
+                  className="overflow-hidden"
+                >
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 10 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    className="p-3 pl-10 bg-white text-gray-800 text-sm tracking-tight"
+                  >
+                    {item.content}
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 };
