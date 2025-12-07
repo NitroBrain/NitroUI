@@ -4,6 +4,15 @@ import { Button, type Variant } from "./components/Button";
 import Card from "./components/Card/Card";
 import Modal from "./components/Modal/Modal";
 import Input from "./components/Input/Input";
+import Carousel from "./components/Carousel/Carousel";
+import TabsDemo from "./Demos/TabsDemo";
+import AccordionDemo from "./Demos/AccordionDemo";
+import SwitchDemo from "./Demos/SwitchDemo";
+import SelectDemo from "./Demos/SelectDemo";
+import SpeedDialDemo from "./Demos/SpeedDialDemo";
+import DrawerDemo from "./Demos/DrawerDemo";
+import NavbarDemo from "./Demos/NavbarDemo";
+import SidebarDemo from "./Demos/SidebarDemo";
 
 export default function App() {
 
@@ -19,6 +28,28 @@ export default function App() {
     "text",
   ];
   const cardVariants = ["default", "glass", "gradient", "minimal", "outlined"] as const;
+
+
+  const carouselItems = [
+    <img
+      key="1"
+      src="https://images.unsplash.com/photo-1522071820081-009f0129c71c"
+      alt="Slide 1"
+      className="w-full h-64 object-cover"
+    />,
+    <img
+      key="1"
+      src="https://images.unsplash.com/photo-1522071820081-009f0129c71c"
+      alt="Slide 1"
+      className="w-full h-64 object-cover"
+    />,
+    <img
+      key="1"
+      src="https://images.unsplash.com/photo-1522071820081-009f0129c71c"
+      alt="Slide 1"
+      className="w-full h-64 object-cover"
+    />,
+  ];
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -138,6 +169,20 @@ export default function App() {
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Possimus quisquam, expedita explicabo numquam fugit, aliquam vel, assumenda quae veritatis corporis alias? Laboriosam, nisi optio nam quos provident autem. Rerum, deleniti?
         </p>
       </Modal>
+
+      <h1 className="text-3xl font-bold my-5">Carousel</h1>
+      <div className="p-8 bg-white min-h-screen flex flex-col items-center gap-6">
+        <Carousel items={carouselItems} autoSlide={true} autoSlideInterval={5000} />
+      </div>
+
+      <TabsDemo />
+      <AccordionDemo />
+      <SwitchDemo />
+      <SelectDemo />
+      <SpeedDialDemo /> 
+      <DrawerDemo />
+      <NavbarDemo />
+      <SidebarDemo />
     </div>
   );
 }
