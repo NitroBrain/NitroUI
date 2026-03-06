@@ -1,18 +1,8 @@
 import React, { useState } from "react";
 import { Menu, X, Search } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import Input from "../Input/Input";
-
-type Variant =
-  | "primary"
-  | "white"
-  | "secondary"
-  | "success"
-  | "info"
-  | "warning"
-  | "help"
-  | "danger"
-  | "text";
+import clsx from "clsx";
+import { type Variant } from "../theme";
 
 interface NavItem {
   id: string;
@@ -22,51 +12,123 @@ interface NavItem {
 
 interface NavbarProps {
   variant?: Variant;
+  surface?: "glass" | "solid" | "muted";
+  rounded?: "none" | "lg" | "xl" | "2xl";
+  sticky?: boolean;
+  centerItems?: boolean;
   items?: NavItem[];
+  activeItemId?: string;
+  onItemClick?: (item: NavItem) => void;
   logo?: React.ReactNode;
+  startSlot?: React.ReactNode;
+  endSlot?: React.ReactNode;
   search?: boolean;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
+  searchPlaceholder?: string;
+  showMobileToggle?: boolean;
+  containerClassName?: string;
+  itemClassName?: string;
+  activeItemClassName?: string;
+  mobileMenuClassName?: string;
+  mobileItemClassName?: string;
+  searchClassName?: string;
   userMenu?: React.ReactNode;
   className?: string;
 }
 
-const variants: Record<Variant, string> = {
-  primary: "bg-white text-gray-800",
-  white: "bg-white text-gray-800",
-  secondary: "bg-slate-500 text-white",
-  success: "bg-green-500 text-white",
-  info: "bg-blue-500 text-white",
-  warning: "bg-yellow-500 text-white",
-  help: "bg-purple-500 text-white",
-  danger: "bg-red-500 text-white",
-  text: "bg-transparent text-gray-800",
+const activeItemStyles: Record<Variant, string> = {
+  primary: "text-slate-900 border-slate-900",
+  white: "text-slate-900 border-slate-900",
+  secondary: "text-slate-900 border-slate-700",
+  success: "text-emerald-800 border-emerald-600",
+  info: "text-sky-800 border-sky-600",
+  warning: "text-amber-900 border-amber-500",
+  help: "text-violet-800 border-violet-600",
+  danger: "text-rose-800 border-rose-600",
+  text: "text-slate-900 border-slate-700",
 };
 
 const Navbar: React.FC<NavbarProps> = ({
   variant = "primary",
+  surface = "glass",
+  rounded = "none",
+  sticky = false,
+  centerItems = false,
   items,
+  activeItemId,
+  onItemClick,
   logo,
+  startSlot,
+  endSlot,
   search = false,
+  searchValue,
+  onSearchChange,
+  searchPlaceholder = "Search...",
+  showMobileToggle = true,
+  containerClassName = "",
+  itemClassName = "",
+  activeItemClassName = "",
+  mobileMenuClassName = "",
+  mobileItemClassName = "",
+  searchClassName = "",
   userMenu,
   className = "",
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [internalSearchQuery, setInternalSearchQuery] = useState("");
+  const resolvedSearchQuery = searchValue ?? internalSearchQuery;
+
+  const handleSearchChange = (value: string) => {
+    onSearchChange?.(value);
+    if (searchValue === undefined) {
+      setInternalSearchQuery(value);
+    }
+  };
+
+  const surfaceStyles: Record<NonNullable<NavbarProps["surface"]>, string> = {
+    glass: "border-b border-slate-200/70 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/65",
+    solid: "border-b border-slate-200/70 bg-white",
+    muted: "border-b border-slate-200/60 bg-slate-50/90",
+  };
+
+  const roundedStyles: Record<NonNullable<NavbarProps["rounded"]>, string> = {
+    none: "rounded-none",
+    lg: "rounded-lg",
+    xl: "rounded-xl",
+    "2xl": "rounded-2xl",
+  };
 
   return (
-    <nav className={`w-full border rounded-xl ${variants[variant]} ${className}`}>
-      <div className="flex items-center justify-between px-4 py-3">
+    <nav
+      className={clsx(
+        "w-full",
+        roundedStyles[rounded],
+        surfaceStyles[surface],
+        sticky && "sticky top-0 z-40",
+        className
+      )}
+    >
+      <div className={clsx("flex items-center justify-between gap-3 px-4 py-3", containerClassName)}>
         {logo && (
-          <div className="flex items-center space-x-2">
-            <span className="text-lg font-bold">{logo}</span>
+          <div className="flex min-w-0 items-center">
+            <span className="truncate text-base font-semibold tracking-tight text-slate-900">{logo}</span>
           </div>
         )}
 
-        {items && <div className="hidden md:flex md:space-x-6">
+        {startSlot}
+
+        {items && <div className={clsx("hidden md:flex md:items-center md:gap-2", centerItems && "md:mx-auto")}>
           {items.map((item) => (
             <a
               key={item.id}
               href={item.href}
-              className="hover:text-blue-500 transition-colors"
+              onClick={() => onItemClick?.(item)}
+              className={clsx(
+                "border-b-2 border-transparent px-2 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors ui-focus-ring ui-interactive ui-press",
+                itemClassName,
+                activeItemId === item.id && clsx(activeItemStyles[variant], activeItemClassName)
+              )}
             >
               {item.label}
             </a>
@@ -75,61 +137,64 @@ const Navbar: React.FC<NavbarProps> = ({
         }
 
         {search && (
-          <div className="hidden md:block relative">
+          <div className={clsx("hidden md:block relative min-w-[220px] lg:min-w-[280px]", searchClassName)}>
             <Input
               type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search..."
-              className="px-3 py-1 rounded-full border border-gray-300 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
+              value={resolvedSearchQuery}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              placeholder={searchPlaceholder}
+              className="w-full px-3 py-2 rounded-xl text-sm pr-9"
             />
-            <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Search className="pointer-events-none absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400" />
           </div>
         )}
 
         {userMenu && <div className="hidden md:block">{userMenu}</div>}
+        {endSlot}
 
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 rounded-full hover:bg-gray-100"
-        >
-          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        {showMobileToggle && (
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            className="md:hidden p-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 ui-focus-ring ui-interactive ui-press"
+            aria-label={isOpen ? "Close navigation" : "Open navigation"}
+          >
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        )}
       </div>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="md:hidden px-4 pb-4 space-y-3"
-          >
-            {search && (
-              <div className="relative mb-2">
-                <Input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search..."
-                  className="w-full px-3 py-1 rounded-full border border-gray-300 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
-                />
-                <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-              </div>
-            )}
-            {items && items.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                className="block text-sm hover:text-blue-500 transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
-            {userMenu && <div className="pt-2">{userMenu}</div>}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {isOpen && showMobileToggle && (
+        <div className={clsx("md:hidden border-t border-slate-200/80 px-4 pb-4 pt-3 space-y-3 bg-white/70", mobileMenuClassName)}>
+          {search && (
+            <div className="relative mb-2">
+              <Input
+                type="text"
+                value={resolvedSearchQuery}
+                onChange={(e) => handleSearchChange(e.target.value)}
+                placeholder={searchPlaceholder}
+                className="w-full px-3 py-2 rounded-xl text-sm pr-9"
+              />
+              <Search className="pointer-events-none absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400" />
+            </div>
+          )}
+          {items?.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              onClick={() => onItemClick?.(item)}
+              className={clsx(
+                "block border-b border-slate-100 px-0 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors ui-focus-ring ui-interactive ui-press last:border-b-0",
+                mobileItemClassName,
+                activeItemId === item.id && clsx("border-slate-300", activeItemStyles[variant], activeItemClassName)
+              )}
+            >
+              {item.label}
+            </a>
+          ))}
+          {userMenu && <div className="pt-2">{userMenu}</div>}
+        </div>
+      )}
     </nav>
   );
 };
