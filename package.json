@@ -1,8 +1,16 @@
 {
-  "name": "@webbro-software/bro-ui",
+  "name": "@nitrobrain/nitro-ui",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "Modern minimal React UI component library by NitroBrain.",
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "design-system",
+    "tailwind"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
