@@ -1,13 +1,9 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   Info, Circle, CheckCircle, AlertTriangle,
   HelpCircle, XCircle, ChevronDown
 } from "lucide-react";
-
-type Variant =
-  | "primary" | "white" | "secondary" | "success"
-  | "info" | "warning" | "help" | "danger" | "text";
+import { modernVariantStyles, type Variant } from "../theme";
 
 type AccordionItem = { id: string; header: string; content: React.ReactNode };
 
@@ -16,58 +12,49 @@ const variants: Record<
   { filled: string; outlined: string; icon: React.ElementType; focusRing: string }
 > = {
   primary: {
-    filled: "bg-blue-800 text-white border border-blue-900 hover:bg-blue-900",
-    outlined: "border border-blue-700 text-blue-700 bg-transparent hover:bg-blue-50",
+    ...modernVariantStyles.primary,
     icon: Info,
-    focusRing: "focus:ring-blue-300",
+    focusRing: "focus:ring-slate-200",
   },
   white: {
-    filled: "bg-white text-gray-800 border border-gray-300 hover:bg-gray-100",
-    outlined: "border border-gray-500 text-gray-600 bg-transparent hover:bg-gray-50",
+    ...modernVariantStyles.white,
     icon: Circle,
-    focusRing: "focus:ring-gray-300",
+    focusRing: "focus:ring-slate-200",
   },
   secondary: {
-    filled: "bg-slate-500 text-white border border-slate-600 hover:bg-slate-600",
-    outlined: "border border-slate-600 text-slate-600 bg-transparent hover:bg-slate-50",
+    ...modernVariantStyles.secondary,
     icon: Circle,
-    focusRing: "focus:ring-slate-300",
+    focusRing: "focus:ring-slate-200",
   },
   success: {
-    filled: "bg-green-500 text-white border border-green-600 hover:bg-green-600",
-    outlined: "border border-green-700 text-green-700 bg-transparent hover:bg-blue-50",
+    ...modernVariantStyles.success,
     icon: CheckCircle,
-    focusRing: "focus:ring-green-300",
+    focusRing: "focus:ring-emerald-200",
   },
   info: {
-    filled: "bg-blue-500 text-white border border-blue-600 hover:bg-blue-600",
-    outlined: "border border-blue-600 text-blue-600 bg-transparent hover:bg-blue-50",
+    ...modernVariantStyles.info,
     icon: Info,
-    focusRing: "focus:ring-blue-300",
+    focusRing: "focus:ring-sky-200",
   },
   warning: {
-    filled: "bg-yellow-500 text-white border border-yellow-600 hover:bg-yellow-600",
-    outlined: "border border-yellow-700 text-yellow-700 bg-transparent hover:bg-blue-50",
+    ...modernVariantStyles.warning,
     icon: AlertTriangle,
-    focusRing: "focus:ring-yellow-300",
+    focusRing: "focus:ring-amber-200",
   },
   help: {
-    filled: "bg-purple-500 text-white border border-purple-600 hover:bg-purple-600",
-    outlined: "border border-purple-700 text-purple-700 bg-transparent hover:bg-blue-50",
+    ...modernVariantStyles.help,
     icon: HelpCircle,
-    focusRing: "focus:ring-purple-300",
+    focusRing: "focus:ring-violet-200",
   },
   danger: {
-    filled: "bg-red-500 text-white border border-red-600 hover:bg-red-600",
-    outlined: "border border-red-700 text-red-700 bg-transparent hover:bg-blue-50",
+    ...modernVariantStyles.danger,
     icon: XCircle,
-    focusRing: "focus:ring-red-300",
+    focusRing: "focus:ring-rose-200",
   },
   text: {
-    filled: "bg-transparent text-gray-800 border border-gray-300 hover:bg-gray-100",
-    outlined: "bg-transparent text-gray-800 hover:underline",
+    ...modernVariantStyles.text,
     icon: Info,
-    focusRing: "focus:ring-gray-200",
+    focusRing: "focus:ring-slate-200",
   },
 };
 
@@ -89,15 +76,17 @@ const Accordion: React.FC<AccordionProps> = ({
   const [openIds, setOpenIds] = useState<string[]>(defaultOpenIds);
   const Icon = variants[variant].icon;
 
-  const toggleItem = (id: string) => {
-    if (allowMultiple) {
-      setOpenIds((prev) =>
-        prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
-      );
-    } else {
-      setOpenIds((prev) => (prev.includes(id) ? [] : [id]));
-    }
+  const toggleMultiple = (id: string) => {
+    setOpenIds((prev) =>
+      prev.includes(id) ? prev.filter((itemId) => itemId !== id) : [...prev, id]
+    );
   };
+
+  const toggleSingle = (id: string) => {
+    setOpenIds((prev) => (prev.includes(id) ? [] : [id]));
+  };
+
+  const toggleItem = allowMultiple ? toggleMultiple : toggleSingle;
 
   return (
     <div className={`w-full max-w-2xl ${className}`}>
@@ -108,15 +97,15 @@ const Accordion: React.FC<AccordionProps> = ({
             <button
               className={`flex items-center gap-3 w-full p-3 text-left transition-all duration-300 ease-out ${
                 isOpen ? variants[variant].filled : variants[variant].outlined
-              } rounded-xl focus:outline-none focus:ring-2 ${
-                variants[variant].focusRing || "focus:ring-gray-200"
+              } rounded-xl ui-focus-ring ui-hover-lift ui-press ${
+                variants[variant].focusRing || "focus:ring-slate-200"
               }`}
               onClick={() => toggleItem(item.id)}
               aria-expanded={isOpen}
               aria-controls={`accordion-content-${item.id}`}
             >
               <Icon className="w-4 h-4 flex-shrink-0" />
-              <span className="text-sm font-medium tracking-tighter flex-1">
+              <span className="text-sm font-medium tracking-tight flex-1">
                 {item.header}
               </span>
               <ChevronDown
@@ -126,29 +115,18 @@ const Accordion: React.FC<AccordionProps> = ({
               />
             </button>
 
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  key="content"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                  id={`accordion-content-${item.id}`}
-                  className="overflow-hidden"
-                >
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                    className="p-3 pl-10 bg-white text-gray-800 text-sm tracking-tight"
-                  >
-                    {item.content}
-                  </motion.div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <div
+              id={`accordion-content-${item.id}`}
+              className={`grid overflow-hidden transition-all duration-300 ease-in-out ${
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="p-3 pl-10 bg-white text-slate-700 text-sm tracking-tight rounded-b-xl border border-t-0 border-slate-200">
+                  {item.content}
+                </div>
+              </div>
+            </div>
           </div>
         );
       })}
