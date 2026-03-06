@@ -37,17 +37,41 @@ const Carousel: React.FC<CarouselProps> = ({
     setCurrentIndex(index);
   };
 
+  const resolveNodeKey = (item: React.ReactNode, prefix: string) => {
+    if (React.isValidElement(item) && item.key != null) {
+      return `${prefix}-${String(item.key)}`;
+    }
+
+    if (typeof item === "string" || typeof item === "number") {
+      return `${prefix}-${item}`;
+    }
+
+    if (typeof item === "boolean") {
+      return `${prefix}-${item ? "true" : "false"}`;
+    }
+
+    if (item == null) {
+      return `${prefix}-empty`;
+    }
+
+    if (Array.isArray(item)) {
+      return `${prefix}-array-${item.length}`;
+    }
+
+    return `${prefix}-node`;
+  };
+
   if (!items || items.length === 0) return null;
 
   return (
-    <div className={`relative w-full max-w-3xl mx-auto bg-white rounded-xl overflow-hidden ${className}`}>
+    <div className={`relative w-full max-w-3xl mx-auto ui-surface overflow-hidden ${className}`}>
       <div
         className="flex transition-transform duration-500 ease-in-out"
         style={{ transform: `translateX(-${currentIndex * 100}%)` }}
       >
-        {items.map((item, index) => (
+        {items.map((item) => (
           <div
-            key={index}
+            key={resolveNodeKey(item, "slide")}
             className="w-full flex-shrink-0"
           >
             {item}
@@ -58,11 +82,11 @@ const Carousel: React.FC<CarouselProps> = ({
         <>
           <button
             onClick={goToPrevious}
-            className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-md focus:outline-none"
+            className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2 shadow-sm border border-slate-200 ui-focus-ring ui-interactive ui-hover-lift ui-press"
             aria-label="Previous slide"
           >
             <svg
-              className="w-5 h-5 text-gray-700"
+              className="w-5 h-5 text-slate-700"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -78,11 +102,11 @@ const Carousel: React.FC<CarouselProps> = ({
           </button>
           <button
             onClick={goToNext}
-            className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-md focus:outline-none"
+            className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2 shadow-sm border border-slate-200 ui-focus-ring ui-interactive ui-hover-lift ui-press"
             aria-label="Next slide"
           >
             <svg
-              className="w-5 h-5 text-gray-700"
+              className="w-5 h-5 text-slate-700"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -97,13 +121,13 @@ const Carousel: React.FC<CarouselProps> = ({
             </svg>
           </button>
           <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
-            {items.map((_, index) => (
+            {items.map((item, index) => (
               <button
-                key={index}
+                key={resolveNodeKey(item, "dot")}
                 onClick={() => goToIndex(index)}
                 className={`w-2 h-2 rounded-full ${
-                  currentIndex === index ? "bg-indigo-600" : "bg-gray-300"
-                }`}
+                  currentIndex === index ? "bg-slate-900" : "bg-slate-300"
+                } ui-focus-ring ui-interactive ui-press`}
                 aria-label={`Go to slide ${index + 1}`}
               />
             ))}
