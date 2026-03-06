@@ -1,51 +1,23 @@
 import React from "react";
-import { Info, Circle, CheckCircle, AlertTriangle, HelpCircle, XCircle } from "lucide-react";
-import { modernVariantStyles, type Variant } from "../theme";
+import { type Variant } from "../theme";
 
 type Size = "sm" | "md" | "lg";
-const variants: Record<Variant, { filled: string; outlined: string; icon: React.ElementType }> = {
-  primary: {
-    ...modernVariantStyles.primary,
-    icon: Info,
-  },
-  white: {
-    ...modernVariantStyles.white,
-    icon: Circle,
-  },
-  secondary: {
-    ...modernVariantStyles.secondary,
-    icon: Circle,
-  },
-  success: {
-    ...modernVariantStyles.success,
-    icon: CheckCircle,
-  },
-  info: {
-    ...modernVariantStyles.info,
-    icon: Info,
-  },
-  warning: {
-    ...modernVariantStyles.warning,
-    icon: AlertTriangle,
-  },
-  help: {
-    ...modernVariantStyles.help,
-    icon: HelpCircle,
-  },
-  danger: {
-    ...modernVariantStyles.danger,
-    icon: XCircle,
-  },
-  text: {
-    ...modernVariantStyles.text,
-    icon: Info,
-  },
+const variants: Record<Variant, string> = {
+  primary: "border-slate-900 bg-slate-900",
+  white: "border-slate-300 bg-white",
+  secondary: "border-slate-700 bg-slate-700",
+  success: "border-emerald-600 bg-emerald-600",
+  info: "border-sky-600 bg-sky-600",
+  warning: "border-amber-500 bg-amber-500",
+  help: "border-violet-600 bg-violet-600",
+  danger: "border-rose-600 bg-rose-600",
+  text: "border-slate-700 bg-slate-700",
 };
 
 const sizeStyles: Record<Size, string> = {
-  sm: "w-9 h-5",
-  md: "w-11 h-6",
-  lg: "w-14 h-7",
+  sm: "h-5 w-9",
+  md: "h-6 w-11",
+  lg: "h-7 w-14",
 };
 
 const knobSizeStyles: Record<Size, string> = {
@@ -54,7 +26,6 @@ const knobSizeStyles: Record<Size, string> = {
   lg: "w-6 h-6",
 };
 
-// Fixed translation classes
 const translateChecked: Record<Size, string> = {
   sm: "translate-x-4",
   md: "translate-x-5",
@@ -82,42 +53,36 @@ const Switch: React.FC<SwitchProps> = ({
   className = "",
   id,
 }) => {
-  const Icon = variants[variant].icon;
-
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2.5">
       {label && (
-        <label htmlFor={id} className="text-sm font-medium text-slate-700 tracking-tight">
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => onChange(!checked)}
+          className={`text-sm font-medium tracking-tight ${disabled ? "text-slate-400" : "text-slate-700 hover:text-slate-900"}`}
+        >
           {label}
-        </label>
+        </button>
       )}
       <button
         type="button"
-        className={`relative inline-flex items-center rounded-full transition-all duration-300 shadow-sm ui-focus-ring ui-interactive ui-hover-lift ui-press ${
+        id={id}
+        role="switch"
+        aria-checked={checked}
+        aria-label={label ?? "Switch"}
+        className={`relative inline-flex shrink-0 items-center rounded-full border p-0.5 transition-colors duration-200 ui-focus-ring ui-interactive ui-press ${
           sizeStyles[size]
-        } ${checked ? variants[variant].filled : "border border-slate-300 bg-white text-slate-500"} ${
+        } ${checked ? variants[variant] : "border-slate-300 bg-white"} ${
           disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer"
-        } ${disabled ? "transform-none shadow-sm" : ""} ${className}`}
-        aria-pressed={checked}
+        } ${disabled ? "transform-none" : ""} ${className}`}
         disabled={disabled}
         onClick={() => !disabled && onChange(!checked)}
       >
         <span
-          className={`inline-block rounded-full bg-white shadow-sm transition-transform duration-300 ease-out transform ${
+          className={`absolute left-0.5 top-1/2 inline-flex -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm transition-transform duration-200 ease-out transform ${
             knobSizeStyles[size]
-          } ${checked ? translateChecked[size] : "translate-x-0.5"} flex items-center justify-center`}
-        >
-          <Icon className={`w-3 h-3 ${checked ? "text-slate-800" : "text-slate-400"}`} />
-        </span>
-        <input
-          type="checkbox"
-          checked={checked}
-          onChange={(e) => onChange(e.target.checked)}
-          disabled={disabled}
-          id={id}
-          className="sr-only"
-          aria-hidden="true"
-          tabIndex={-1}
+          } ${checked ? translateChecked[size] : "translate-x-0"}`}
         />
       </button>
     </div>
