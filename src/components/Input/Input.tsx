@@ -21,15 +21,15 @@ interface InputProps {
 }
 
 const variantStyles: Record<Variant, string> = {
-  default: "bg-white border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
-  outlined: "bg-white border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
-  filled: "bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
+  default: "ui-control ui-focus-ring ui-interactive focus:border-slate-300 focus:shadow-sm",
+  outlined: "ui-control ui-focus-ring ui-interactive focus:border-slate-300 focus:shadow-sm",
+  filled: "rounded-xl border border-slate-200 bg-slate-50 text-slate-900 ui-focus-ring ui-interactive focus:border-slate-300 focus:shadow-sm",
 };
 
 const sizeStyles: Record<Size, string> = {
   sm: "px-3 py-1.5 text-sm",
-  md: "px-4 py-2 text-base",
-  lg: "px-5 py-3 text-lg",
+  md: "px-4 py-2 text-sm",
+  lg: "px-5 py-2.5 text-base",
 };
 
 const Input: React.FC<InputProps> = ({
@@ -51,6 +51,10 @@ const Input: React.FC<InputProps> = ({
 
   const isPassword = type === "password";
   const isSearch = type === "search";
+  let resolvedInputType = type;
+  if (isPassword) {
+    resolvedInputType = showPassword ? "text" : "password";
+  }
 
   const handleClear = () => {
     if (onChange) {
@@ -63,33 +67,33 @@ const Input: React.FC<InputProps> = ({
       {label && (
         <label
           htmlFor={id}
-          className="mb-1 text-sm font-medium text-gray-900"
+          className="mb-1 text-sm font-medium text-slate-700"
         >
           {label}
         </label>
       )}
       <div className="relative flex items-center">
         {isSearch && (
-          <Search className="absolute left-3 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-3 h-4 w-4 text-slate-400" />
         )}
 
         <input
-          type={isPassword && !showPassword ? "password" : isPassword && showPassword ? "text" : type}
+          type={resolvedInputType}
           id={id}
           value={value}
           onChange={onChange}
           placeholder={placeholder}
           disabled={disabled}
-          className={`w-full appearance-none transition-all duration-200 outline-none rounded-lg ${variantStyles[variant]} ${sizeStyles[size]} ${error ? "border-red-500 focus:ring-red-500" : ""
+          className={`w-full appearance-none ${variantStyles[variant]} ${sizeStyles[size]} ${error ? "border-rose-500 focus:ring-rose-200" : ""
             } ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${isSearch ? "pl-10" : ""
-            } text-gray-900 placeholder-gray-400 ${className}`}
+            } placeholder-slate-400 ${className}`}
         />
 
         {isPassword && value && (
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 text-gray-500 hover:text-gray-700"
+            className="absolute right-3 text-slate-500 hover:text-slate-700 ui-focus-ring ui-press"
           >
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -99,7 +103,7 @@ const Input: React.FC<InputProps> = ({
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-3 text-gray-400 hover:text-gray-600"
+            className="absolute right-3 text-slate-400 hover:text-slate-600 ui-focus-ring ui-press"
           >
             <X className="h-4 w-4" />
           </button>
@@ -107,7 +111,7 @@ const Input: React.FC<InputProps> = ({
       </div>
 
       {error && errorMessage && (
-        <p className="mt-1 text-sm text-red-500">{errorMessage}</p>
+        <p className="mt-1 text-sm text-rose-600">{errorMessage}</p>
       )}
     </div>
   );
