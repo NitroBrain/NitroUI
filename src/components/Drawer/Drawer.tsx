@@ -1,63 +1,44 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft } from "lucide-react";
-
-type Variant =
-  | "primary"
-  | "white"
-  | "secondary"
-  | "success"
-  | "info"
-  | "warning"
-  | "help"
-  | "danger"
-  | "text";
+import { modernVariantStyles, type Variant } from "../theme";
 
 type Direction = "left" | "right" | "top" | "bottom";
 
 const variants: Record<Variant, { filled: string; outlined: string; icon: React.ElementType }> = {
   primary: {
-    filled: "bg-blue-800 text-white hover:bg-blue-900",
-    outlined: "text-blue-700 bg-white hover:bg-blue-50 shadow-md",
+    ...modernVariantStyles.primary,
     icon: ChevronLeft,
   },
   white: {
-    filled: "bg-white text-gray-800 hover:bg-gray-100",
-    outlined: "text-gray-600 bg-white hover:bg-gray-50 shadow-md",
+    ...modernVariantStyles.white,
     icon: ChevronLeft,
   },
   secondary: {
-    filled: "bg-slate-500 text-white hover:bg-slate-600",
-    outlined: "text-slate-600 bg-white hover:bg-slate-50 shadow-md",
+    ...modernVariantStyles.secondary,
     icon: ChevronLeft,
   },
   success: {
-    filled: "bg-green-500 text-white hover:bg-green-600",
-    outlined: "text-green-700 bg-white hover:bg-green-50 shadow-md",
+    ...modernVariantStyles.success,
     icon: ChevronLeft,
   },
   info: {
-    filled: "bg-blue-500 text-white hover:bg-blue-600",
-    outlined: "text-blue-600 bg-white hover:bg-blue-50 shadow-md",
+    ...modernVariantStyles.info,
     icon: ChevronLeft,
   },
   warning: {
-    filled: "bg-yellow-500 text-white hover:bg-yellow-600",
-    outlined: "text-yellow-700 bg-white hover:bg-yellow-50 shadow-md",
+    ...modernVariantStyles.warning,
     icon: ChevronLeft,
   },
   help: {
-    filled: "bg-purple-500 text-white hover:bg-purple-600",
-    outlined: "text-purple-700 bg-white hover:bg-purple-50 shadow-md",
+    ...modernVariantStyles.help,
     icon: ChevronLeft,
   },
   danger: {
-    filled: "bg-red-500 text-white hover:bg-red-600",
-    outlined: "text-red-700 bg-white hover:bg-red-50 shadow-md",
+    ...modernVariantStyles.danger,
     icon: ChevronLeft,
   },
   text: {
-    filled: "bg-transparent text-gray-800 hover:bg-gray-100",
-    outlined: "bg-transparent text-gray-800 hover:underline",
+    ...modernVariantStyles.text,
     icon: ChevronLeft,
   },
 };
@@ -114,14 +95,6 @@ const Drawer: React.FC<DrawerProps> = ({
           bottom: 0,
           left: 0,
         };
-      default:
-        return {
-          transform: isOpen ? "translateX(0)" : "translateX(-100%)",
-          width: "300px",
-          height: "100vh",
-          top: 0,
-          left: 0,
-        };
     }
   };
 
@@ -140,11 +113,11 @@ const Drawer: React.FC<DrawerProps> = ({
   return (
     <div className={`relative ${className}`}>
       <div
-        className={`fixed inset-0 bg-gray-900/50 transition-opacity duration-300 z-30 ${isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        className={`fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] transition-opacity duration-300 z-30 ${isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
           }`}
       />
       <button
-        className={`w-12 h-12 rounded-full ${variants[variant].filled} flex items-center justify-center focus:outline-none transition-all duration-300 z-50`}
+        className={`w-12 h-12 rounded-full ${variants[variant].filled} flex items-center justify-center ui-focus-ring ui-interactive ui-hover-lift ui-press z-50`}
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={ariaLabel}
         aria-expanded={isOpen}
@@ -155,7 +128,7 @@ const Drawer: React.FC<DrawerProps> = ({
       <div
         ref={drawerRef}
         id="drawer-panel"
-        className="fixed bg-white shadow-lg p-4 overflow-y-auto transition-all duration-300 z-40"
+        className="fixed bg-white border border-slate-200 shadow-xl shadow-slate-900/10 p-4 overflow-y-auto transition-all duration-300 z-40"
         style={getDirectionStyles()}
       >
         {children}
