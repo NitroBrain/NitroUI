@@ -1,5 +1,4 @@
 import React, { useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
 type Size = "sm" | "md" | "lg";
 
@@ -35,63 +34,49 @@ const Modal: React.FC<ModalProps> = ({
       }
     };
     if (isOpen) {
-      window.addEventListener("keydown", handleEsc);
+      globalThis.addEventListener("keydown", handleEsc);
     }
     return () => {
-      window.removeEventListener("keydown", handleEsc);
+      globalThis.removeEventListener("keydown", handleEsc);
     };
   }, [isOpen, onClose]);
 
+  if (!isOpen) return null;
+
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-black/50"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-        >
-          <motion.div
-            className={`bg-white rounded-xl shadow-xl ${sizeStyles[size]} ${className}`}
-            initial={{ opacity: 0, scale: 0.9, y: -50 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: -50 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-          >
-            {title && (
-              <div className="flex justify-between items-center p-4 border-b border-gray-200">
-                <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
-                <button
-                  onClick={onClose}
-                  className="text-gray-500 hover:text-gray-700 focus:outline-none"
-                  aria-label="Close modal"
-                >
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  </svg>
-                </button>
-              </div>
-            )}
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-slate-900/40 backdrop-blur-[2px] transition-opacity duration-200">
+      <div className={`ui-surface rounded-2xl shadow-xl shadow-slate-900/10 ${sizeStyles[size]} ${className}`}>
+        {title && (
+          <div className="flex justify-between items-center p-4 border-b border-slate-200">
+            <h3 className="text-lg font-semibold text-slate-900 tracking-tight">{title}</h3>
+            <button
+              onClick={onClose}
+              className="text-slate-500 hover:text-slate-700 ui-focus-ring ui-interactive ui-press"
+              aria-label="Close modal"
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        )}
 
-            <div className="p-6">{children}</div>
+        <div className="p-6">{children}</div>
 
-            {footer && <div className="p-4 border-t border-gray-200">{footer}</div>}
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        {footer && <div className="p-4 border-t border-slate-200">{footer}</div>}
+      </div>
+    </div>
   );
 };
 
