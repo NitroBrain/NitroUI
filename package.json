@@ -1,9 +1,27 @@
 {
-  "name": "@nitrobrain/nitro-ui",
-  "private": true,
+  "name": "@nitrobrain/ui",
   "version": "1.0.0",
   "type": "module",
   "description": "Modern minimal React UI component library by NitroBrain.",
+  "license": "MIT",
+  "author": "NitroBrain",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NitroBrain/NitroUI"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "keywords": [
     "react",
     "ui",
