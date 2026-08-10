@@ -24,7 +24,7 @@ import { Select } from "@nitrobrain/ui";
 
 ## API overview
 
-- `options`: list of option items with labels and values
+- `options`: list of option items with `id`, `label`, and optional `icon`
 - `defaultOptionId`: initial selected option
 - `onOptionSelect`: selection handler
 - `variant`: visual treatment token
@@ -52,7 +52,7 @@ import { Select } from "@nitrobrain/ui";
 ### Basic select
 
 ```tsx
-<Select options={[{ label: "Basic", value: "basic" }, { label: "Pro", value: "pro" }]} />
+<Select options={[{ id: "basic", label: "Basic" }, { id: "pro", label: "Pro" }]} />
 ```
 
 ### Controlled selection
