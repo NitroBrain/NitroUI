@@ -24,7 +24,7 @@ import { Modal } from "@nitrobrain/ui";
 
 ## API overview
 
-- `open`: controls whether the modal is visible
+- `isOpen`: controls whether the modal is visible
 - `onClose`: close handler
 - `title`: header text
 - `children`: modal body content
@@ -54,14 +54,17 @@ import { Modal } from "@nitrobrain/ui";
 ### Confirmation modal
 
 ```tsx
-<Modal open={true} title="Delete item">This action cannot be undone.</Modal>
+<Modal isOpen={true} onClose={() => setOpen(false)} title="Delete item">
+	This action cannot be undone.
+</Modal>
 ```
 
 ### Modal with footer actions
 
 ```tsx
 <Modal
-	open
+	isOpen
+	onClose={() => setOpen(false)}
 	title="Publish changes"
 	footer={<Button>Publish</Button>}
 >
