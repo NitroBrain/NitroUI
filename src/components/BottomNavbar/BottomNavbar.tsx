@@ -96,7 +96,7 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
       setInternalValue(item.id);
     }
 
-    if (item.href) {
+    if (item.href && typeof window !== "undefined") {
       globalThis.location.assign(item.href);
     }
   };
