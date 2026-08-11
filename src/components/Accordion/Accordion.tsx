@@ -63,29 +63,6 @@ const Accordion: React.FC<AccordionProps> = ({
                 </div>
               </div>
             </div>
-            {/* <div
-              className={`
-    grid overflow-hidden
-    transition-[grid-template-rows,opacity]
-    duration-300
-    rounded-b-xl border border-t-0 border-slate-200
-    ease-[cubic-bezier(0.22,1,0.36,1)]
-    ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}
-  `}
-            >
-              <div className="min-h-0 overflow-hidden">
-                <div
-                  className={`
-        p-3 pl-10
-        transition-transform duration-300
-        ease-[cubic-bezier(0.22,1,0.36,1)]
-        ${isOpen ? "translate-y-0" : "-translate-y-1"}
-      `}
-                >
-                  {item.content}
-                </div>
-              </div>
-            </div> */}
           </div>
         );
       })}
