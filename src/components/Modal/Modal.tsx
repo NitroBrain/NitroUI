@@ -33,22 +33,30 @@ const Modal: React.FC<ModalProps> = ({
         onClose();
       }
     };
+    if (typeof document === "undefined") {
+      return;
+    }
     if (isOpen) {
-      globalThis.addEventListener("keydown", handleEsc);
+      document.addEventListener("keydown", handleEsc);
     }
     return () => {
-      globalThis.removeEventListener("keydown", handleEsc);
+      document.removeEventListener("keydown", handleEsc);
     };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-slate-900/40 backdrop-blur-[2px] transition-opacity duration-200">
-      <div className={`ui-surface rounded-2xl shadow-xl shadow-slate-900/10 ${sizeStyles[size]} ${className}`}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-slate-900/40 backdrop-blur-[2px] transition-opacity duration-200" role="presentation">
+      <div
+        className={`ui-surface rounded-2xl shadow-xl shadow-slate-900/10 ${sizeStyles[size]} ${className}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={title ? "modal-title" : undefined}
+      >
         {title && (
           <div className="flex justify-between items-center p-4 border-b border-slate-200">
-            <h3 className="text-lg font-semibold text-slate-900 tracking-tight">{title}</h3>
+            <h3 id="modal-title" className="text-lg font-semibold text-slate-900 tracking-tight">{title}</h3>
             <button
               onClick={onClose}
               className="text-slate-500 hover:text-slate-700 ui-focus-ring ui-interactive ui-press"
