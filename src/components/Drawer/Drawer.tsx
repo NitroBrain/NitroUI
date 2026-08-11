@@ -104,6 +104,9 @@ const Drawer: React.FC<DrawerProps> = ({
         setIsOpen(false);
       }
     };
+    if (typeof document === "undefined") {
+      return;
+    }
     if (isOpen) {
       document.addEventListener("mousedown", handleClickOutside);
     }
@@ -128,6 +131,8 @@ const Drawer: React.FC<DrawerProps> = ({
       <div
         ref={drawerRef}
         id="drawer-panel"
+        role="dialog"
+        aria-label={ariaLabel}
         className="fixed bg-white border border-slate-200 shadow-xl shadow-slate-900/10 p-4 overflow-y-auto transition-all duration-300 z-40"
         style={getDirectionStyles()}
       >
