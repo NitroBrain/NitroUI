@@ -3,9 +3,6 @@ import { ChevronDown } from "lucide-react";
 import type { AccordionProps } from "./Accordion.types";
 import { variants } from "./Accordion.variants";
 
-// TODO: Update variable, func, interface namings if its wrong
-// TODO: Improve modularity and code structure
-
 const Accordion: React.FC<AccordionProps> = ({
   items,
   variant = "primary",
