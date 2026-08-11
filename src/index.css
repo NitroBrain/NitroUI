@@ -2,6 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .ui-surface {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+  }
+
+  .ui-surface-muted {
+    @apply rounded-2xl border border-slate-200 bg-slate-50;
+  }
+
+  .ui-control {
+    @apply rounded-xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400;
+  }
+
+  .ui-focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+  }
+
+  .ui-interactive {
+    @apply transition-colors duration-200;
+  }
+
+  .ui-hover-lift {
+    @apply transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md;
+  }
+
+  .ui-press {
+    @apply active:translate-y-0 active:shadow-none;
+  }
+}
+
 input[type="search"]::-webkit-search-decoration,
 input[type="search"]::-webkit-search-cancel-button,
 input[type="search"]::-webkit-search-results-button,
