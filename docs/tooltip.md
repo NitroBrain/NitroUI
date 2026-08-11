@@ -24,6 +24,6 @@ import { Tooltip } from "@nitrobrain/ui";
 
 ```tsx
 <Tooltip content="Open settings">
-	<button type="button">Settings</button>
+  <button type="button">Settings</button>
 </Tooltip>
 ```

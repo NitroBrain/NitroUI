@@ -116,8 +116,9 @@ const Drawer: React.FC<DrawerProps> = ({
   return (
     <div className={`relative ${className}`}>
       <div
-        className={`fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] transition-opacity duration-300 z-30 ${isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-          }`}
+        className={`fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] transition-opacity duration-300 z-30 ${
+          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
       />
       <button
         className={`w-12 h-12 rounded-full ${variants[variant].filled} flex items-center justify-center ui-focus-ring ui-interactive ui-hover-lift ui-press z-50`}

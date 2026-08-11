@@ -53,7 +53,7 @@ import { Banner } from "@nitrobrain/ui";
 
 ```tsx
 <Banner variant="info" title="Maintenance window">
-	Scheduled maintenance starts at 10 PM UTC.
+  Scheduled maintenance starts at 10 PM UTC.
 </Banner>
 ```
 
@@ -61,10 +61,10 @@ import { Banner } from "@nitrobrain/ui";
 
 ```tsx
 <Banner
-	variant="warning"
-	title="Billing action required"
-	description="Your payment method will expire soon."
-	action={<Button appearance="outlined">Update billing</Button>}
+  variant="warning"
+  title="Billing action required"
+  description="Your payment method will expire soon."
+  action={<Button appearance="outlined">Update billing</Button>}
 />
 ```
 

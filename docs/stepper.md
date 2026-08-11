@@ -50,13 +50,27 @@ import { Stepper } from "@nitrobrain/ui";
 ### Multi-step process
 
 ```tsx
-<Stepper items={[{ id: "1", label: "Personal Info" }, { id: "2", label: "Address" }, { id: "3", label: "Confirmation" }]} activeStep={1} />
+<Stepper
+  items={[
+    { id: "1", label: "Personal Info" },
+    { id: "2", label: "Address" },
+    { id: "3", label: "Confirmation" },
+  ]}
+  activeStep={1}
+/>
 ```
 
 ### Simple step labels
 
 ```tsx
-<Stepper items={[{ id: "1", label: "Profile" }, { id: "2", label: "Billing" }, { id: "3", label: "Review" }]} activeStep={2} />
+<Stepper
+  items={[
+    { id: "1", label: "Profile" },
+    { id: "2", label: "Billing" },
+    { id: "3", label: "Review" },
+  ]}
+  activeStep={2}
+/>
 ```
 
 ## Notes

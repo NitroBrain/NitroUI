@@ -59,9 +59,9 @@ import { EmptyState } from "@nitrobrain/ui";
 
 ```tsx
 <EmptyState
-	title="No results"
-	description="Try a different filter or clear the current search."
-	action={<Button>Clear filters</Button>}
+  title="No results"
+  description="Try a different filter or clear the current search."
+  action={<Button>Clear filters</Button>}
 />
 ```
 

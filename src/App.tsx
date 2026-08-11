@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { 
+import {
   Accordion,
   Alert,
   Avatar,
@@ -117,15 +117,39 @@ type DemoRow = {
 };
 
 const tableRows: DemoRow[] = [
-  { id: "button", name: "Button", status: "Ready", variant: "Primary", notes: "Filled and outlined" },
+  {
+    id: "button",
+    name: "Button",
+    status: "Ready",
+    variant: "Primary",
+    notes: "Filled and outlined",
+  },
   { id: "tabs", name: "Tabs", status: "Ready", variant: "Primary", notes: "Vertical nav rail" },
   { id: "modal", name: "Modal", status: "Ready", variant: "Controlled", notes: "Escape closes" },
 ];
 
 const cards = [
-  <Card key="card-1" title="Launch checklist" description="A compact card that pairs copy with a clear action." buttonLabel="Open checklist" />,
-  <Card key="card-2" title="Glass variant" description="Same structure, different surface treatment." variant="glass" buttonLabel="Inspect" />,
-  <Card key="card-3" title="Horizontal card" description="Designed to sit beside media or stats." variant="outlined" orientation="horizontal" buttonLabel="Read more" />,
+  <Card
+    key="card-1"
+    title="Launch checklist"
+    description="A compact card that pairs copy with a clear action."
+    buttonLabel="Open checklist"
+  />,
+  <Card
+    key="card-2"
+    title="Glass variant"
+    description="Same structure, different surface treatment."
+    variant="glass"
+    buttonLabel="Inspect"
+  />,
+  <Card
+    key="card-3"
+    title="Horizontal card"
+    description="Designed to sit beside media or stats."
+    variant="outlined"
+    orientation="horizontal"
+    buttonLabel="Read more"
+  />,
 ];
 
 export default function App() {
@@ -204,7 +228,10 @@ export default function App() {
         </aside>
 
         <div className="space-y-6">
-          <section id="overview" className="overflow-hidden rounded-[2rem] border border-white/70 bg-white/75 p-6 shadow-[0_20px_80px_rgba(15,23,42,0.08)] backdrop-blur xl:p-8">
+          <section
+            id="overview"
+            className="overflow-hidden rounded-[2rem] border border-white/70 bg-white/75 p-6 shadow-[0_20px_80px_rgba(15,23,42,0.08)] backdrop-blur xl:p-8"
+          >
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-center">
               <div className="space-y-5">
                 <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-medium text-sky-800">
@@ -215,7 +242,9 @@ export default function App() {
                   A single page that calls every exported component.
                 </h1>
                 <p className="max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-                  This demo is organized like a product surface: navigation on the left, controls in the middle, and responsive feedback patterns below. It exercises the full library without turning into a blank catalog.
+                  This demo is organized like a product surface: navigation on the left, controls in
+                  the middle, and responsive feedback patterns below. It exercises the full library
+                  without turning into a blank catalog.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3">
@@ -256,7 +285,10 @@ export default function App() {
           </section>
 
           <section id="layout" className="grid gap-6 xl:grid-cols-2">
-            <Panel title="Navigation systems" description="Navbar, breadcrumbs, sidebar, bottom bar, tabs, and segmented controls.">
+            <Panel
+              title="Navigation systems"
+              description="Navbar, breadcrumbs, sidebar, bottom bar, tabs, and segmented controls."
+            >
               <div className="space-y-6">
                 <SegmentedControl
                   items={[
@@ -276,7 +308,9 @@ export default function App() {
                       icon: Sparkles,
                       content: (
                         <div className="space-y-3">
-                          <p className="text-sm text-slate-600">Tabs can switch between any JSX content, not just text.</p>
+                          <p className="text-sm text-slate-600">
+                            Tabs can switch between any JSX content, not just text.
+                          </p>
                           <ProgressBar value={72} variant="primary" />
                           <div className="flex flex-wrap gap-2">
                             <Chip label="Overview" />
@@ -314,7 +348,10 @@ export default function App() {
               </div>
             </Panel>
 
-            <Panel title="Structure and presentation" description="Breadcrumbs, cards, panels, avatars, badges, divider, and status indicators.">
+            <Panel
+              title="Structure and presentation"
+              description="Breadcrumbs, cards, panels, avatars, badges, divider, and status indicators."
+            >
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center gap-3">
                   <Avatar name="Ada Lovelace" size="lg" />
@@ -327,9 +364,7 @@ export default function App() {
 
                 <Divider label="Content cards" />
 
-                <div className="grid gap-4 md:grid-cols-2">
-                  {cards.map((card) => card)}
-                </div>
+                <div className="grid gap-4 md:grid-cols-2">{cards.map((card) => card)}</div>
 
                 <Banner
                   title="Banner message"
@@ -341,24 +376,46 @@ export default function App() {
             </Panel>
           </section>
 
-          <section id="inputs" className="grid gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-            <Panel title="Inputs and controls" description="Buttons, icon buttons, inputs, select, switch, tooltips, pagination, and progress.">
+          <section
+            id="inputs"
+            className="grid gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]"
+          >
+            <Panel
+              title="Inputs and controls"
+              description="Buttons, icon buttons, inputs, select, switch, tooltips, pagination, and progress."
+            >
               <div className="space-y-6">
                 <div className="flex flex-wrap gap-3">
                   <Button>Primary button</Button>
                   <Button variant="secondary">Secondary</Button>
                   <Button variant="success">Success</Button>
-                  <Button variant="warning" appearance="outlined">Outlined</Button>
-                  <Button loading variant="info">Loading</Button>
+                  <Button variant="warning" appearance="outlined">
+                    Outlined
+                  </Button>
+                  <Button loading variant="info">
+                    Loading
+                  </Button>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
                   <Tooltip content="Create new item">
-                    <IconButton icon={<Plus className="h-4 w-4" />} label="Create item" variant="primary" />
+                    <IconButton
+                      icon={<Plus className="h-4 w-4" />}
+                      label="Create item"
+                      variant="primary"
+                    />
                   </Tooltip>
                   <IconButton icon={<Download className="h-4 w-4" />} label="Download" />
-                  <IconButton icon={<Trash2 className="h-4 w-4" />} label="Delete" variant="danger" />
-                  <Button variant="primary" appearance="outlined" className="inline-flex items-center gap-2">
+                  <IconButton
+                    icon={<Trash2 className="h-4 w-4" />}
+                    label="Delete"
+                    variant="danger"
+                  />
+                  <Button
+                    variant="primary"
+                    appearance="outlined"
+                    className="inline-flex items-center gap-2"
+                  >
                     <Play className="h-4 w-4" />
                     Play demo
                   </Button>
@@ -399,13 +456,12 @@ export default function App() {
                     defaultOptionId="pro"
                   />
                   <div className="rounded-xl border border-slate-200 bg-white p-4">
-                    <Switch
-                      label="Feature flag"
-                      checked={switchOn}
-                      onChange={setSwitchOn}
-                    />
+                    <Switch label="Feature flag" checked={switchOn} onChange={setSwitchOn} />
                     <div className="mt-3">
-                      <ProgressBar value={switchOn ? 84 : 36} variant={switchOn ? "success" : "warning"} />
+                      <ProgressBar
+                        value={switchOn ? 84 : 36}
+                        variant={switchOn ? "success" : "warning"}
+                      />
                     </div>
                   </div>
                 </div>
@@ -423,7 +479,10 @@ export default function App() {
               </div>
             </Panel>
 
-            <Panel title="Micro interactions" description="Chips, divider, skeleton, tooltip, and quick notes.">
+            <Panel
+              title="Micro interactions"
+              description="Chips, divider, skeleton, tooltip, and quick notes."
+            >
               <div className="space-y-5">
                 <div className="flex flex-wrap gap-2">
                   {tagValues.map((tag) => (
@@ -452,7 +511,10 @@ export default function App() {
           </section>
 
           <section id="feedback" className="grid gap-6 xl:grid-cols-2">
-            <Panel title="Feedback and content" description="Alerts, banners, empty states, cards, table, list groups, stepper, accordion, carousel, drawer, speed dial, and modal.">
+            <Panel
+              title="Feedback and content"
+              description="Alerts, banners, empty states, cards, table, list groups, stepper, accordion, carousel, drawer, speed dial, and modal."
+            >
               <div className="space-y-5">
                 <Alert variant="warning" title="Heads up">
                   Alerts are good for immediate feedback and urgent guidance.
@@ -469,7 +531,10 @@ export default function App() {
                 />
 
                 <div className="grid gap-4 md:grid-cols-2">
-                  <Panel title="List group" description="Interactive rows with an active selection.">
+                  <Panel
+                    title="List group"
+                    description="Interactive rows with an active selection."
+                  >
                     <ListGroup
                       items={[
                         { id: "alpha", label: "Alpha lane", description: "Primary path" },
@@ -491,10 +556,18 @@ export default function App() {
                       activeStep={activeStep}
                     />
                     <div className="mt-4 flex gap-2">
-                      <Button size="sm" variant="primary" appearance="outlined" onClick={() => setActiveStep((value) => Math.max(0, value - 1))}>
+                      <Button
+                        size="sm"
+                        variant="primary"
+                        appearance="outlined"
+                        onClick={() => setActiveStep((value) => Math.max(0, value - 1))}
+                      >
                         Back
                       </Button>
-                      <Button size="sm" onClick={() => setActiveStep((value) => Math.min(2, value + 1))}>
+                      <Button
+                        size="sm"
+                        onClick={() => setActiveStep((value) => Math.min(2, value + 1))}
+                      >
                         Next
                       </Button>
                     </div>
@@ -504,7 +577,10 @@ export default function App() {
             </Panel>
 
             <div className="space-y-6">
-              <Panel title="Data views" description="Timeline, key value list, and table components.">
+              <Panel
+                title="Data views"
+                description="Timeline, key value list, and table components."
+              >
                 <div className="space-y-5">
                   <Timeline items={timelineItems} />
                   <SimpleTable
@@ -514,16 +590,27 @@ export default function App() {
                 </div>
               </Panel>
 
-              <Panel title="Card carousel" description="A compact slider for stitched content blocks.">
+              <Panel
+                title="Card carousel"
+                description="A compact slider for stitched content blocks."
+              >
                 <Carousel items={carouselSlides} />
               </Panel>
 
-              <Panel title="Popover and drawers" description="Use the built-in drawer and a separate modal trigger.">
+              <Panel
+                title="Popover and drawers"
+                description="Use the built-in drawer and a separate modal trigger."
+              >
                 <div className="flex flex-wrap items-center gap-3">
                   <Drawer>
                     <div className="space-y-4">
-                      <h3 className="text-lg font-semibold tracking-tight text-slate-900">Drawer content</h3>
-                      <p className="text-sm text-slate-600">This drawer opens from the built-in trigger and closes when you click outside it.</p>
+                      <h3 className="text-lg font-semibold tracking-tight text-slate-900">
+                        Drawer content
+                      </h3>
+                      <p className="text-sm text-slate-600">
+                        This drawer opens from the built-in trigger and closes when you click
+                        outside it.
+                      </p>
                       <Button size="sm">Inside drawer</Button>
                     </div>
                   </Drawer>
@@ -533,9 +620,24 @@ export default function App() {
                   <SpeedDial
                     direction="up"
                     actions={[
-                      { id: "refresh", label: "Refresh", icon: ArrowRight, onClick: () => setLatestAction("Refreshed state") },
-                      { id: "save", label: "Save", icon: Check, onClick: () => setLatestAction("Saved changes") },
-                      { id: "mail", label: "Mail", icon: Mail, onClick: () => setLatestAction("Queued a message") },
+                      {
+                        id: "refresh",
+                        label: "Refresh",
+                        icon: ArrowRight,
+                        onClick: () => setLatestAction("Refreshed state"),
+                      },
+                      {
+                        id: "save",
+                        label: "Save",
+                        icon: Check,
+                        onClick: () => setLatestAction("Saved changes"),
+                      },
+                      {
+                        id: "mail",
+                        label: "Mail",
+                        icon: Mail,
+                        onClick: () => setLatestAction("Queued a message"),
+                      },
                     ]}
                   />
                 </div>
@@ -560,7 +662,8 @@ export default function App() {
                   {
                     id: "third",
                     header: "Can this be trimmed?",
-                    content: "Yes, but this version is intentionally exhaustive for previewing the library.",
+                    content:
+                      "Yes, but this version is intentionally exhaustive for previewing the library.",
                   },
                 ]}
                 allowMultiple
@@ -568,7 +671,10 @@ export default function App() {
               />
             </Panel>
 
-            <Panel title="Display variants" description="Banner, badge, divider, and status examples.">
+            <Panel
+              title="Display variants"
+              description="Banner, badge, divider, and status examples."
+            >
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge>Neutral</Badge>
@@ -624,7 +730,8 @@ export default function App() {
       >
         <div className="space-y-4">
           <p className="text-sm text-slate-600">
-            The modal is controlled from App state so you can verify focus, overlay, and keyboard dismissal.
+            The modal is controlled from App state so you can verify focus, overlay, and keyboard
+            dismissal.
           </p>
           <KeyValueList
             items={[
@@ -660,11 +767,16 @@ const timelineItems = [
 ];
 
 const carouselSlides = [
-  <div key="slide-1" className="grid gap-4 bg-gradient-to-br from-slate-900 to-slate-700 p-6 text-white sm:grid-cols-[1.1fr_0.9fr]">
+  <div
+    key="slide-1"
+    className="grid gap-4 bg-gradient-to-br from-slate-900 to-slate-700 p-6 text-white sm:grid-cols-[1.1fr_0.9fr]"
+  >
     <div>
       <p className="text-xs uppercase tracking-[0.25em] text-slate-300">Slide 01</p>
       <h3 className="mt-2 text-2xl font-semibold tracking-tight">A sharp card inside a carousel</h3>
-      <p className="mt-3 max-w-md text-sm text-slate-300">Carousels are useful when the content is visual or sequential.</p>
+      <p className="mt-3 max-w-md text-sm text-slate-300">
+        Carousels are useful when the content is visual or sequential.
+      </p>
     </div>
     <div className="rounded-2xl bg-white/10 p-4 backdrop-blur">
       <StatusDot variant="online" label="Live slide" />
@@ -673,7 +785,9 @@ const carouselSlides = [
   </div>,
   <div key="slide-2" className="grid gap-4 bg-white p-6 sm:grid-cols-[0.9fr_1.1fr]">
     <Panel title="Carousel slide" description="The slide content can be any JSX.">
-      <p className="text-sm text-slate-600">This is intentionally simple so the motion stays the focus.</p>
+      <p className="text-sm text-slate-600">
+        This is intentionally simple so the motion stays the focus.
+      </p>
     </Panel>
     <Alert variant="info" title="Tip">
       Keep the child content short and scannable.
@@ -694,4 +808,3 @@ const carouselSlides = [
     />
   </div>,
 ];
-

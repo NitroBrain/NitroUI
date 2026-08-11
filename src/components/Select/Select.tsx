@@ -73,7 +73,8 @@ const Select: React.FC<SelectProps> = ({
 
   const selectedOption = options.find((option) => option.id === selectedOptionId);
   const SelectedIcon = selectedOption?.icon || variants[variant].icon;
-  const borderColor = /border-[a-z]+-\d+/.exec(variants[variant].outlined)?.[0] || "border-slate-300";
+  const borderColor =
+    /border-[a-z]+-\d+/.exec(variants[variant].outlined)?.[0] || "border-slate-300";
 
   return (
     <div className={`w-full max-w-xs ${borderColor} rounded-xl ${className}`}>
@@ -97,7 +98,9 @@ const Select: React.FC<SelectProps> = ({
       </button>
 
       {isOpen && (
-        <div className={`origin-top border ${borderColor} mt-1 w-full bg-white rounded-xl shadow-lg shadow-slate-900/5 overflow-hidden`}>
+        <div
+          className={`origin-top border ${borderColor} mt-1 w-full bg-white rounded-xl shadow-lg shadow-slate-900/5 overflow-hidden`}
+        >
           {options.map((option) => {
             const Icon = option.icon || variants[variant].icon;
             return (

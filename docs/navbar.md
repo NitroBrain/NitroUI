@@ -54,7 +54,12 @@ import { Navbar } from "@nitrobrain/ui";
 ### Basic navbar
 
 ```tsx
-<Navbar items={[{ label: "Components", href: "#components" }, { label: "Docs", href: "#docs" }]} />
+<Navbar
+  items={[
+    { label: "Components", href: "#components" },
+    { label: "Docs", href: "#docs" },
+  ]}
+/>
 ```
 
 ### Search-enabled navbar

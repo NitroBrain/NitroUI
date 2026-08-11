@@ -58,12 +58,12 @@ import { ListGroup } from "@nitrobrain/ui";
 
 ```tsx
 <ListGroup
-	activeId="billing"
-	onSelect={(id) => setActive(id)}
-	items={[
-		{ id: "general", label: "General" },
-		{ id: "billing", label: "Billing", description: "Invoices and payment methods" },
-	]}
+  activeId="billing"
+  onSelect={(id) => setActive(id)}
+  items={[
+    { id: "general", label: "General" },
+    { id: "billing", label: "Billing", description: "Invoices and payment methods" },
+  ]}
 />
 ```
 

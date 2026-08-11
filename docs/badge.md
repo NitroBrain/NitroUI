@@ -57,7 +57,9 @@ import { Badge } from "@nitrobrain/ui";
 ### Count badge
 
 ```tsx
-<Badge variant="neutral" size="sm">12</Badge>
+<Badge variant="neutral" size="sm">
+  12
+</Badge>
 ```
 
 ## Notes

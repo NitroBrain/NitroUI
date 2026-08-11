@@ -36,7 +36,11 @@ export const SimpleTable = <T extends Record<string, React.ReactNode>>({
               ? String(candidateId)
               : Object.entries(row)
                   .map(([key, value]) => {
-                    if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+                    if (
+                      typeof value === "string" ||
+                      typeof value === "number" ||
+                      typeof value === "boolean"
+                    ) {
                       return `${key}:${value}`;
                     }
 

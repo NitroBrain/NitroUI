@@ -50,13 +50,25 @@ import { SimpleTable } from "@nitrobrain/ui";
 ### Simple table
 
 ```tsx
-<SimpleTable headers={["Name", "Status"]} rows={[ ["Button", "Ready"], ["Card", "Ready"] ]} />
+<SimpleTable
+  headers={["Name", "Status"]}
+  rows={[
+    ["Button", "Ready"],
+    ["Card", "Ready"],
+  ]}
+/>
 ```
 
 ### Summary table
 
 ```tsx
-<SimpleTable headers={["Component", "Usage"]} rows={[ ["Alert", "Warnings"], ["Badge", "Counts"] ]} />
+<SimpleTable
+  headers={["Component", "Usage"]}
+  rows={[
+    ["Alert", "Warnings"],
+    ["Badge", "Counts"],
+  ]}
+/>
 ```
 
 ## Notes

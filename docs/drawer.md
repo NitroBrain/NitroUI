@@ -52,7 +52,7 @@ import { Drawer } from "@nitrobrain/ui";
 
 ```tsx
 <Drawer direction="left" ariaLabel="Menu">
-	<nav>Menu content</nav>
+  <nav>Menu content</nav>
 </Drawer>
 ```
 
@@ -60,7 +60,7 @@ import { Drawer } from "@nitrobrain/ui";
 
 ```tsx
 <Drawer direction="right" ariaLabel="Filters">
-	<div>Filter controls</div>
+  <div>Filter controls</div>
 </Drawer>
 ```
 

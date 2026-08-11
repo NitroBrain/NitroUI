@@ -15,7 +15,12 @@ export const Divider: React.FC<DividerProps> = ({
   className = "",
 }) => {
   if (orientation === "vertical") {
-    return <div className={clsx("inline-block h-full w-px bg-slate-200", className)} aria-hidden="true" />;
+    return (
+      <div
+        className={clsx("inline-block h-full w-px bg-slate-200", className)}
+        aria-hidden="true"
+      />
+    );
   }
 
   if (!label) {

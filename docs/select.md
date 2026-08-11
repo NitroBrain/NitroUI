@@ -52,19 +52,24 @@ import { Select } from "@nitrobrain/ui";
 ### Basic select
 
 ```tsx
-<Select options={[{ id: "basic", label: "Basic" }, { id: "pro", label: "Pro" }]} />
+<Select
+  options={[
+    { id: "basic", label: "Basic" },
+    { id: "pro", label: "Pro" },
+  ]}
+/>
 ```
 
 ### Controlled selection
 
 ```tsx
 <Select
-	defaultOptionId="pro"
-	onOptionSelect={(id) => setPlan(id)}
-	options={[
-		{ id: "basic", label: "Basic" },
-		{ id: "pro", label: "Pro" },
-	]}
+  defaultOptionId="pro"
+  onOptionSelect={(id) => setPlan(id)}
+  options={[
+    { id: "basic", label: "Basic" },
+    { id: "pro", label: "Pro" },
+  ]}
 />
 ```
 

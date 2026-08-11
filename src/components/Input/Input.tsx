@@ -23,7 +23,8 @@ interface InputProps {
 const variantStyles: Record<Variant, string> = {
   default: "ui-control ui-focus-ring ui-interactive focus:border-slate-300 focus:shadow-sm",
   outlined: "ui-control ui-focus-ring ui-interactive focus:border-slate-300 focus:shadow-sm",
-  filled: "rounded-xl border border-slate-200 bg-slate-50 text-slate-900 ui-focus-ring ui-interactive focus:border-slate-300 focus:shadow-sm",
+  filled:
+    "rounded-xl border border-slate-200 bg-slate-50 text-slate-900 ui-focus-ring ui-interactive focus:border-slate-300 focus:shadow-sm",
 };
 
 const sizeStyles: Record<Size, string> = {
@@ -65,17 +66,12 @@ const Input: React.FC<InputProps> = ({
   return (
     <div className="flex flex-col w-full">
       {label && (
-        <label
-          htmlFor={id}
-          className="mb-1 text-sm font-medium text-slate-700"
-        >
+        <label htmlFor={id} className="mb-1 text-sm font-medium text-slate-700">
           {label}
         </label>
       )}
       <div className="relative flex items-center">
-        {isSearch && (
-          <Search className="absolute left-3 h-4 w-4 text-slate-400" />
-        )}
+        {isSearch && <Search className="absolute left-3 h-4 w-4 text-slate-400" />}
 
         <input
           type={resolvedInputType}
@@ -84,9 +80,11 @@ const Input: React.FC<InputProps> = ({
           onChange={onChange}
           placeholder={placeholder}
           disabled={disabled}
-          className={`w-full appearance-none ${variantStyles[variant]} ${sizeStyles[size]} ${error ? "border-rose-500 focus:ring-rose-200" : ""
-            } ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${isSearch ? "pl-10" : ""
-            } placeholder-slate-400 ${className}`}
+          className={`w-full appearance-none ${variantStyles[variant]} ${sizeStyles[size]} ${
+            error ? "border-rose-500 focus:ring-rose-200" : ""
+          } ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${
+            isSearch ? "pl-10" : ""
+          } placeholder-slate-400 ${className}`}
         />
 
         {isPassword && value && (
@@ -110,9 +108,7 @@ const Input: React.FC<InputProps> = ({
         )}
       </div>
 
-      {error && errorMessage && (
-        <p className="mt-1 text-sm text-rose-600">{errorMessage}</p>
-      )}
+      {error && errorMessage && <p className="mt-1 text-sm text-rose-600">{errorMessage}</p>}
     </div>
   );
 };

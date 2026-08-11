@@ -24,9 +24,7 @@ const Carousel: React.FC<CarouselProps> = ({
   }, [autoSlide, autoSlideInterval, items.length]);
 
   const goToPrevious = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? items.length - 1 : prevIndex - 1
-    );
+    setCurrentIndex((prevIndex) => (prevIndex === 0 ? items.length - 1 : prevIndex - 1));
   };
 
   const goToNext = () => {
@@ -70,10 +68,7 @@ const Carousel: React.FC<CarouselProps> = ({
         style={{ transform: `translateX(-${currentIndex * 100}%)` }}
       >
         {items.map((item) => (
-          <div
-            key={resolveNodeKey(item, "slide")}
-            className="w-full flex-shrink-0"
-          >
+          <div key={resolveNodeKey(item, "slide")} className="w-full flex-shrink-0">
             {item}
           </div>
         ))}
@@ -112,12 +107,7 @@ const Carousel: React.FC<CarouselProps> = ({
               viewBox="0 0 24 24"
               xmlns="http://www.w3.org/2000/svg"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M9 5l7 7-7 7"
-              />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
             </svg>
           </button>
           <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2">

@@ -57,10 +57,7 @@ import { SpeedDial } from "@nitrobrain/ui";
 ### Directional dial
 
 ```tsx
-<SpeedDial
-	direction="up"
-	actions={[{ label: "Edit" }, { label: "Delete" }]}
-/>
+<SpeedDial direction="up" actions={[{ label: "Edit" }, { label: "Delete" }]} />
 ```
 
 ## Notes

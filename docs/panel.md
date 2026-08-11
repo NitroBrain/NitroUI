@@ -59,7 +59,7 @@ import { Panel } from "@nitrobrain/ui";
 
 ```tsx
 <Panel title="Settings" description="Manage preferences" actions={<Button>Save</Button>}>
-	<div>Panel content</div>
+  <div>Panel content</div>
 </Panel>
 ```
 

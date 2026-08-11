@@ -69,13 +69,7 @@ const Card: React.FC<CardProps> = ({
         <p className="text-sm text-slate-600 dark:text-slate-300 mb-4 whitespace-pre-wrap break-words">
           {description}
         </p>
-        {buttonLabel && (
-          <Button
-            onClick={onButtonClick}
-          >
-            {buttonLabel}
-          </Button>
-        )}
+        {buttonLabel && <Button onClick={onButtonClick}>{buttonLabel}</Button>}
         {children}
       </div>
     </div>

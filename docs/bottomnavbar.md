@@ -54,7 +54,13 @@ import { BottomNavbar } from "@nitrobrain/ui";
 ### Mobile nav
 
 ```tsx
-<BottomNavbar activeItemId="home" items={[{ id: "home", label: "Home" }, { id: "search", label: "Search" }]} />
+<BottomNavbar
+  activeItemId="home"
+  items={[
+    { id: "home", label: "Home" },
+    { id: "search", label: "Search" },
+  ]}
+/>
 ```
 
 ## Notes

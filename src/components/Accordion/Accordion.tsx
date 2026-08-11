@@ -1,7 +1,12 @@
 import React, { useState } from "react";
 import {
-  Info, Circle, CheckCircle, AlertTriangle,
-  HelpCircle, XCircle, ChevronDown
+  Info,
+  Circle,
+  CheckCircle,
+  AlertTriangle,
+  HelpCircle,
+  XCircle,
+  ChevronDown,
 } from "lucide-react";
 import { modernVariantStyles, type Variant } from "../theme";
 
@@ -78,7 +83,7 @@ const Accordion: React.FC<AccordionProps> = ({
 
   const toggleMultiple = (id: string) => {
     setOpenIds((prev) =>
-      prev.includes(id) ? prev.filter((itemId) => itemId !== id) : [...prev, id]
+      prev.includes(id) ? prev.filter((itemId) => itemId !== id) : [...prev, id],
     );
   };
 
@@ -105,9 +110,7 @@ const Accordion: React.FC<AccordionProps> = ({
               aria-controls={`accordion-content-${item.id}`}
             >
               <Icon className="w-4 h-4 flex-shrink-0" />
-              <span className="text-sm font-medium tracking-tight flex-1">
-                {item.header}
-              </span>
+              <span className="text-sm font-medium tracking-tight flex-1">{item.header}</span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform duration-300 ease-out ${
                   isOpen ? "rotate-180" : ""

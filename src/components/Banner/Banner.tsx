@@ -25,7 +25,9 @@ export const Banner: React.FC<BannerProps> = ({
   action,
   className = "",
 }) => (
-  <section className={clsx("w-full rounded-2xl border p-4 shadow-sm", variantStyles[variant], className)}>
+  <section
+    className={clsx("w-full rounded-2xl border p-4 shadow-sm", variantStyles[variant], className)}
+  >
     <div className="flex items-start justify-between gap-4">
       <div>
         <h3 className="text-sm font-semibold">{title}</h3>

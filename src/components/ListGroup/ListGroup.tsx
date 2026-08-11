@@ -30,7 +30,7 @@ export const ListGroup: React.FC<ListGroupProps> = ({
             onClick={() => onSelect?.(item.id)}
             className={clsx(
               "w-full border-b border-slate-100 px-4 py-3 text-left last:border-b-0 ui-focus-ring ui-interactive ui-press",
-              active ? "bg-slate-100" : "hover:bg-slate-50"
+              active ? "bg-slate-100" : "hover:bg-slate-50",
             )}
           >
             <p className="text-sm font-medium tracking-tight text-slate-900">{item.label}</p>

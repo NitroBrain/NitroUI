@@ -50,7 +50,7 @@ export const Avatar: React.FC<AvatarProps> = ({
         "inline-flex items-center justify-center overflow-hidden bg-slate-200 font-semibold text-slate-700",
         sizeStyles[size],
         shapeStyles[shape],
-        className
+        className,
       )}
       aria-label={name ?? alt}
     >

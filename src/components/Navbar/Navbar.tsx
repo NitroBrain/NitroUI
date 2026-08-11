@@ -87,7 +87,8 @@ const Navbar: React.FC<NavbarProps> = ({
   };
 
   const surfaceStyles: Record<NonNullable<NavbarProps["surface"]>, string> = {
-    glass: "border-b border-slate-200/70 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/65",
+    glass:
+      "border-b border-slate-200/70 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/65",
     solid: "border-b border-slate-200/70 bg-white",
     muted: "border-b border-slate-200/60 bg-slate-50/90",
   };
@@ -106,38 +107,50 @@ const Navbar: React.FC<NavbarProps> = ({
         roundedStyles[rounded],
         surfaceStyles[surface],
         sticky && "sticky top-0 z-40",
-        className
+        className,
       )}
     >
-      <div className={clsx("flex items-center justify-between gap-3 px-4 py-3", containerClassName)}>
+      <div
+        className={clsx("flex items-center justify-between gap-3 px-4 py-3", containerClassName)}
+      >
         {logo && (
           <div className="flex min-w-0 items-center">
-            <span className="truncate text-base font-semibold tracking-tight text-slate-900">{logo}</span>
+            <span className="truncate text-base font-semibold tracking-tight text-slate-900">
+              {logo}
+            </span>
           </div>
         )}
 
         {startSlot}
 
-        {items && <div className={clsx("hidden md:flex md:items-center md:gap-2", centerItems && "md:mx-auto")}>
-          {items.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              onClick={() => onItemClick?.(item)}
-              className={clsx(
-                "border-b-2 border-transparent px-2 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors ui-focus-ring ui-interactive ui-press",
-                itemClassName,
-                activeItemId === item.id && clsx(activeItemStyles[variant], activeItemClassName)
-              )}
-            >
-              {item.label}
-            </a>
-          ))}
-        </div>
-        }
+        {items && (
+          <div
+            className={clsx("hidden md:flex md:items-center md:gap-2", centerItems && "md:mx-auto")}
+          >
+            {items.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={() => onItemClick?.(item)}
+                className={clsx(
+                  "border-b-2 border-transparent px-2 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors ui-focus-ring ui-interactive ui-press",
+                  itemClassName,
+                  activeItemId === item.id && clsx(activeItemStyles[variant], activeItemClassName),
+                )}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        )}
 
         {search && (
-          <div className={clsx("hidden md:block relative min-w-[220px] lg:min-w-[280px]", searchClassName)}>
+          <div
+            className={clsx(
+              "hidden md:block relative min-w-[220px] lg:min-w-[280px]",
+              searchClassName,
+            )}
+          >
             <Input
               type="text"
               value={resolvedSearchQuery}
@@ -165,7 +178,12 @@ const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {isOpen && showMobileToggle && (
-        <div className={clsx("md:hidden border-t border-slate-200/80 px-4 pb-4 pt-3 space-y-3 bg-white/70", mobileMenuClassName)}>
+        <div
+          className={clsx(
+            "md:hidden border-t border-slate-200/80 px-4 pb-4 pt-3 space-y-3 bg-white/70",
+            mobileMenuClassName,
+          )}
+        >
           {search && (
             <div className="relative mb-2">
               <Input
@@ -186,7 +204,8 @@ const Navbar: React.FC<NavbarProps> = ({
               className={clsx(
                 "block border-b border-slate-100 px-0 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors ui-focus-ring ui-interactive ui-press last:border-b-0",
                 mobileItemClassName,
-                activeItemId === item.id && clsx("border-slate-300", activeItemStyles[variant], activeItemClassName)
+                activeItemId === item.id &&
+                  clsx("border-slate-300", activeItemStyles[variant], activeItemClassName),
               )}
             >
               {item.label}

@@ -23,5 +23,10 @@ import { Timeline } from "@nitrobrain/ui";
 ## Example
 
 ```tsx
-<Timeline items={[{ title: "Created", description: "Project initialized" }, { title: "Published", description: "Ready for npm" }]} />
+<Timeline
+  items={[
+    { title: "Created", description: "Project initialized" },
+    { title: "Published", description: "Ready for npm" },
+  ]}
+/>
 ```

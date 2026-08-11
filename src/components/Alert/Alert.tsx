@@ -1,14 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import { modernVariantStyles, type Variant } from "../theme";
-import {
-  Info,
-  CheckCircle,
-  AlertTriangle,
-  XCircle,
-  HelpCircle,
-  Circle,
-} from "lucide-react";
+import { Info, CheckCircle, AlertTriangle, XCircle, HelpCircle, Circle } from "lucide-react";
 
 export type AlertVariant = Variant;
 
@@ -82,7 +75,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
       className,
       ...props
     },
-    ref
+    ref,
   ) => {
     const Icon = icon || variants[variant].icon;
 
@@ -95,7 +88,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
           variants[variant][styleType],
           sizes[size],
           "ui-focus-ring",
-          className
+          className,
         )}
         {...props}
       >
@@ -108,7 +101,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
         <div>{children}</div>
       </article>
     );
-  }
+  },
 );
 
 Alert.displayName = "Alert";

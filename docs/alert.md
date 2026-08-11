@@ -54,7 +54,7 @@ import { Alert } from "@nitrobrain/ui";
 
 ```tsx
 <Alert variant="success" title="Saved">
-	Your changes were saved successfully.
+  Your changes were saved successfully.
 </Alert>
 ```
 
@@ -62,7 +62,7 @@ import { Alert } from "@nitrobrain/ui";
 
 ```tsx
 <Alert variant="warning" styleType="outlined" title="Storage almost full">
-	Delete unused files to keep uploads working.
+  Delete unused files to keep uploads working.
 </Alert>
 ```
 

@@ -56,7 +56,8 @@ const indicatorStyles: Record<Variant, string> = {
 };
 
 const surfaceStyles: Record<NonNullable<BottomNavbarProps["surface"]>, string> = {
-  glass: "border-t border-slate-200/70 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75",
+  glass:
+    "border-t border-slate-200/70 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75",
   solid: "border-t border-slate-200/70 bg-white",
   muted: "border-t border-slate-200/60 bg-slate-50/95",
 };
@@ -80,9 +81,7 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
   labelClassName = "",
   ariaLabel = "Bottom navigation",
 }) => {
-  const [internalValue, setInternalValue] = useState<string>(
-    defaultValue ?? items[0]?.id ?? ""
-  );
+  const [internalValue, setInternalValue] = useState<string>(defaultValue ?? items[0]?.id ?? "");
 
   const activeItemId = value ?? internalValue;
 
@@ -111,10 +110,15 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
         fixed && "fixed bottom-0 left-0 right-0",
         safeAreaInset && "pb-[max(env(safe-area-inset-bottom),0px)]",
         surfaceStyles[surface],
-        className
+        className,
       )}
     >
-      <div className={clsx("mx-auto flex w-full max-w-3xl items-stretch px-2 py-1.5", containerClassName)}>
+      <div
+        className={clsx(
+          "mx-auto flex w-full max-w-3xl items-stretch px-2 py-1.5",
+          containerClassName,
+        )}
+      >
         {items.map((item) => {
           const active = item.id === activeItemId;
 
@@ -130,18 +134,20 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
                 "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg px-2 py-2 text-slate-500 transition-colors ui-focus-ring ui-interactive ui-press disabled:cursor-not-allowed disabled:opacity-40",
                 "hover:text-slate-900",
                 itemClassName,
-                active && clsx(activeStyles[variant], activeItemClassName)
+                active && clsx(activeStyles[variant], activeItemClassName),
               )}
             >
               <span
                 className={clsx(
                   "absolute left-1/2 top-0 h-0.5 w-8 -translate-x-1/2 rounded-full opacity-0 transition-opacity",
-                  active && clsx("opacity-100", indicatorStyles[variant])
+                  active && clsx("opacity-100", indicatorStyles[variant]),
                 )}
                 aria-hidden="true"
               />
 
-              <span className={clsx("relative inline-flex items-center justify-center", iconClassName)}>
+              <span
+                className={clsx("relative inline-flex items-center justify-center", iconClassName)}
+              >
                 {item.icon}
                 {typeof item.badge === "number" && item.badge > 0 && (
                   <span className="absolute -right-2 -top-1 min-w-4 rounded-full bg-slate-900 px-1.5 py-0.5 text-[10px] font-medium leading-none text-white">
@@ -151,7 +157,12 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
               </span>
 
               {showLabels && (
-                <span className={clsx("max-w-full truncate text-[11px] font-medium tracking-tight", labelClassName)}>
+                <span
+                  className={clsx(
+                    "max-w-full truncate text-[11px] font-medium tracking-tight",
+                    labelClassName,
+                  )}
+                >
                   {item.label}
                 </span>
               )}

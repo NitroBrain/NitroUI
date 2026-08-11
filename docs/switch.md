@@ -70,15 +70,9 @@ import { useState } from "react";
 import { Switch } from "@nitrobrain/ui";
 
 function EmailNotificationsSetting() {
-	const [enabled, setEnabled] = useState(false);
+  const [enabled, setEnabled] = useState(false);
 
-	return (
-		<Switch
-			checked={enabled}
-			onChange={setEnabled}
-			label="Email notifications"
-		/>
-	);
+  return <Switch checked={enabled} onChange={setEnabled} label="Email notifications" />;
 }
 ```
 
@@ -86,23 +80,18 @@ function EmailNotificationsSetting() {
 
 ```tsx
 <Switch
-	checked={true}
-	onChange={() => undefined}
-	size="lg"
-	variant="success"
-	label="Automatic backups"
+  checked={true}
+  onChange={() => undefined}
+  size="lg"
+  variant="success"
+  label="Automatic backups"
 />
 ```
 
 ### Disabled state
 
 ```tsx
-<Switch
-	checked={false}
-	onChange={() => undefined}
-	disabled
-	label="Beta features"
-/>
+<Switch checked={false} onChange={() => undefined} disabled label="Beta features" />
 ```
 
 ## Implementation summary

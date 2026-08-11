@@ -14,15 +14,15 @@ export interface BreadcrumbsProps {
   className?: string;
 }
 
-export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
-  items,
-  separator,
-  className = "",
-}) => {
+export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, separator, className = "" }) => {
   const renderItemContent = (item: BreadcrumbItem, isLast: boolean) => {
     if (item.href && !isLast) {
       return (
-        <a href={item.href} onClick={item.onClick} className="hover:text-slate-900 ui-focus-ring ui-interactive ui-press transition-colors">
+        <a
+          href={item.href}
+          onClick={item.onClick}
+          className="hover:text-slate-900 ui-focus-ring ui-interactive ui-press transition-colors"
+        >
           {item.label}
         </a>
       );
@@ -30,7 +30,11 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 
     if (item.onClick && !isLast) {
       return (
-        <button type="button" onClick={item.onClick} className="hover:text-slate-900 ui-focus-ring ui-interactive ui-press transition-colors rounded-md">
+        <button
+          type="button"
+          onClick={item.onClick}
+          className="hover:text-slate-900 ui-focus-ring ui-interactive ui-press transition-colors rounded-md"
+        >
           {item.label}
         </button>
       );

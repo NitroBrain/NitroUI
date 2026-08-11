@@ -63,11 +63,11 @@ import { Input } from "@nitrobrain/ui";
 
 ```tsx
 <Input
-	type="email"
-	label="Email"
-	placeholder="you@example.com"
-	error
-	errorMessage="Enter a valid email address"
+  type="email"
+  label="Email"
+  placeholder="you@example.com"
+  error
+  errorMessage="Enter a valid email address"
 />
 ```
 

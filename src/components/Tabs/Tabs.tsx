@@ -9,10 +9,7 @@ type TabItem = {
   icon?: React.ElementType;
 };
 
-const variants: Record<
-  Variant,
-  { filled: string; outlined: string; icon: React.ElementType }
-> = {
+const variants: Record<Variant, { filled: string; outlined: string; icon: React.ElementType }> = {
   primary: {
     ...modernVariantStyles.primary,
     icon: Info,
@@ -72,7 +69,11 @@ const Tabs: React.FC<TabsProps> = ({
 
   return (
     <div className={`w-full max-w-2xl flex flex-col md:flex-row ${className}`}>
-      <div className="flex md:flex-col w-full md:w-1/4 pr-0 md:pr-4 gap-2" role="tablist" aria-orientation="vertical">
+      <div
+        className="flex md:flex-col w-full md:w-1/4 pr-0 md:pr-4 gap-2"
+        role="tablist"
+        aria-orientation="vertical"
+      >
         {items.map((item) => {
           const Icon = item.icon || variants[variant].icon;
           return (
@@ -80,9 +81,7 @@ const Tabs: React.FC<TabsProps> = ({
               type="button"
               key={item.id}
               className={`rounded-xl flex items-center gap-2 px-3 py-2 text-xs sm:text-sm md:text-base font-medium tracking-tight transition-all duration-200 ease-in-out ${
-                activeTabId === item.id
-                  ? `${variants[variant].filled}`
-                  : variants[variant].outlined
+                activeTabId === item.id ? `${variants[variant].filled}` : variants[variant].outlined
               } ui-focus-ring ui-interactive ui-hover-lift ui-press`}
               onClick={() => handleTabClick(item.id)}
               aria-selected={activeTabId === item.id}
@@ -103,9 +102,7 @@ const Tabs: React.FC<TabsProps> = ({
           role="tabpanel"
           aria-labelledby={`tab-${item.id}`}
           className={`p-2 sm:p-3 md:p-4 ui-surface-muted text-slate-700 text-xs sm:text-sm md:text-base tracking-tight transition-all duration-300 ease-in-out flex-1 ${
-            activeTabId === item.id
-              ? "opacity-100 scale-100"
-              : "opacity-0 scale-95 hidden"
+            activeTabId === item.id ? "opacity-100 scale-100" : "opacity-0 scale-95 hidden"
           }`}
         >
           {item.content}

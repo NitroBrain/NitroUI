@@ -50,17 +50,22 @@ import { KeyValueList } from "@nitrobrain/ui";
 ### Simple metadata list
 
 ```tsx
-<KeyValueList items={[{ key: "Version", value: "1.0.0" }, { key: "Status", value: "Stable" }]} />
+<KeyValueList
+  items={[
+    { key: "Version", value: "1.0.0" },
+    { key: "Status", value: "Stable" },
+  ]}
+/>
 ```
 
 ### Rich value
 
 ```tsx
 <KeyValueList
-	items={[
-		{ key: "Owner", value: <span>Design Systems</span> },
-		{ key: "Release", value: <strong>v1.0</strong> },
-	]}
+  items={[
+    { key: "Owner", value: <span>Design Systems</span> },
+    { key: "Release", value: <strong>v1.0</strong> },
+  ]}
 />
 ```
 

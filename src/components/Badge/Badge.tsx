@@ -40,7 +40,7 @@ export const Badge: React.FC<BadgeProps> = ({
       variantStyles[variant],
       sizeStyles[size],
       rounded ? "rounded-full" : "rounded-md",
-      className
+      className,
     )}
   >
     {children}

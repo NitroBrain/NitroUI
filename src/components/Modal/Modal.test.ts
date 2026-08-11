@@ -4,21 +4,21 @@ import { vi } from "vitest";
 import Modal from "./Modal";
 
 describe("Modal", () => {
-	it("renders the dialog and closes on Escape", () => {
-		const handleClose = vi.fn();
+  it("renders the dialog and closes on Escape", () => {
+    const handleClose = vi.fn();
 
-		render(
-			React.createElement(Modal, {
-				isOpen: true,
-				onClose: handleClose,
-				title: "Confirm action",
-				children: "Modal body",
-			})
-		);
+    render(
+      React.createElement(Modal, {
+        isOpen: true,
+        onClose: handleClose,
+        title: "Confirm action",
+        children: "Modal body",
+      }),
+    );
 
-		expect(screen.getByRole("dialog", { name: /confirm action/i })).toBeInTheDocument();
-		fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.getByRole("dialog", { name: /confirm action/i })).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: "Escape" });
 
-		expect(handleClose).toHaveBeenCalledTimes(1);
-	});
+    expect(handleClose).toHaveBeenCalledTimes(1);
+  });
 });

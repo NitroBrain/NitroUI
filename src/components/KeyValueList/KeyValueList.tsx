@@ -12,7 +12,12 @@ export interface KeyValueListProps {
 }
 
 export const KeyValueList: React.FC<KeyValueListProps> = ({ items, className = "" }) => (
-  <dl className={clsx("w-full divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white", className)}>
+  <dl
+    className={clsx(
+      "w-full divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white",
+      className,
+    )}
+  >
     {items.map((item) => (
       <div key={item.key} className="grid grid-cols-2 gap-3 px-4 py-3 text-sm">
         <dt className="font-medium text-slate-600">{item.key}</dt>

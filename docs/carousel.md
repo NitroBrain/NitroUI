@@ -58,9 +58,9 @@ import { Carousel } from "@nitrobrain/ui";
 
 ```tsx
 <Carousel
-	autoSlide
-	autoSlideInterval={5000}
-	items={[<div key="1">Overview</div>, <div key="2">Details</div>]}
+  autoSlide
+  autoSlideInterval={5000}
+  items={[<div key="1">Overview</div>, <div key="2">Details</div>]}
 />
 ```
 

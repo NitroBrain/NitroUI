@@ -24,7 +24,14 @@ const variants: Variants = {
   text: modernVariantStyles.text,
 };
 
-type NavItem = { id: string; label: string; icon?: React.ElementType; href?: string; badge?: number; children?: NavItem[] };
+type NavItem = {
+  id: string;
+  label: string;
+  icon?: React.ElementType;
+  href?: string;
+  badge?: number;
+  children?: NavItem[];
+};
 
 interface SidebarProps {
   sections: { title: string; items: NavItem[] }[];
@@ -91,7 +98,8 @@ const Sidebar: React.FC<SidebarProps> = ({
   const isActive = (id?: string) => !!id && id === activeItemId;
 
   const surfaceStyles: Record<NonNullable<SidebarProps["surface"]>, string> = {
-    glass: "bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/65 border-r border-slate-200/70",
+    glass:
+      "bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/65 border-r border-slate-200/70",
     solid: "bg-white border-r border-slate-200/70",
     muted: "bg-slate-50/90 border-r border-slate-200/60",
   };
@@ -108,11 +116,16 @@ const Sidebar: React.FC<SidebarProps> = ({
     text: "bg-slate-100 text-slate-900",
   };
 
-  const baseItem: string = "group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm leading-6 transition-colors duration-200 ui-focus-ring ui-interactive ui-press";
-  const idleItem: string = "border border-transparent bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/80";
+  const baseItem: string =
+    "group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm leading-6 transition-colors duration-200 ui-focus-ring ui-interactive ui-press";
+  const idleItem: string =
+    "border border-transparent bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/80";
   const activeItem: string = navActiveStyles[variant];
   const iconCls: string = "h-5 w-5 shrink-0";
-  const sectionTitleCls: string = clsx("text-[11px] font-medium text-slate-500 px-2 mb-2 tracking-wide uppercase", sectionTitleClassName);
+  const sectionTitleCls: string = clsx(
+    "text-[11px] font-medium text-slate-500 px-2 mb-2 tracking-wide uppercase",
+    sectionTitleClassName,
+  );
   const resolvedFooter = typeof footer === "function" ? footer(collapsed) : footer;
 
   const handleDirectItemSelect = (item: NavItem) => {
@@ -144,7 +157,9 @@ const Sidebar: React.FC<SidebarProps> = ({
         className={clsx(
           "w-full text-left rounded-lg px-3 py-1.5 text-sm transition-colors ui-focus-ring ui-interactive ui-press",
           childItemClassName,
-          childActive ? clsx(activeItem, childActiveItemClassName || activeItemClassName) : idleItem
+          childActive
+            ? clsx(activeItem, childActiveItemClassName || activeItemClassName)
+            : idleItem,
         )}
       >
         <span className={clsx(childActive ? "font-medium" : "text-slate-600")}>{child.label}</span>
@@ -158,7 +173,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         "h-screen flex flex-col transition-[width] duration-300 ease-in-out",
         surfaceStyles[surface],
         sticky && "sticky top-0",
-        className
+        className,
       )}
       style={{ width: collapsed ? collapsedWidthPx : expandedWidthPx }}
     >
@@ -166,12 +181,14 @@ const Sidebar: React.FC<SidebarProps> = ({
         className={clsx(
           "flex items-center px-3 py-3 border-b border-slate-200/70 bg-transparent",
           collapsed ? "justify-center" : "justify-between",
-          headerClassName
+          headerClassName,
         )}
       >
         {!collapsed && (
           <div className="transition-opacity duration-200 min-w-0">
-            {logo ?? <span className="font-semibold text-base tracking-tight text-slate-900">NitroUI</span>}
+            {logo ?? (
+              <span className="font-semibold text-base tracking-tight text-slate-900">NitroUI</span>
+            )}
           </div>
         )}
         {showCollapseButton && (
@@ -204,22 +221,34 @@ const Sidebar: React.FC<SidebarProps> = ({
                       baseItem,
                       itemClassName,
                       active ? clsx(activeItem, activeItemClassName) : idleItem,
-                      collapsed && "justify-center px-2"
+                      collapsed && "justify-center px-2",
                     )}
                   >
-                    {item.icon && <item.icon className={clsx(iconCls, active ? "opacity-100" : "opacity-80")} />}
+                    {item.icon && (
+                      <item.icon className={clsx(iconCls, active ? "opacity-100" : "opacity-80")} />
+                    )}
                     {!collapsed && (
                       <span className={clsx("truncate", active ? "font-medium" : "text-slate-700")}>
                         {item.label}
                       </span>
                     )}
                     {!!item.badge && !collapsed && !hasChildren && (
-                      <span className={clsx("ml-auto text-[11px] px-2 py-0.5 rounded-full font-medium", theme.badge)}>
+                      <span
+                        className={clsx(
+                          "ml-auto text-[11px] px-2 py-0.5 rounded-full font-medium",
+                          theme.badge,
+                        )}
+                      >
                         {item.badge}
                       </span>
                     )}
                     {hasChildren && !collapsed && (
-                      <ChevronDown className={clsx("ml-auto h-4 w-4 transition-transform", openSub && "rotate-180")} />
+                      <ChevronDown
+                        className={clsx(
+                          "ml-auto h-4 w-4 transition-transform",
+                          openSub && "rotate-180",
+                        )}
+                      />
                     )}
                   </button>
 
@@ -227,7 +256,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     <div
                       className={clsx(
                         "pl-9 mt-1 space-y-1 overflow-hidden transition-all duration-200",
-                        openSub ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                        openSub ? "max-h-96 opacity-100" : "max-h-0 opacity-0",
                       )}
                     >
                       {item.children!.map(renderChildItem)}

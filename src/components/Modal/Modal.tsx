@@ -47,7 +47,10 @@ const Modal: React.FC<ModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-slate-900/40 backdrop-blur-[2px] transition-opacity duration-200" role="presentation">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-slate-900/40 backdrop-blur-[2px] transition-opacity duration-200"
+      role="presentation"
+    >
       <div
         className={`ui-surface rounded-2xl shadow-xl shadow-slate-900/10 ${sizeStyles[size]} ${className}`}
         role="dialog"
@@ -56,7 +59,9 @@ const Modal: React.FC<ModalProps> = ({
       >
         {title && (
           <div className="flex justify-between items-center p-4 border-b border-slate-200">
-            <h3 id="modal-title" className="text-lg font-semibold text-slate-900 tracking-tight">{title}</h3>
+            <h3 id="modal-title" className="text-lg font-semibold text-slate-900 tracking-tight">
+              {title}
+            </h3>
             <button
               onClick={onClose}
               className="text-slate-500 hover:text-slate-700 ui-focus-ring ui-interactive ui-press"

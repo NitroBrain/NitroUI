@@ -60,7 +60,7 @@ import { Button } from "@nitrobrain/ui";
 
 ```tsx
 <Button loading appearance="outlined">
-	Saving...
+  Saving...
 </Button>
 ```
 

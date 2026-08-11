@@ -26,7 +26,7 @@ export const Chip: React.FC<ChipProps> = ({
     className={clsx(
       "inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm tracking-tight",
       variantStyles[variant],
-      className
+      className,
     )}
   >
     {label}

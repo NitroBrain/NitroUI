@@ -35,7 +35,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         max={max}
         className={clsx(
           "h-2 w-full overflow-hidden rounded-full [&::-webkit-progress-bar]:rounded-full [&::-webkit-progress-bar]:bg-slate-200 [&::-webkit-progress-value]:rounded-full",
-          variantStyles[variant]
+          variantStyles[variant],
         )}
       />
       {showLabel && <p className="mt-1 text-xs font-medium text-slate-600">{percent}%</p>}

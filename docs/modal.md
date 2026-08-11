@@ -55,7 +55,7 @@ import { Modal } from "@nitrobrain/ui";
 
 ```tsx
 <Modal isOpen={true} onClose={() => setOpen(false)} title="Delete item">
-	This action cannot be undone.
+  This action cannot be undone.
 </Modal>
 ```
 
@@ -63,12 +63,12 @@ import { Modal } from "@nitrobrain/ui";
 
 ```tsx
 <Modal
-	isOpen
-	onClose={() => setOpen(false)}
-	title="Publish changes"
-	footer={<Button>Publish</Button>}
+  isOpen
+  onClose={() => setOpen(false)}
+  title="Publish changes"
+  footer={<Button>Publish</Button>}
 >
-	Review the final version before publishing.
+  Review the final version before publishing.
 </Modal>
 ```
 

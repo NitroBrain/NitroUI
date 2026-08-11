@@ -62,10 +62,10 @@ import { Card } from "@nitrobrain/ui";
 
 ```tsx
 <Card
-	title="New release"
-	description="Version 1.0 is ready for production use."
-	imageUrl="/release.png"
-	buttonLabel="Read more"
+  title="New release"
+  description="Version 1.0 is ready for production use."
+  imageUrl="/release.png"
+  buttonLabel="Read more"
 />
 ```
 

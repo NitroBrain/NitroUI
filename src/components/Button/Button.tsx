@@ -17,8 +17,7 @@ type Sizes = {
   [key in Size]: string;
 };
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
   size?: Size;
   appearance?: Appearance;
@@ -42,7 +41,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       type,
       ...props
     },
-    ref
+    ref,
   ) => {
     const baseStyles =
       "inline-flex items-center justify-center gap-2 rounded-xl font-medium tracking-tight ui-interactive ui-focus-ring ui-hover-lift ui-press disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none";
@@ -65,7 +64,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           {
             "w-full": fullWidth,
           },
-          className
+          className,
         )}
         type={type ?? "button"}
         disabled={disabled || loading}
@@ -75,7 +74,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {children}
       </button>
     );
-  }
+  },
 );
 
 Button.displayName = "Button";

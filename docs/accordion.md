@@ -53,10 +53,10 @@ import { Accordion } from "@nitrobrain/ui";
 
 ```tsx
 <Accordion
-	items={[
-		{ id: "one", header: "Shipping", content: "Orders ship in 1-2 business days." },
-		{ id: "two", header: "Returns", content: "Returns are accepted within 30 days." },
-	]}
+  items={[
+    { id: "one", header: "Shipping", content: "Orders ship in 1-2 business days." },
+    { id: "two", header: "Returns", content: "Returns are accepted within 30 days." },
+  ]}
 />
 ```
 
@@ -64,12 +64,12 @@ import { Accordion } from "@nitrobrain/ui";
 
 ```tsx
 <Accordion
-	allowMultiple
-	defaultOpenIds={["shipping"]}
-	items={[
-		{ id: "shipping", header: "Shipping", content: "Standard and express shipping are available." },
-		{ id: "billing", header: "Billing", content: "Invoices are available from the billing tab." },
-	]}
+  allowMultiple
+  defaultOpenIds={["shipping"]}
+  items={[
+    { id: "shipping", header: "Shipping", content: "Standard and express shipping are available." },
+    { id: "billing", header: "Billing", content: "Invoices are available from the billing tab." },
+  ]}
 />
 ```
 

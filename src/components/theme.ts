@@ -1,13 +1,5 @@
 export type Variant =
-  | "primary"
-  | "white"
-  | "secondary"
-  | "success"
-  | "info"
-  | "warning"
-  | "help"
-  | "danger"
-  | "text";
+  "primary" | "white" | "secondary" | "success" | "info" | "warning" | "help" | "danger" | "text";
 
 export type VariantStyles = {
   filled: string;
@@ -45,10 +37,8 @@ export const modernVariantStyles: Record<Variant, VariantStyles> = {
     badge: "bg-emerald-600 text-white",
   },
   info: {
-    filled:
-      "bg-sky-600 text-white border border-sky-700 hover:bg-sky-500 focus:ring-sky-200",
-    outlined:
-      "border border-sky-300 bg-sky-50 text-sky-700 hover:bg-sky-100 focus:ring-sky-200",
+    filled: "bg-sky-600 text-white border border-sky-700 hover:bg-sky-500 focus:ring-sky-200",
+    outlined: "border border-sky-300 bg-sky-50 text-sky-700 hover:bg-sky-100 focus:ring-sky-200",
     badge: "bg-sky-600 text-white",
   },
   warning: {
@@ -66,8 +56,7 @@ export const modernVariantStyles: Record<Variant, VariantStyles> = {
     badge: "bg-violet-600 text-white",
   },
   danger: {
-    filled:
-      "bg-rose-600 text-white border border-rose-700 hover:bg-rose-500 focus:ring-rose-200",
+    filled: "bg-rose-600 text-white border border-rose-700 hover:bg-rose-500 focus:ring-rose-200",
     outlined:
       "border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 focus:ring-rose-200",
     badge: "bg-rose-600 text-white",
