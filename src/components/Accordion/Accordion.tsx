@@ -10,6 +10,11 @@ import {
 } from "lucide-react";
 import { modernVariantStyles, type Variant } from "../theme";
 
+// TODO: Enhance accordion ui and functionalities
+// TODO: Clean up code if needed
+// TODO: Update variable, func, interface namings if its wrong
+// TODO: Improve modularity and code structure
+
 type AccordionItem = { id: string; header: string; content: React.ReactNode };
 
 const variants: Record<
