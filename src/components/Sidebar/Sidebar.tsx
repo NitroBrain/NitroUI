@@ -117,7 +117,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const handleDirectItemSelect = (item: NavItem) => {
     onItemSelect?.(item.id);
-    if (item.href) globalThis.location.assign(item.href);
+    if (item.href && typeof window !== "undefined") globalThis.location.assign(item.href);
   };
 
   const handleItemClick = (item: NavItem, hasChildren: boolean) => {
@@ -131,7 +131,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const handleChildItemClick = (child: NavItem) => {
     onItemSelect?.(child.id);
-    if (child.href) globalThis.location.assign(child.href);
+    if (child.href && typeof window !== "undefined") globalThis.location.assign(child.href);
   };
 
   const renderChildItem = (child: NavItem) => {
