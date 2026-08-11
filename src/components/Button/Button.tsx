@@ -39,6 +39,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       fullWidth = false,
       className,
       disabled,
+      type,
       ...props
     },
     ref
@@ -66,6 +67,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           },
           className
         )}
+        type={type ?? "button"}
         disabled={disabled || loading}
         {...props}
       >
