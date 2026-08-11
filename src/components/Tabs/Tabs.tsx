@@ -72,11 +72,12 @@ const Tabs: React.FC<TabsProps> = ({
 
   return (
     <div className={`w-full max-w-2xl flex flex-col md:flex-row ${className}`}>
-      <div className="flex md:flex-col w-full md:w-1/4 pr-0 md:pr-4 gap-2">
+      <div className="flex md:flex-col w-full md:w-1/4 pr-0 md:pr-4 gap-2" role="tablist" aria-orientation="vertical">
         {items.map((item) => {
           const Icon = item.icon || variants[variant].icon;
           return (
             <button
+              type="button"
               key={item.id}
               className={`rounded-xl flex items-center gap-2 px-3 py-2 text-xs sm:text-sm md:text-base font-medium tracking-tight transition-all duration-200 ease-in-out ${
                 activeTabId === item.id
