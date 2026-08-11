@@ -78,6 +78,7 @@ const Select: React.FC<SelectProps> = ({
   return (
     <div className={`w-full max-w-xs ${borderColor} rounded-xl ${className}`}>
       <button
+        type="button"
         className={`w-full rounded-xl ${variants[variant].outlined} px-3 py-2 text-sm font-medium tracking-tight flex items-center justify-between ui-focus-ring ui-interactive ui-hover-lift ui-press`}
         onClick={() => setIsOpen((prev) => !prev)}
       >
@@ -102,6 +103,7 @@ const Select: React.FC<SelectProps> = ({
             return (
               <button
                 key={option.id}
+                type="button"
                 className={`w-full text-left px-3 py-2 text-sm font-medium tracking-tight transition-all duration-200 ease-in-out ${
                   selectedOptionId === option.id ? variants[variant].filled : ""
                 } ${selectedOptionId === option.id ? "" : "text-slate-700 hover:bg-slate-50"} ui-focus-ring ui-press`}
