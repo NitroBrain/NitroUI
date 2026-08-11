@@ -27,14 +27,14 @@ const variantStyles: Record<Variant, string> = {
 };
 
 const sizeStyles: Record<Size, string> = {
-  sm: "w-64 p-4",
-  md: "w-80 p-6",
-  lg: "w-96 p-8",
+  sm: "w-full p-4",
+  md: "w-full p-6",
+  lg: "w-full p-8",
 };
 
 const orientationStyles: Record<Orientation, string> = {
   vertical: "flex flex-col",
-  horizontal: "flex flex-row items-center gap-6 w-[700px]",
+  horizontal: "flex flex-row items-center gap-6 w-full",
 };
 
 const Card: React.FC<CardProps> = ({
