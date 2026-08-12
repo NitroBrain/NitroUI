@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { ChevronDown, ChevronLeft } from "lucide-react";
 import clsx from "clsx";
-import { modernVariantStyles, type Variant } from "../theme";
+import { variantStyles, type Variant } from "../theme";
 
 type Variants = Record<
   Variant,
@@ -13,15 +13,15 @@ type Variants = Record<
 >;
 
 const variants: Variants = {
-  primary: modernVariantStyles.primary,
-  white: modernVariantStyles.white,
-  secondary: modernVariantStyles.secondary,
-  success: modernVariantStyles.success,
-  info: modernVariantStyles.info,
-  warning: modernVariantStyles.warning,
-  help: modernVariantStyles.help,
-  danger: modernVariantStyles.danger,
-  text: modernVariantStyles.text,
+  primary: variantStyles.primary,
+  white: variantStyles.white,
+  secondary: variantStyles.secondary,
+  success: variantStyles.success,
+  info: variantStyles.info,
+  warning: variantStyles.warning,
+  help: variantStyles.help,
+  danger: variantStyles.danger,
+  text: variantStyles.text,
 };
 
 type NavItem = {

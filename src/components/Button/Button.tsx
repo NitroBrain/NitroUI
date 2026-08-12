@@ -1,7 +1,7 @@
 import React, { forwardRef } from "react";
 import clsx from "clsx";
 import { Spinner } from "./Icon";
-import { modernVariantStyles, type Variant } from "../theme";
+import { variantStyles, type Variant } from "../theme";
 
 export type Appearance = "filled" | "outlined";
 
@@ -46,7 +46,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const baseStyles =
       "inline-flex items-center justify-center gap-2 rounded-xl font-medium tracking-tight ui-interactive ui-focus-ring ui-hover-lift ui-press disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none";
 
-    const variants: Variants = modernVariantStyles;
+    const variants: Variants = variantStyles;
 
     const sizes: Sizes = {
       sm: "px-3 py-1.5 text-sm",

@@ -7,7 +7,7 @@ export type VariantStyles = {
   badge: string;
 };
 
-export const modernVariantStyles: Record<Variant, VariantStyles> = {
+export const variantStyles: Record<Variant, VariantStyles> = {
   primary: {
     filled:
       "bg-slate-900 text-white border border-slate-900 hover:bg-slate-800 focus:ring-slate-300",

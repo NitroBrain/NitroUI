@@ -1,44 +1,44 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft } from "lucide-react";
-import { modernVariantStyles, type Variant } from "../theme";
+import { variantStyles, type Variant } from "../theme";
 
 type Direction = "left" | "right" | "top" | "bottom";
 
 const variants: Record<Variant, { filled: string; outlined: string; icon: React.ElementType }> = {
   primary: {
-    ...modernVariantStyles.primary,
+    ...variantStyles.primary,
     icon: ChevronLeft,
   },
   white: {
-    ...modernVariantStyles.white,
+    ...variantStyles.white,
     icon: ChevronLeft,
   },
   secondary: {
-    ...modernVariantStyles.secondary,
+    ...variantStyles.secondary,
     icon: ChevronLeft,
   },
   success: {
-    ...modernVariantStyles.success,
+    ...variantStyles.success,
     icon: ChevronLeft,
   },
   info: {
-    ...modernVariantStyles.info,
+    ...variantStyles.info,
     icon: ChevronLeft,
   },
   warning: {
-    ...modernVariantStyles.warning,
+    ...variantStyles.warning,
     icon: ChevronLeft,
   },
   help: {
-    ...modernVariantStyles.help,
+    ...variantStyles.help,
     icon: ChevronLeft,
   },
   danger: {
-    ...modernVariantStyles.danger,
+    ...variantStyles.danger,
     icon: ChevronLeft,
   },
   text: {
-    ...modernVariantStyles.text,
+    ...variantStyles.text,
     icon: ChevronLeft,
   },
 };

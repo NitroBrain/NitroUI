@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { AlertTriangle, CheckCircle, Circle, HelpCircle, Info, XCircle } from "lucide-react";
-import { modernVariantStyles, type Variant } from "../theme";
+import { variantStyles, type Variant } from "../theme";
 
 type TabItem = {
   id: string;
@@ -11,39 +11,39 @@ type TabItem = {
 
 const variants: Record<Variant, { filled: string; outlined: string; icon: React.ElementType }> = {
   primary: {
-    ...modernVariantStyles.primary,
+    ...variantStyles.primary,
     icon: Info,
   },
   white: {
-    ...modernVariantStyles.white,
+    ...variantStyles.white,
     icon: Circle,
   },
   secondary: {
-    ...modernVariantStyles.secondary,
+    ...variantStyles.secondary,
     icon: Circle,
   },
   success: {
-    ...modernVariantStyles.success,
+    ...variantStyles.success,
     icon: CheckCircle,
   },
   info: {
-    ...modernVariantStyles.info,
+    ...variantStyles.info,
     icon: Info,
   },
   warning: {
-    ...modernVariantStyles.warning,
+    ...variantStyles.warning,
     icon: AlertTriangle,
   },
   help: {
-    ...modernVariantStyles.help,
+    ...variantStyles.help,
     icon: HelpCircle,
   },
   danger: {
-    ...modernVariantStyles.danger,
+    ...variantStyles.danger,
     icon: XCircle,
   },
   text: {
-    ...modernVariantStyles.text,
+    ...variantStyles.text,
     icon: Info,
   },
 };

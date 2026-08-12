@@ -8,7 +8,7 @@ import {
   XCircle,
   ChevronDown,
 } from "lucide-react";
-import { modernVariantStyles, type Variant } from "../theme";
+import { variantStyles, type Variant } from "../theme";
 
 type AccordionItem = { id: string; header: string; content: React.ReactNode };
 
@@ -17,47 +17,47 @@ const variants: Record<
   { filled: string; outlined: string; icon: React.ElementType; focusRing: string }
 > = {
   primary: {
-    ...modernVariantStyles.primary,
+    ...variantStyles.primary,
     icon: Info,
     focusRing: "focus:ring-slate-200",
   },
   white: {
-    ...modernVariantStyles.white,
+    ...variantStyles.white,
     icon: Circle,
     focusRing: "focus:ring-slate-200",
   },
   secondary: {
-    ...modernVariantStyles.secondary,
+    ...variantStyles.secondary,
     icon: Circle,
     focusRing: "focus:ring-slate-200",
   },
   success: {
-    ...modernVariantStyles.success,
+    ...variantStyles.success,
     icon: CheckCircle,
     focusRing: "focus:ring-emerald-200",
   },
   info: {
-    ...modernVariantStyles.info,
+    ...variantStyles.info,
     icon: Info,
     focusRing: "focus:ring-sky-200",
   },
   warning: {
-    ...modernVariantStyles.warning,
+    ...variantStyles.warning,
     icon: AlertTriangle,
     focusRing: "focus:ring-amber-200",
   },
   help: {
-    ...modernVariantStyles.help,
+    ...variantStyles.help,
     icon: HelpCircle,
     focusRing: "focus:ring-violet-200",
   },
   danger: {
-    ...modernVariantStyles.danger,
+    ...variantStyles.danger,
     icon: XCircle,
     focusRing: "focus:ring-rose-200",
   },
   text: {
-    ...modernVariantStyles.text,
+    ...variantStyles.text,
     icon: Info,
     focusRing: "focus:ring-slate-200",
   },
