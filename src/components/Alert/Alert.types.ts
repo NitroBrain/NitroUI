@@ -10,7 +10,7 @@ export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: AlertVariant;
   styleType?: AlertStyle;
   title?: string;
-  size?: "sm" | "md" | "lg";
+  size?: SizeType;
   icon?: React.ElementType;
 }
 
