@@ -1,7 +1,7 @@
 import React from "react";
 import clsx from "clsx";
-import { variants } from "../Accordion/Accordion.variants";
 import { AlertSize, type AlertProps } from "./Alert.types";
+import { variantsAlert } from "./Alert.variants";
 
 const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   (
@@ -17,7 +17,7 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     },
     ref,
   ) => {
-    const Icon = icon || variants[variant].icon;
+    const Icon = icon || variantsAlert[variant].icon;
 
     return (
       <article
@@ -25,7 +25,7 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
         role="alert"
         className={clsx(
           "w-full rounded-lg p-4 duration-100",
-          variants[variant][styleType],
+          variantsAlert[variant][styleType],
           AlertSize[size],
           "ui-focus-ring",
           className,
