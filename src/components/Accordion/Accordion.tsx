@@ -1,75 +1,7 @@
 import React, { useState } from "react";
-import {
-  Info,
-  Circle,
-  CheckCircle,
-  AlertTriangle,
-  HelpCircle,
-  XCircle,
-  ChevronDown,
-} from "lucide-react";
-import { variantStyles, type Variant } from "../theme";
-
-type AccordionItem = { id: string; header: string; content: React.ReactNode };
-
-const variants: Record<
-  Variant,
-  { filled: string; outlined: string; icon: React.ElementType; focusRing: string }
-> = {
-  primary: {
-    ...variantStyles.primary,
-    icon: Info,
-    focusRing: "focus:ring-slate-200",
-  },
-  white: {
-    ...variantStyles.white,
-    icon: Circle,
-    focusRing: "focus:ring-slate-200",
-  },
-  secondary: {
-    ...variantStyles.secondary,
-    icon: Circle,
-    focusRing: "focus:ring-slate-200",
-  },
-  success: {
-    ...variantStyles.success,
-    icon: CheckCircle,
-    focusRing: "focus:ring-emerald-200",
-  },
-  info: {
-    ...variantStyles.info,
-    icon: Info,
-    focusRing: "focus:ring-sky-200",
-  },
-  warning: {
-    ...variantStyles.warning,
-    icon: AlertTriangle,
-    focusRing: "focus:ring-amber-200",
-  },
-  help: {
-    ...variantStyles.help,
-    icon: HelpCircle,
-    focusRing: "focus:ring-violet-200",
-  },
-  danger: {
-    ...variantStyles.danger,
-    icon: XCircle,
-    focusRing: "focus:ring-rose-200",
-  },
-  text: {
-    ...variantStyles.text,
-    icon: Info,
-    focusRing: "focus:ring-slate-200",
-  },
-};
-
-interface AccordionProps {
-  items: AccordionItem[];
-  variant?: Variant;
-  allowMultiple?: boolean;
-  defaultOpenIds?: string[];
-  className?: string;
-}
+import { ChevronDown } from "lucide-react";
+import type { AccordionProps } from "./Accordion.types";
+import { variants } from "./Accordion.variants";
 
 const Accordion: React.FC<AccordionProps> = ({
   items,
@@ -81,17 +13,15 @@ const Accordion: React.FC<AccordionProps> = ({
   const [openIds, setOpenIds] = useState<string[]>(defaultOpenIds);
   const Icon = variants[variant].icon;
 
-  const toggleMultiple = (id: string) => {
-    setOpenIds((prev) =>
-      prev.includes(id) ? prev.filter((itemId) => itemId !== id) : [...prev, id],
-    );
-  };
+  const toggleItem = (id: string) => {
+    setOpenIds((prev) => {
+      if (allowMultiple) {
+        return prev.includes(id) ? prev.filter((itemId) => itemId !== id) : [...prev, id];
+      }
 
-  const toggleSingle = (id: string) => {
-    setOpenIds((prev) => (prev.includes(id) ? [] : [id]));
+      return prev.includes(id) ? [] : [id];
+    });
   };
-
-  const toggleItem = allowMultiple ? toggleMultiple : toggleSingle;
 
   return (
     <div className={`w-full max-w-2xl ${className}`}>
@@ -100,7 +30,7 @@ const Accordion: React.FC<AccordionProps> = ({
         return (
           <div key={item.id} className="mb-2 last:mb-0">
             <button
-              className={`flex items-center gap-3 w-full p-3 text-left transition-all duration-300 ease-out ${
+              className={`flex items-center gap-3 w-full p-3 text-left transition-all duration-100 ease-out ${
                 isOpen ? variants[variant].filled : variants[variant].outlined
               } rounded-xl ui-focus-ring ui-hover-lift ui-press ${
                 variants[variant].focusRing || "focus:ring-slate-200"
@@ -120,7 +50,7 @@ const Accordion: React.FC<AccordionProps> = ({
 
             <div
               id={`accordion-content-${item.id}`}
-              className={`grid overflow-hidden transition-all duration-300 ease-in-out ${
+              className={`grid overflow-hidden ease-[cubic-bezier(0.22,1,0.36,1)] transition-all duration-300 ${
                 isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               }`}
             >
