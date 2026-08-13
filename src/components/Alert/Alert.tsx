@@ -1,67 +1,7 @@
 import React from "react";
 import clsx from "clsx";
-import { variantStyles, type Variant } from "../theme";
-import { Info, CheckCircle, AlertTriangle, XCircle, HelpCircle, Circle } from "lucide-react";
-
-export type AlertVariant = Variant;
-
-export type AlertStyle = "filled" | "outlined";
-
-export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: AlertVariant;
-  styleType?: AlertStyle;
-  title?: string;
-  size?: "sm" | "md" | "lg";
-  icon?: React.ElementType;
-}
-
-const variants: Record<
-  AlertVariant,
-  { filled: string; outlined: string; icon: React.ElementType }
-> = {
-  primary: {
-    ...variantStyles.primary,
-    icon: Info,
-  },
-  white: {
-    ...variantStyles.white,
-    icon: Circle,
-  },
-  secondary: {
-    ...variantStyles.secondary,
-    icon: Circle,
-  },
-  success: {
-    ...variantStyles.success,
-    icon: CheckCircle,
-  },
-  info: {
-    ...variantStyles.info,
-    icon: Info,
-  },
-  warning: {
-    ...variantStyles.warning,
-    icon: AlertTriangle,
-  },
-  help: {
-    ...variantStyles.help,
-    icon: HelpCircle,
-  },
-  danger: {
-    ...variantStyles.danger,
-    icon: XCircle,
-  },
-  text: {
-    ...variantStyles.text,
-    icon: Info,
-  },
-};
-
-const sizes: Record<"sm" | "md" | "lg", string> = {
-  sm: "px-3 py-3 text-sm",
-  md: "px-4 py-4 text-base",
-  lg: "px-5 py-5 text-lg",
-};
+import { AlertSize, type AlertProps } from "./Alert.types";
+import { variantsAlert } from "./Alert.variants";
 
 export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   (
@@ -77,7 +17,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     },
     ref,
   ) => {
-    const Icon = icon || variants[variant].icon;
+    const Icon = icon || variantsAlert[variant].icon;
 
     return (
       <article
@@ -85,8 +25,8 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
         role="alert"
         className={clsx(
           "w-full rounded-lg p-4 duration-100",
-          variants[variant][styleType],
-          sizes[size],
+          variantsAlert[variant][styleType],
+          AlertSize[size],
           "ui-focus-ring",
           className,
         )}
@@ -103,5 +43,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     );
   },
 );
+
+export default Alert;
 
 Alert.displayName = "Alert";
