@@ -3,6 +3,7 @@ import { Menu, X, Search } from "lucide-react";
 import Input from "../Input/Input";
 import clsx from "clsx";
 import { type Variant } from "../theme";
+import type { BorderRadius } from "../../type/common";
 
 interface NavItem {
   id: string;
@@ -13,7 +14,7 @@ interface NavItem {
 interface NavbarProps {
   variant?: Variant;
   surface?: "glass" | "solid" | "muted";
-  rounded?: "none" | "lg" | "xl" | "2xl";
+  rounded?: BorderRadius,
   sticky?: boolean;
   centerItems?: boolean;
   items?: NavItem[];
@@ -205,7 +206,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 "block border-b border-slate-100 px-0 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors ui-focus-ring ui-interactive ui-press last:border-b-0",
                 mobileItemClassName,
                 activeItemId === item.id &&
-                  clsx("border-slate-300", activeItemStyles[variant], activeItemClassName),
+                clsx("border-slate-300", activeItemStyles[variant], activeItemClassName),
               )}
             >
               {item.label}
