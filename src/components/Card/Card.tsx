@@ -1,9 +1,8 @@
 import React from "react";
 import { Button } from "../Button";
+import type { Orientation, Size } from "../../type/common";
 
 type Variant = "default" | "glass" | "gradient" | "minimal" | "outlined";
-type Size = "sm" | "md" | "lg";
-type Orientation = "vertical" | "horizontal";
 
 interface CardProps {
   title: string;
