@@ -1,0 +1,99 @@
+import React from "react";
+import { Button } from "../Button";
+import { Eye, Hash, History } from "lucide-react";
+import { Badge } from "../Badge";
+
+type Variant = "default" | "glass" | "gradient" | "minimal" | "outlined";
+type Size = "sm" | "md" | "lg";
+type Orientation = "vertical" | "horizontal";
+
+interface CardProps {
+  title: string;
+  description: string;
+  variant?: Variant;
+  size?: Size;
+  tags?: string[];
+  views: number;
+  orientation?: Orientation;
+  imageUrl?: string;
+  buttonLabel?: string;
+  onButtonClick?: () => void;
+  className?: string;
+  children?: React.ReactNode;
+}
+
+const variantStyles: Record<Variant, string> = {
+  default: "ui-surface",
+  glass: "bg-white/80 backdrop-blur-xl border border-slate-200 shadow-sm",
+  gradient: "bg-slate-900 text-white border border-slate-900 shadow-md",
+  minimal: "bg-transparent dark:bg-transparent border-0 shadow-none",
+  outlined: "bg-transparent dark:bg-transparent border border-slate-300 shadow-none",
+};
+
+const sizeStyles: Record<Size, string> = {
+  sm: "w-64 p-4",
+  md: "w-80 p-6",
+  lg: "w-96 p-8",
+};
+
+const orientationStyles: Record<Orientation, string> = {
+  vertical: "flex flex-col",
+  horizontal: "flex flex-row items-center gap-6 w-full",
+};
+
+const PostCard: React.FC<CardProps> = ({
+  title,
+  description,
+  variant = "default",
+  size = "md",
+  tags,
+  views,
+  orientation = "vertical",
+  imageUrl,
+  buttonLabel = "Learn More",
+  onButtonClick,
+  className = "",
+  children,
+}) => {
+  return (
+    <div
+      className={`rounded-xl transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 ${variantStyles[variant]} ${sizeStyles[size]} ${orientationStyles[orientation]} ${className}`}
+    >
+      {imageUrl && (
+        <img
+          src={imageUrl}
+          alt={title}
+          className={`rounded-lg mb-4 object-cover ${
+            orientation === "horizontal" ? "w-20 h-full" : "w-full h-48"
+          }`}
+        />
+      )}
+      <div className="flex flex-col flex-1">
+        <h3 className="text-lg font-semibold mb-2 dark:text-black tracking-tight">{title}</h3>
+        <div className="flex items-center gap-2 text-slate-500 text-nowrap">
+          <p className="flex items-center gap-1 text-[13px]">
+            <Eye size={14} />
+            <span className="pb-[3px]">{views} Views</span>
+          </p>
+          <p className="flex items-center gap-1 text-[13px]">
+            <History size={14} />
+            <span className="pb-[3px]">Updates 3 months ago</span>
+          </p>
+        </div>
+        <p className="text-sm  my-4 whitespace-pre-wrap break-words">{description}</p>
+        <div className="flex flex-wrap gap-2 mb-2">
+          {tags?.map((value) => (
+            <Badge>
+              <Hash size={12} />
+              {value}
+            </Badge>
+          ))}
+        </div>
+        {buttonLabel && <Button onClick={onButtonClick}>{buttonLabel}</Button>}
+        {children}
+      </div>
+    </div>
+  );
+};
+
+export default PostCard;
