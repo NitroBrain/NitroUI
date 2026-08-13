@@ -59,6 +59,7 @@ import {
   Play,
   Layers,
 } from "lucide-react";
+import PostCard from "./components/PostCard/PostCard";
 
 const navItems = [
   { id: "overview", label: "Overview", href: "#overview" },
@@ -703,6 +704,14 @@ export default function App() {
               </div>
             </Panel>
           </section>
+          <PostCard
+            size="sm"
+            views={40}
+            imageUrl="https://i.pinimg.com/736x/2d/95/e5/2d95e5886fc4c65a6778b5fee94a7d59.jpg"
+            title="Helllo"
+            description="This is new future in this world"
+            tags={["helo", "hola", "salam"]}
+          />
         </div>
       </main>
 
