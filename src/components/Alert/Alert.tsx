@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { AlertSize, type AlertProps } from "./Alert.types";
 import { variantsAlert } from "./Alert.variants";
 
-export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
+const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   (
     {
       variant = "primary",
@@ -43,5 +43,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     );
   },
 );
+
+export default Alert;
 
 Alert.displayName = "Alert";
