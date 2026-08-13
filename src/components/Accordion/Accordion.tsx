@@ -55,7 +55,7 @@ const Accordion: React.FC<AccordionProps> = ({
               }`}
             >
               <div className="overflow-hidden">
-                <div className="p-3 pl-10 bg-white text-slate-700 text-sm tracking-tight rounded-b-xl border border-t-0 border-slate-200">
+                <div className="p-3 pl-10 bg-white text-slate-700 text-sm tracking-tight">
                   {item.content}
                 </div>
               </div>
