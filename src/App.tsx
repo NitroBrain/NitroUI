@@ -36,6 +36,7 @@ import {
   Tabs,
   Timeline,
   Tooltip,
+  ThemeToggle
 } from "./components";
 import {
   ArrowRight,
@@ -127,28 +128,46 @@ const tableRows: DemoRow[] = [
   { id: "tabs", name: "Tabs", status: "Ready", variant: "Primary", notes: "Vertical nav rail" },
   { id: "modal", name: "Modal", status: "Ready", variant: "Controlled", notes: "Escape closes" },
 ];
-
 const cards = [
   <Card
     key="card-1"
     title="Launch checklist"
-    description="A compact card that pairs copy with a clear action."
+    description="Everything you need to prepare your next release."
     buttonLabel="Open checklist"
+    imageUrl="/user.jpg"
   />,
+
   <Card
     key="card-2"
-    title="Glass variant"
-    description="Same structure, different surface treatment."
+    title="Glass workspace"
+    description="A translucent surface with subtle depth and backdrop blur."
     variant="glass"
-    buttonLabel="Inspect"
+    buttonLabel="Explore"
   />,
+
   <Card
     key="card-3"
-    title="Horizontal card"
-    description="Designed to sit beside media or stats."
+    title="Release notes"
+    description="Review the latest changes, improvements, and fixes."
     variant="outlined"
     orientation="horizontal"
-    buttonLabel="Read more"
+    buttonLabel="Read notes"
+  />,
+
+  <Card
+    key="card-4"
+    title="Minimal documentation"
+    description="A quiet card style designed for content-heavy interfaces."
+    variant="minimal"
+    buttonLabel="View docs"
+  />,
+
+  <Card
+    key="card-5"
+    title="Dark workspace"
+    description="A high-contrast surface for focused actions and important content."
+    variant="gradient"
+    buttonLabel="Open workspace"
   />,
 ];
 
@@ -197,9 +216,12 @@ export default function App() {
           </div>
         }
         endSlot={
-          <Button size="sm" appearance="outlined" variant="primary">
-            View docs
-          </Button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Button size="sm" appearance="outlined" variant="primary">
+              View docs
+            </Button>
+          </div>
         }
       />
 
@@ -769,7 +791,7 @@ const timelineItems = [
 const carouselSlides = [
   <div
     key="slide-1"
-    className="grid gap-4 bg-gradient-to-br from-slate-900 to-slate-700 p-6 text-white sm:grid-cols-[1.1fr_0.9fr]"
+    className="grid gap-4 bg-gradient-to-br from-slate-900 to-slate-700 p-6 text-white sm:grid-cols-[1.1fr_0.9fr] h-full"
   >
     <div>
       <p className="text-xs uppercase tracking-[0.25em] text-slate-300">Slide 01</p>
@@ -783,7 +805,7 @@ const carouselSlides = [
       <ProgressBar value={68} variant="success" className="mt-4" />
     </div>
   </div>,
-  <div key="slide-2" className="grid gap-4 bg-white p-6 sm:grid-cols-[0.9fr_1.1fr]">
+  <div key="slide-2" className="grid gap-4 bg-white p-6 sm:grid-cols-[0.9fr_1.1fr] h-full">
     <Panel title="Carousel slide" description="The slide content can be any JSX.">
       <p className="text-sm text-slate-600">
         This is intentionally simple so the motion stays the focus.

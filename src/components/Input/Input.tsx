@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Eye, EyeOff, Search, X } from "lucide-react";
+import type { Size } from "../../type/common";
 
 type Variant = "default" | "outlined" | "filled";
-type Size = "sm" | "md" | "lg";
 
 interface InputProps {
   type?: "text" | "password" | "search" | "email" | "number";

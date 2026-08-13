@@ -1,7 +1,6 @@
 import React from "react";
 import clsx from "clsx";
-
-type AvatarSize = "sm" | "md" | "lg";
+import type { Size } from "../../type/common";
 
 type AvatarShape = "circle" | "rounded" | "square";
 
@@ -9,12 +8,12 @@ export interface AvatarProps {
   src?: string;
   alt?: string;
   name?: string;
-  size?: AvatarSize;
+  size?: Size;
   shape?: AvatarShape;
   className?: string;
 }
 
-const sizeStyles: Record<AvatarSize, string> = {
+const sizeStyles: Record<Size, string> = {
   sm: "h-8 w-8 text-xs",
   md: "h-10 w-10 text-sm",
   lg: "h-14 w-14 text-lg",

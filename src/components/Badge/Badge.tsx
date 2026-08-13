@@ -1,14 +1,13 @@
 import React from "react";
 import clsx from "clsx";
+import type { Size } from "../../type/common";
 
 type BadgeVariant = "neutral" | "primary" | "success" | "warning" | "danger" | "info";
-
-type BadgeSize = "sm" | "md";
 
 export interface BadgeProps {
   children: React.ReactNode;
   variant?: BadgeVariant;
-  size?: BadgeSize;
+  size?: Size;
   rounded?: boolean;
   className?: string;
 }
@@ -22,9 +21,10 @@ const variantStyles: Record<BadgeVariant, string> = {
   info: "bg-sky-100 text-sky-700 border border-sky-200",
 };
 
-const sizeStyles: Record<BadgeSize, string> = {
+const sizeStyles: Record<Size, string> = {
   sm: "px-2 py-0.5 text-xs",
   md: "px-2.5 py-1 text-sm",
+  lg: "px-3.5 py-1.5 text-lg",
 };
 
 export const Badge: React.FC<BadgeProps> = ({

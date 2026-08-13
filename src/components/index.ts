@@ -34,3 +34,4 @@ export { Panel } from "./Panel";
 export { SegmentedControl } from "./SegmentedControl";
 export { SimpleTable } from "./SimpleTable";
 export { StatusDot } from "./StatusDot";
+export { ThemeToggle } from "./ThemeToggle";

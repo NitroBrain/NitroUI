@@ -1,4 +1,6 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import React, { useState, useEffect } from "react";
+import { Button } from "../Button";
 
 interface CarouselProps {
   items: React.ReactNode[];
@@ -75,49 +77,29 @@ const Carousel: React.FC<CarouselProps> = ({
       </div>
       {items.length > 1 && (
         <>
-          <button
+          <Button
             onClick={goToPrevious}
-            className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2 shadow-sm border border-slate-200 ui-focus-ring ui-interactive ui-hover-lift ui-press"
+            className="absolute left-2 top-1/2"
             aria-label="Previous slide"
+            variant="white"
           >
-            <svg
-              className="w-5 h-5 text-slate-700"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M15 19l-7-7 7-7"
-              />
-            </svg>
-          </button>
-          <button
+            <ChevronLeft />
+          </Button>
+          <Button
             onClick={goToNext}
-            className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2 shadow-sm border border-slate-200 ui-focus-ring ui-interactive ui-hover-lift ui-press"
+            className="absolute right-2 top-1/2"
             aria-label="Next slide"
+            variant="white"
           >
-            <svg
-              className="w-5 h-5 text-slate-700"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+            <ChevronRight />
+          </Button>
           <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
             {items.map((item, index) => (
               <button
                 key={resolveNodeKey(item, "dot")}
                 onClick={() => goToIndex(index)}
-                className={`w-2 h-2 rounded-full ${
-                  currentIndex === index ? "bg-slate-900" : "bg-slate-300"
-                } ui-focus-ring ui-interactive ui-press`}
+                className={`w-2 h-2 rounded-full ${currentIndex === index ? "bg-slate-900" : "bg-slate-300"
+                  } ui-focus-ring ui-interactive ui-press`}
                 aria-label={`Go to slide ${index + 1}`}
               />
             ))}
