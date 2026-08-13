@@ -1,7 +1,7 @@
 import React from "react";
 import { type Variant } from "../theme";
+import type { Size } from "../../type/common";
 
-type Size = "sm" | "md" | "lg";
 const variants: Record<Variant, string> = {
   primary: "border-slate-900 bg-slate-900",
   white: "border-slate-300 bg-white",

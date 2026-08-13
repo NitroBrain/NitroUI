@@ -1,13 +1,13 @@
 import React from "react";
 import clsx from "clsx";
+import type { Size } from "../../type/common";
 
 type IconButtonVariant = "default" | "primary" | "danger";
-type IconButtonSize = "sm" | "md" | "lg";
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   icon: React.ReactNode;
   variant?: IconButtonVariant;
-  size?: IconButtonSize;
+  size?: Size;
   label: string;
 }
 
@@ -17,7 +17,7 @@ const variantStyles: Record<IconButtonVariant, string> = {
   danger: "bg-rose-600 text-white border border-rose-700 hover:bg-rose-500",
 };
 
-const sizeStyles: Record<IconButtonSize, string> = {
+const sizeStyles: Record<Size, string> = {
   sm: "h-8 w-8",
   md: "h-10 w-10",
   lg: "h-12 w-12",
