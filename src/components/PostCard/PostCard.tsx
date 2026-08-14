@@ -102,16 +102,16 @@ const PostCard: React.FC<CardProps> = ({
           </p>
         </div>
         {description && (
-        <p className="text-sm  my-4 whitespace-pre-wrap break-words">{description}</p>
+          <p className="text-sm  my-4 whitespace-pre-wrap break-words">{description}</p>
         )}
         {tags && (
-        <div className="flex flex-wrap gap-2 mb-2">
-          {tags?.map((value) => (
-            <Badge>
-              {value}
-            </Badge>
-          ))}
-        </div>
+          <div className="flex flex-wrap gap-2 mb-2">
+            {tags?.map((value) => (
+              <Badge>
+                {value}
+              </Badge>
+            ))}
+          </div>
         )}
         {buttonLabel && <Button onClick={onButtonClick}>{buttonLabel}</Button>}
         {children}
