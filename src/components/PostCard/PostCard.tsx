@@ -2,6 +2,7 @@ import React from "react";
 import { Button } from "../Button";
 import { Eye, History } from "lucide-react";
 import { Badge } from "../Badge";
+import formatRelativeTime from "../../utils/date/formatRelativeTime";
 
 type Variant = "default" | "glass" | "gradient" | "minimal" | "outlined";
 type Size = "sm" | "md" | "lg";
