@@ -6,6 +6,7 @@ import { Badge } from "../Badge";
 type Variant = "default" | "glass" | "gradient" | "minimal" | "outlined";
 type Size = "sm" | "md" | "lg";
 type Orientation = "vertical" | "horizontal";
+type TextSIze = "sm" | "md" | "lg";
 
 interface CardProps {
   title: string;
@@ -40,6 +41,12 @@ const sizeStyles: Record<Size, string> = {
 const orientationStyles: Record<Orientation, string> = {
   vertical: "flex flex-col",
   horizontal: "flex flex-row items-center gap-6 w-full",
+};
+
+const textSizeVariant: Record<TextSIze, string> = {
+  sm: "text-[13px]",
+  md: "text-[16px]",
+  lg: "text-[19px]",
 };
 
 const PostCard: React.FC<CardProps> = ({
