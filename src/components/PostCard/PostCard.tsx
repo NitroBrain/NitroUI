@@ -94,7 +94,7 @@ const PostCard: React.FC<CardProps> = ({
         >
           <p className="flex items-center gap-1">
             <Eye size={14} />
-            <span className="pb-[3px]">{views} Views</span>
+            <span className="pb-[3px]">{formatNumber(views)} Views</span>
           </p>
           <p className="flex items-center gap-1 text-[13px]">
             <History size={14} />
