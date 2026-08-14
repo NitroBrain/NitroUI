@@ -1,5 +1,6 @@
 import React from "react";
 import clsx from "clsx";
+import { Button } from "../Button";
 
 export interface PaginationProps {
   currentPage: number;
@@ -18,14 +19,14 @@ export const Pagination: React.FC<PaginationProps> = ({
 
   return (
     <nav aria-label="Pagination" className={clsx("inline-flex items-center gap-1", className)}>
-      <button
+      <Button
         type="button"
+        size="sm"
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
         disabled={currentPage === 1}
-        className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50 ui-focus-ring ui-interactive ui-hover-lift ui-press disabled:opacity-50 disabled:transform-none disabled:shadow-none"
       >
         Prev
-      </button>
+      </Button>
 
       {pages.map((page) => (
         <button
@@ -43,14 +44,14 @@ export const Pagination: React.FC<PaginationProps> = ({
         </button>
       ))}
 
-      <button
+      <Button
         type="button"
+        size="sm"
         onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
         disabled={currentPage === totalPages}
-        className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50 ui-focus-ring ui-interactive ui-hover-lift ui-press disabled:opacity-50 disabled:transform-none disabled:shadow-none"
       >
         Next
-      </button>
+      </Button>
     </nav>
   );
 };
