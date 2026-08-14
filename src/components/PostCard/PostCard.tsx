@@ -10,13 +10,14 @@ type Orientation = "vertical" | "horizontal";
 type TextSIze = "sm" | "md" | "lg";
 
 interface CardProps {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
   variant?: Variant;
   size?: Size;
   tags?: string[];
-  views: number;
+  views?: number;
   orientation?: Orientation;
+  textSize?: TextSIze;
   imageUrl?: string;
   buttonLabel?: string;
   onButtonClick?: () => void;
