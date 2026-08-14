@@ -98,7 +98,7 @@ const PostCard: React.FC<CardProps> = ({
           </p>
           <p className="flex items-center gap-1 text-[13px]">
             <History size={14} />
-            <span className="pb-[3px]">Updates 3 months ago</span>
+            <span className="pb-[3px]">Updates {formatRelativeTime(new Date(date))}</span>
           </p>
         </div>
         {description && (
