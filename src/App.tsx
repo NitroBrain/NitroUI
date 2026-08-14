@@ -706,7 +706,8 @@ export default function App() {
           </section>
           <PostCard
             size="sm"
-            views={40}
+            views={40000}
+            date="2022-05-13"
             imageUrl="https://i.pinimg.com/736x/2d/95/e5/2d95e5886fc4c65a6778b5fee94a7d59.jpg"
             title="Helllo"
             description="This is new future in this world"
