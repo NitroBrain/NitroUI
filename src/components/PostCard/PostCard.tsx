@@ -18,6 +18,7 @@ interface CardProps {
   imageUrl?: string;
   buttonLabel?: string;
   onButtonClick?: () => void;
+  date?: string;
   className?: string;
   children?: React.ReactNode;
 }
