@@ -1,6 +1,6 @@
 import React from "react";
 import { Button } from "../Button";
-import { Eye, Hash, History } from "lucide-react";
+import { Eye, History } from "lucide-react";
 import { Badge } from "../Badge";
 
 type Variant = "default" | "glass" | "gradient" | "minimal" | "outlined";
