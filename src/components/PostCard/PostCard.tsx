@@ -35,9 +35,9 @@ const variantStyles: Record<Variant, string> = {
 };
 
 const sizeStyles: Record<Size, string> = {
-  sm: "w-64 p-4",
-  md: "w-80 p-6",
-  lg: "w-96 p-8",
+  sm: "w-64 p-2",
+  md: "w-80 p-4",
+  lg: "w-96 p-6",
 };
 
 const orientationStyles: Record<Orientation, string> = {
@@ -89,8 +89,10 @@ const PostCard: React.FC<CardProps> = ({
       )}
       <div className="flex flex-col flex-1">
         <h3 className="text-lg font-semibold mb-2 dark:text-black tracking-tight">{title}</h3>
-        <div className="flex items-center gap-2 text-slate-500 text-nowrap">
-          <p className="flex items-center gap-1 text-[13px]">
+        <div
+          className={`flex items-center gap-2 text-slate-500 text-nowrap ${textSizeVariant[textSize]}`}
+        >
+          <p className="flex items-center gap-1">
             <Eye size={14} />
             <span className="pb-[3px]">{views} Views</span>
           </p>
@@ -99,7 +101,10 @@ const PostCard: React.FC<CardProps> = ({
             <span className="pb-[3px]">Updates 3 months ago</span>
           </p>
         </div>
+        {description && (
         <p className="text-sm  my-4 whitespace-pre-wrap break-words">{description}</p>
+        )}
+        {tags && (
         <div className="flex flex-wrap gap-2 mb-2">
           {tags?.map((value) => (
             <Badge>
@@ -108,6 +113,7 @@ const PostCard: React.FC<CardProps> = ({
             </Badge>
           ))}
         </div>
+        )}
         {buttonLabel && <Button onClick={onButtonClick}>{buttonLabel}</Button>}
         {children}
       </div>
