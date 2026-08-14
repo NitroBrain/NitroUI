@@ -58,6 +58,7 @@ const PostCard: React.FC<CardProps> = ({
   views,
   orientation = "vertical",
   imageUrl,
+  date = "",
   buttonLabel = "Learn More",
   onButtonClick,
   className = "",
