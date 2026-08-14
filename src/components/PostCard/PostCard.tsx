@@ -108,7 +108,6 @@ const PostCard: React.FC<CardProps> = ({
         <div className="flex flex-wrap gap-2 mb-2">
           {tags?.map((value) => (
             <Badge>
-              <Hash size={12} />
               {value}
             </Badge>
           ))}
