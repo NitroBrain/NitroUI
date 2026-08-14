@@ -64,6 +64,13 @@ const PostCard: React.FC<CardProps> = ({
   className = "",
   children,
 }) => {
+  function formatNumber(value: number) {
+    return new Intl.NumberFormat("en", {
+      notation: "compact",
+      maximumFractionDigits: 1,
+    }).format(value);
+  }
+
   return (
     <div
       className={`rounded-xl transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 ${variantStyles[variant]} ${sizeStyles[size]} ${orientationStyles[orientation]} ${className}`}
