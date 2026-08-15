@@ -14,7 +14,7 @@ const PostCard: React.FC<CardProps> = ({
   textSize = "sm",
   tags,
   views = 0,
-  orientation = "vertical",
+  orientation = "horizontal",
   imageUrl,
   date = "",
   className = "",
@@ -28,8 +28,8 @@ const PostCard: React.FC<CardProps> = ({
         <img
           src={imageUrl}
           alt={title}
-          className={`rounded-lg mb-4 object-cover ${
-            orientation === "horizontal" ? "w-20 h-full" : "w-full h-48"
+          className={`rounded-lg object-cover ${
+            orientation === "horizontal" ? "w-24 h-full" : "w-full h-48 mb-4"
           }`}
         />
       )}
