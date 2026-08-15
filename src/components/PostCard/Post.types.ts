@@ -13,8 +13,6 @@ export interface CardProps {
   orientation?: Orientation;
   textSize?: TextSIze;
   imageUrl?: string;
-  buttonLabel?: string;
-  onButtonClick?: () => void;
   date?: string;
   className?: string;
   children?: React.ReactNode;

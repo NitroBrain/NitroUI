@@ -1,5 +1,4 @@
 import React from "react";
-import { Button } from "../Button";
 import { Eye, History } from "lucide-react";
 import { Badge } from "../Badge";
 import formatRelativeTime from "../../utils/date/formatRelativeTime";
@@ -18,8 +17,6 @@ const PostCard: React.FC<CardProps> = ({
   orientation = "vertical",
   imageUrl,
   date = "",
-  buttonLabel = "Learn More",
-  onButtonClick,
   className = "",
   children,
 }) => {
