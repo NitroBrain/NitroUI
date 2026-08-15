@@ -61,6 +61,37 @@ import {
   Layers,
 } from "lucide-react";
 
+import { Github, Twitter } from "lucide-react";
+import Footer from "./components/Footer/Footer";
+import CodeSnippet from "./components/CodeSnippet/CodeSnippet";
+
+const footerSections = [
+  {
+    title: "Product",
+    links: [
+      { label: "Components", href: "/components" },
+      { label: "Documentation", href: "/docs" },
+      { label: "Changelog", href: "/changelog" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "GitHub", href: "https://github.com", external: true },
+      { label: "Examples", href: "/examples" },
+      { label: "Blog", href: "/blog" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
+      { label: "Privacy", href: "/privacy" },
+    ],
+  },
+];
+
 const navItems = [
   { id: "overview", label: "Overview", href: "#overview" },
   { id: "layout", label: "Layout", href: "#layout" },
@@ -210,7 +241,7 @@ export default function App() {
         onSearchChange={setSearchValue}
         searchPlaceholder="Search the showcase"
         userMenu={
-          <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-600">
+          <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-600">
             <Avatar name="Nitro Brain" size="sm" />
             <span className="hidden sm:inline">Preview mode</span>
           </div>
@@ -367,6 +398,24 @@ export default function App() {
                   ]}
                   variant="primary"
                 />
+
+                <CodeSnippet language="typescript" code=" import { useState } from 'react'; " />
+                <CodeSnippet language="javascript" code={` useEffect(() => {
+    let cancelled = false;
+
+    codeToTokens(code, {
+      lang: language,
+      theme: "light-plus",
+    }).then((result) => {
+      if (!cancelled) {
+        setTokens(result);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [code, language]); `} />
               </div>
             </Panel>
 
@@ -725,7 +774,33 @@ export default function App() {
               </div>
             </Panel>
           </section>
+
+          <Footer
+            brand="NitroUI"
+            align="left"
+            description="A modern React component library built for developers."
+            sections={footerSections}
+            socials={[
+              {
+                label: "GitHub",
+                href: "https://github.com",
+                icon: <Github className="h-4 w-4" />,
+              },
+              {
+                label: "Twitter",
+                href: "https://twitter.com",
+                icon: <Twitter className="h-4 w-4" />,
+              },
+            ]}
+            copyright="© 2026 NitroUI. All rights reserved."
+            bottomLinks={[
+              { label: "Terms", href: "/terms" },
+              { label: "Privacy", href: "/privacy" },
+            ]}
+          />
+
         </div>
+
       </main>
 
       <BottomNavbar
