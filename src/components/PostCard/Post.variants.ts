@@ -22,5 +22,5 @@ export const sizeStyles: Record<Size, string> = {
 
 export const orientationStyles: Record<Orientation, string> = {
   vertical: "flex flex-col",
-  horizontal: "flex flex-row items-center gap-6 w-full",
+  horizontal: "flex flex-row items-stretch gap-4 w-full",
 };
