@@ -57,7 +57,6 @@ const PostCard: React.FC<CardProps> = ({
             ))}
           </div>
         )}
-        {buttonLabel && <Button onClick={onButtonClick}>{buttonLabel}</Button>}
         {children}
       </div>
     </div>
