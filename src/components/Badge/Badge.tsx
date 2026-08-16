@@ -30,7 +30,7 @@ const sizeStyles: Record<Size, string> = {
 export const Badge: React.FC<BadgeProps> = ({
   children,
   variant = "neutral",
-  size = "md",
+  size = "sm",
   rounded = true,
   className = "",
 }) => (
