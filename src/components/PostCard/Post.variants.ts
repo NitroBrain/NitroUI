@@ -16,8 +16,8 @@ export const variantStyles: Record<Variant, string> = {
 
 export const sizeStyles: Record<Size, string> = {
   sm: "w-64 p-2",
-  md: "w-80 p-4",
-  lg: "w-96 p-6",
+  md: "w-80 p-3",
+  lg: "w-96 p-4",
 };
 
 export const orientationStyles: Record<Orientation, string> = {
