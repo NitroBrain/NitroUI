@@ -3,7 +3,7 @@ import { Eye, History } from "lucide-react";
 import { Badge } from "../Badge";
 import formatRelativeTime from "../../utils/date/formatRelativeTime";
 import type { CardProps } from "./Post.types";
-import { orientationStyles, sizeStyles, textSizeVariant, variantStyles } from "./Post.variants";
+import { imageStyles, orientationStyles, sizeStyles, textSizeVariant, variantStyles } from "./Post.variants";
 import { formatNumber } from "../../utils/numberFormatter/formatter";
 
 const PostCard: React.FC<CardProps> = ({
@@ -28,9 +28,7 @@ const PostCard: React.FC<CardProps> = ({
         <img
           src={imageUrl}
           alt={title}
-          className={`rounded-lg object-cover ${
-            orientation === "horizontal" ? "w-24 h-full" : "w-full h-48 mb-4"
-          }`}
+          className={imageStyles[orientation]}
         />
       )}
       <div className="flex flex-col flex-1">
@@ -53,7 +51,7 @@ const PostCard: React.FC<CardProps> = ({
         {tags && (
           <div className="flex flex-wrap gap-2 mb-2">
             {tags?.map((value) => (
-              <Badge key={value}>{value}</Badge>
+              <Badge key={value} size="sm">{value}</Badge>
             ))}
           </div>
         )}

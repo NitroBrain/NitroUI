@@ -1,9 +1,9 @@
 import type { Orientation, Size, TextSIze, Variant } from "./Post.types";
 
 export const textSizeVariant: Record<TextSIze, string> = {
-  sm: "text-[13px]",
-  md: "text-[16px]",
-  lg: "text-[19px]",
+  sm: "text-sm",
+  md: "text-md",
+  lg: "text-lg",
 };
 
 export const variantStyles: Record<Variant, string> = {
@@ -15,12 +15,17 @@ export const variantStyles: Record<Variant, string> = {
 };
 
 export const sizeStyles: Record<Size, string> = {
-  sm: "w-64 p-2",
-  md: "w-80 p-3",
-  lg: "w-96 p-4",
+  sm: "w-full max-w-sm p-2",
+  md: "w-full max-w-md p-2",
+  lg: "w-full max-w-lg p-2",
 };
 
 export const orientationStyles: Record<Orientation, string> = {
   vertical: "flex flex-col",
   horizontal: "flex flex-row items-stretch gap-4 w-full",
 };
+
+export const imageStyles = {
+  horizontal: "rounded-lg object-cover w-5/12 h-full",
+  vertical: "rounded-lg object-cover w-full h-48 mb-4",
+} satisfies Record<Orientation, string>;
