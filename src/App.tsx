@@ -266,8 +266,8 @@ export default function App() {
             activeItemId={selectedSidebarItem}
             onItemSelect={setSelectedSidebarItem}
             logo={
-              <div className="flex items-center gap-2">
-                <Rocket className="h-4 w-4 text-slate-700" />
+              <div className="flex items-center gap-2 whitespace-nowrap">
+                <Rocket className="h-4 w-4 text-slate-700" size={20} />
                 <span className="font-semibold tracking-tight text-slate-900">Component rail</span>
               </div>
             }
