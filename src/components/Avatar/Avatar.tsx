@@ -2,7 +2,7 @@ import React from "react";
 import clsx from "clsx";
 import type { AvatarProps } from "./Avatar.types";
 import { shapeStyles, sizeStyles } from "./Avatar.variants";
-import { getInitials } from "../../utils/AvatarName/AvatarSplit";
+import { getInitials } from "../../utils/avatar/getInitials";
 
 export const Avatar: React.FC<AvatarProps> = ({
   src,
