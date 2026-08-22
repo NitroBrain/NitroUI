@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { createPortal } from "react-dom";
 import type { Size } from "../../type/common";
 import { X } from "lucide-react";
 
@@ -46,7 +47,7 @@ const Modal: React.FC<ModalProps> = ({
 
   if (!isOpen) return null;
 
-  return (
+  const modalContent = (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-slate-900/40 backdrop-blur-[2px] transition-opacity duration-200"
       role="presentation"
@@ -78,6 +79,12 @@ const Modal: React.FC<ModalProps> = ({
       </div>
     </div>
   );
+
+  if (typeof document !== "undefined") {
+    return createPortal(modalContent, document.body);
+  }
+
+  return modalContent;
 };
 
 export default Modal;
