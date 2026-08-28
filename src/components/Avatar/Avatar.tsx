@@ -1,44 +1,15 @@
 import React from "react";
 import clsx from "clsx";
-import type { Size } from "../../type/common";
-
-type AvatarShape = "circle" | "rounded" | "square";
-
-export interface AvatarProps {
-  src?: string;
-  alt?: string;
-  name?: string;
-  size?: Size;
-  shape?: AvatarShape;
-  className?: string;
-}
-
-const sizeStyles: Record<Size, string> = {
-  sm: "h-8 w-8 text-xs",
-  md: "h-10 w-10 text-sm",
-  lg: "h-14 w-14 text-lg",
-};
-
-const shapeStyles: Record<AvatarShape, string> = {
-  circle: "rounded-full",
-  rounded: "rounded-xl",
-  square: "rounded-none",
-};
-
-const getInitials = (name?: string) => {
-  if (!name) return "U";
-  const parts = name.trim().split(/\s+/);
-  const first = parts[0]?.[0] ?? "";
-  const second = parts[1]?.[0] ?? "";
-  return `${first}${second}`.toUpperCase();
-};
+import type { AvatarProps } from "./Avatar.types";
+import { shapeStyles, sizeStyles } from "./Avatar.variants";
+import { getInitials } from "../../utils/avatar/getInitials";
 
 export const Avatar: React.FC<AvatarProps> = ({
   src,
   alt = "Avatar",
   name,
   size = "md",
-  shape = "circle",
+  shape = "rounded",
   className = "",
 }) => {
   const initials = getInitials(name);
