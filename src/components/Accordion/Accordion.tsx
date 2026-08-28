@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { ChevronDown } from "lucide-react";
 import type { AccordionProps } from "./Accordion.types";
 import { variants } from "./Accordion.variants";
 
@@ -12,7 +11,6 @@ const Accordion: React.FC<AccordionProps> = ({
 }) => {
   const [openIds, setOpenIds] = useState<string[]>(defaultOpenIds);
   const config = variants[variant];
-  const Icon = config.icon;
 
   const toggleItem = (id: string) => {
     setOpenIds((prev) => {
@@ -50,12 +48,7 @@ const Accordion: React.FC<AccordionProps> = ({
               aria-expanded={isOpen}
               aria-controls={`accordion-content-${item.id}`}
             >
-              <div className="flex items-center gap-3.5 flex-1 min-w-0 pl-1">
-                <Icon
-                  className={`w-4 h-4 flex-shrink-0 transition-colors duration-200 ${
-                    isOpen ? config.iconColor : "text-slate-400 group-hover/item:text-slate-600"
-                  }`}
-                />
+              <div className="flex items-center flex-1 min-w-0 pl-1">
                 <span
                   className={`text-sm tracking-tight truncate transition-colors duration-200 ${
                     isOpen ? config.textColor : "text-slate-700 font-medium"
@@ -64,11 +57,16 @@ const Accordion: React.FC<AccordionProps> = ({
                   {item.header}
                 </span>
               </div>
-              <ChevronDown
-                className={`w-4 h-4 text-slate-400 transition-transform duration-300 ease-out ${
+              <svg
+                className={`w-4 h-4 text-slate-400 transition-transform duration-300 ease-out flex-shrink-0 ${
                   isOpen ? "rotate-180 text-slate-900" : "group-hover/item:text-slate-600"
                 }`}
-              />
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+              </svg>
             </button>
 
             <div
@@ -78,7 +76,7 @@ const Accordion: React.FC<AccordionProps> = ({
               }`}
             >
               <div className="overflow-hidden">
-                <div className="px-5 pb-5 pl-12 bg-white text-slate-600 text-[13px] leading-relaxed tracking-tight">
+                <div className="px-5 pb-5 bg-white text-slate-600 text-[13px] leading-relaxed tracking-tight">
                   {item.content}
                 </div>
               </div>
