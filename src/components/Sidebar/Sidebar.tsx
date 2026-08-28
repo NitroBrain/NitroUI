@@ -117,7 +117,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const baseItem: string =
-    "group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm leading-6 transition-colors duration-200 ui-focus-ring ui-interactive ui-press";
+    "group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm leading-6 transition-colors duration-200 ui-interactive ui-press";
   const idleItem: string =
     "border border-transparent bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/80";
   const activeItem: string = navActiveStyles[variant];
@@ -155,7 +155,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         key={child.id}
         onClick={() => handleChildItemClick(child)}
         className={clsx(
-          "w-full text-left rounded-lg px-3 py-1.5 text-sm transition-colors ui-focus-ring ui-interactive ui-press",
+          "w-full text-left rounded-lg px-3 py-1.5 text-sm transition-colors ui-interactive ui-press",
           childItemClassName,
           childActive
             ? clsx(activeItem, childActiveItemClassName || activeItemClassName)
@@ -196,7 +196,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             onClick={() => setCollapsed((v) => !v)}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="p-1.5 rounded-full text-slate-500 hover:text-slate-900 hover:bg-slate-100 ui-focus-ring ui-interactive ui-press"
+            className="p-1.5 rounded-full text-slate-500 hover:text-slate-900 hover:bg-slate-100 ui-interactive ui-press"
           >
             <ChevronLeft className={clsx("h-4 w-4", collapsed && "rotate-180")} />
           </button>

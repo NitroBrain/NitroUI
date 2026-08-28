@@ -30,7 +30,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
           aria-selected={active}
           onClick={() => onChange(item.id)}
           className={clsx(
-            "rounded-md px-3 py-1.5 text-sm transition-colors ui-focus-ring ui-interactive ui-press",
+            "rounded-md px-3 py-1.5 text-sm transition-colors ui-interactive ui-press",
             active ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900",
           )}
         >

@@ -137,7 +137,7 @@ const Drawer: React.FC<DrawerProps> = ({
   return (
     <div className={`relative ${className}`}>
       <button
-        className={`w-12 h-12 rounded-full ${variants[variant].filled} flex items-center justify-center ui-focus-ring ui-interactive ui-hover-lift ui-press z-50`}
+        className={`w-12 h-12 rounded-full ${variants[variant].filled} flex items-center justify-center ui-interactive ui-hover-lift ui-press z-50`}
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={ariaLabel}
         aria-expanded={isOpen}

@@ -43,7 +43,7 @@ const Accordion: React.FC<AccordionProps> = ({
             />
 
             <button
-              className={`flex items-center justify-between w-full px-5 py-4 text-left transition-colors ui-focus-ring ${
+              className={`flex items-center justify-between w-full px-5 py-4 text-left transition-colors ${
                 isOpen ? "bg-slate-50/40" : config.hoverBg
               }`}
               onClick={() => toggleItem(item.id)}

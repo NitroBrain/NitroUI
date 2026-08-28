@@ -35,7 +35,7 @@ export const Chip: React.FC<ChipProps> = ({
         type="button"
         onClick={onRemove}
         aria-label={`Remove ${label}`}
-        className="rounded-full p-0.5 hover:bg-slate-200 ui-focus-ring ui-interactive ui-press"
+        className="rounded-full p-0.5 hover:bg-slate-200 ui-interactive ui-press"
       >
         <X className="h-3 w-3" />
       </button>

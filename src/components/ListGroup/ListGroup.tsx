@@ -29,7 +29,7 @@ export const ListGroup: React.FC<ListGroupProps> = ({
             type="button"
             onClick={() => onSelect?.(item.id)}
             className={clsx(
-              "w-full border-b border-slate-100 px-4 py-3 text-left last:border-b-0 ui-focus-ring ui-interactive ui-press",
+              "w-full border-b border-slate-100 px-4 py-3 text-left last:border-b-0 ui-interactive ui-press",
               active ? "bg-slate-100" : "hover:bg-slate-50",
             )}
           >
