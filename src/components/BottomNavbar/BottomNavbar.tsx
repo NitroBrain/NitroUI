@@ -131,7 +131,7 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
               aria-current={active ? "page" : undefined}
               aria-label={item.label}
               className={clsx(
-                "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg px-2 py-2 text-slate-500 transition-colors ui-focus-ring ui-interactive ui-press disabled:cursor-not-allowed disabled:opacity-40",
+                "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 text-slate-500 transition-colors ui-interactive ui-press disabled:cursor-not-allowed disabled:opacity-40",
                 "hover:text-slate-900",
                 itemClassName,
                 active && clsx(activeStyles[variant], activeItemClassName),

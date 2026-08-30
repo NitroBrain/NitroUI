@@ -97,7 +97,7 @@ const SpeedDial: React.FC<SpeedDialProps> = ({
   return (
     <div className={`relative ${className}`}>
       <button
-        className={`w-12 h-12 rounded-full ${variants[variant].filled} flex items-center justify-center ui-focus-ring ui-interactive ui-hover-lift ui-press transition-transform duration-300 ${
+        className={`w-12 h-12 rounded-full ${variants[variant].filled} flex items-center justify-center ui-interactive ui-hover-lift ui-press transition-transform duration-300 ${
           isOpen ? "rotate-45 scale-110" : ""
         }`}
         onClick={() => setIsOpen((prev) => !prev)}
@@ -122,7 +122,7 @@ const SpeedDial: React.FC<SpeedDialProps> = ({
         {actions.map((action, index) => (
           <button
             key={action.id}
-            className={`flex items-center gap-2 px-4 py-2 rounded-full ${variants[variant].outlined} shadow-sm ui-focus-ring ui-interactive ui-hover-lift ui-press transition-all duration-300 opacity-0 ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-full ${variants[variant].outlined} shadow-sm ui-interactive ui-hover-lift ui-press transition-all duration-300 opacity-0 ${
               isOpen ? "opacity-100" : ""
             }`}
             style={{ transitionDelay: `${(index + 1) * 100}ms` }}

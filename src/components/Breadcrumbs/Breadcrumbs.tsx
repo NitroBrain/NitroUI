@@ -21,7 +21,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, separator, clas
         <a
           href={item.href}
           onClick={item.onClick}
-          className="hover:text-slate-900 ui-focus-ring ui-interactive ui-press transition-colors"
+          className="hover:text-slate-900 ui-interactive ui-press transition-colors"
         >
           {item.label}
         </a>
@@ -33,7 +33,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, separator, clas
         <button
           type="button"
           onClick={item.onClick}
-          className="hover:text-slate-900 ui-focus-ring ui-interactive ui-press transition-colors rounded-md"
+          className="hover:text-slate-900 ui-interactive ui-press transition-colors rounded-xl px-1.5 py-0.5"
         >
           {item.label}
         </button>

@@ -99,7 +99,7 @@ const Carousel: React.FC<CarouselProps> = ({
                 key={resolveNodeKey(item, "dot")}
                 onClick={() => goToIndex(index)}
                 className={`w-2 h-2 rounded-full ${currentIndex === index ? "bg-slate-900" : "bg-slate-300"
-                  } ui-focus-ring ui-interactive ui-press`}
+                  } ui-interactive ui-press`}
                 aria-label={`Go to slide ${index + 1}`}
               />
             ))}

@@ -24,10 +24,10 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
         ref={ref}
         role="alert"
         className={clsx(
-          "w-full rounded-lg p-4 duration-100",
+          "w-full rounded-2xl p-4 duration-100",
           variantsAlert[variant][styleType],
           AlertSize[size],
-          "ui-focus-ring",
+          "",
           className,
         )}
         {...props}

@@ -71,7 +71,7 @@ const Switch: React.FC<SwitchProps> = ({
         role="switch"
         aria-checked={checked}
         aria-label={label ?? "Switch"}
-        className={`relative inline-flex shrink-0 items-center rounded-full border p-0.5 transition-colors duration-200 ui-focus-ring ui-interactive ui-press ${
+        className={`relative inline-flex shrink-0 items-center rounded-full border p-0.5 transition-colors duration-200 ui-interactive ui-press ${
           sizeStyles[size]
         } ${checked ? variants[variant] : "border-slate-300 bg-white"} ${
           disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer"

@@ -15,10 +15,6 @@
     @apply rounded-xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400;
   }
 
-  .ui-focus-ring {
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
-  }
-
   .ui-interactive {
     @apply transition-colors duration-200;
   }

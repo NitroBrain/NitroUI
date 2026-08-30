@@ -21,10 +21,10 @@ interface InputProps {
 }
 
 const variantStyles: Record<Variant, string> = {
-  default: "ui-control ui-focus-ring ui-interactive focus:border-slate-300 focus:shadow-sm",
-  outlined: "ui-control ui-focus-ring ui-interactive focus:border-slate-300 focus:shadow-sm",
+  default: "ui-control ui-interactive focus:border-slate-300 focus:shadow-sm",
+  outlined: "ui-control ui-interactive focus:border-slate-300 focus:shadow-sm",
   filled:
-    "rounded-xl border border-slate-200 bg-slate-50 text-slate-900 ui-focus-ring ui-interactive focus:border-slate-300 focus:shadow-sm",
+    "rounded-2xl border border-slate-200 bg-slate-50 text-slate-900 ui-interactive focus:border-slate-300 focus:shadow-sm",
 };
 
 const sizeStyles: Record<Size, string> = {
@@ -91,7 +91,7 @@ const Input: React.FC<InputProps> = ({
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 text-slate-500 hover:text-slate-700 ui-focus-ring ui-press"
+            className="absolute right-3 text-slate-500 hover:text-slate-700 ui-press"
           >
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -101,7 +101,7 @@ const Input: React.FC<InputProps> = ({
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-3 text-slate-400 hover:text-slate-600 ui-focus-ring ui-press"
+            className="absolute right-3 text-slate-400 hover:text-slate-600 ui-press"
           >
             <X className="h-4 w-4" />
           </button>

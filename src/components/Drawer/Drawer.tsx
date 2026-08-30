@@ -117,7 +117,7 @@ const Drawer: React.FC<DrawerProps> = ({
   const drawerContent = (
     <>
       <div
-        className={`fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] transition-opacity duration-300 z-30 ${
+        className={`fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-[1px] transition-opacity duration-300 z-30 ${
           isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       />
@@ -126,7 +126,15 @@ const Drawer: React.FC<DrawerProps> = ({
         id="drawer-panel"
         role="dialog"
         aria-label={ariaLabel}
-        className="fixed bg-white border border-slate-200 shadow-xl shadow-slate-900/10 p-4 overflow-y-auto transition-all duration-300 z-40"
+        className={`fixed bg-white border border-slate-200/80 dark:bg-slate-900 dark:border-slate-800/80 dark:text-slate-100 shadow-2xl shadow-slate-900/15 p-5 overflow-y-auto transition-all duration-300 z-40 ${
+          direction === "left"
+            ? "rounded-r-3xl"
+            : direction === "right"
+            ? "rounded-l-3xl"
+            : direction === "top"
+            ? "rounded-b-3xl"
+            : "rounded-t-3xl"
+        }`}
         style={getDirectionStyles()}
       >
         {children}
@@ -137,7 +145,7 @@ const Drawer: React.FC<DrawerProps> = ({
   return (
     <div className={`relative ${className}`}>
       <button
-        className={`w-12 h-12 rounded-full ${variants[variant].filled} flex items-center justify-center ui-focus-ring ui-interactive ui-hover-lift ui-press z-50`}
+        className={`w-12 h-12 rounded-full ${variants[variant].filled} flex items-center justify-center ui-interactive ui-hover-lift ui-press z-50`}
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={ariaLabel}
         aria-expanded={isOpen}

@@ -99,6 +99,8 @@ const Navbar: React.FC<NavbarProps> = ({
     lg: "rounded-lg",
     xl: "rounded-xl",
     "2xl": "rounded-2xl",
+    "3xl": "rounded-3xl",
+    full: "rounded-full",
   };
 
   return (
@@ -134,7 +136,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 href={item.href}
                 onClick={() => onItemClick?.(item)}
                 className={clsx(
-                  "border-b-2 border-transparent px-2 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors ui-focus-ring ui-interactive ui-press",
+                  "border-b-2 border-transparent px-2 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors ui-interactive ui-press",
                   itemClassName,
                   activeItemId === item.id && clsx(activeItemStyles[variant], activeItemClassName),
                 )}
@@ -157,7 +159,7 @@ const Navbar: React.FC<NavbarProps> = ({
               value={resolvedSearchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full px-3 py-2 rounded-xl text-sm pr-9"
+              className="w-full px-3.5 py-2 rounded-2xl text-sm pr-9"
             />
             <Search className="pointer-events-none absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400" />
           </div>
@@ -170,7 +172,7 @@ const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 ui-focus-ring ui-interactive ui-press"
+            className="md:hidden p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 ui-interactive ui-press"
             aria-label={isOpen ? "Close navigation" : "Open navigation"}
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -192,7 +194,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 value={resolvedSearchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full px-3 py-2 rounded-xl text-sm pr-9"
+                className="w-full px-3.5 py-2 rounded-2xl text-sm pr-9"
               />
               <Search className="pointer-events-none absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400" />
             </div>
@@ -203,7 +205,7 @@ const Navbar: React.FC<NavbarProps> = ({
               href={item.href}
               onClick={() => onItemClick?.(item)}
               className={clsx(
-                "block border-b border-slate-100 px-0 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors ui-focus-ring ui-interactive ui-press last:border-b-0",
+                "block border-b border-slate-100 px-0 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors ui-interactive ui-press last:border-b-0",
                 mobileItemClassName,
                 activeItemId === item.id &&
                 clsx("border-slate-300", activeItemStyles[variant], activeItemClassName),
