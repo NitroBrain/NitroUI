@@ -48,7 +48,7 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
 
   return (
     <section
-      className={`overflow-hidden rounded-xl border border-slate-200 bg-white ${className}`}
+      className={`overflow-hidden rounded-2xl border border-slate-200/80 bg-white ${className}`}
     >
       <header className="flex h-11 items-center justify-between border-b border-slate-200 px-3">
         <span className="text-xs font-medium text-slate-500">

@@ -14,7 +14,7 @@ export interface KeyValueListProps {
 export const KeyValueList: React.FC<KeyValueListProps> = ({ items, className = "" }) => (
   <dl
     className={clsx(
-      "w-full divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white",
+      "w-full divide-y divide-slate-100 rounded-2xl border border-slate-200/80 bg-white overflow-hidden shadow-sm shadow-slate-900/5",
       className,
     )}
   >

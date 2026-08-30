@@ -26,6 +26,6 @@ export const orientationStyles: Record<Orientation, string> = {
 };
 
 export const imageStyles = {
-  horizontal: "rounded-lg object-cover w-5/12 h-full",
-  vertical: "rounded-lg object-cover w-full h-48 mb-4",
+  horizontal: "rounded-2xl object-cover w-5/12 h-full",
+  vertical: "rounded-2xl object-cover w-full h-48 mb-4",
 } satisfies Record<Orientation, string>;

@@ -17,9 +17,9 @@ export const Skeleton: React.FC<SkeletonProps> = ({
   className = "",
 }) => {
   const defaultSize = {
-    line: { width: "100%", height: "12px", shape: "rounded-md" },
+    line: { width: "100%", height: "12px", shape: "rounded-full" },
     circle: { width: "40px", height: "40px", shape: "rounded-full" },
-    block: { width: "100%", height: "120px", shape: "rounded-xl" },
+    block: { width: "100%", height: "120px", shape: "rounded-2xl" },
   }[variant];
 
   return (

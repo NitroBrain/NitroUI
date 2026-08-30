@@ -18,7 +18,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => (
   <div
     className={clsx(
-      "flex w-full flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-8 text-center",
+      "flex w-full flex-col items-center justify-center rounded-3xl border border-slate-200/80 bg-white p-8 text-center shadow-sm shadow-slate-900/5",
       className,
     )}
   >

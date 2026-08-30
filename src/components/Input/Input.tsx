@@ -24,7 +24,7 @@ const variantStyles: Record<Variant, string> = {
   default: "ui-control ui-interactive focus:border-slate-300 focus:shadow-sm",
   outlined: "ui-control ui-interactive focus:border-slate-300 focus:shadow-sm",
   filled:
-    "rounded-xl border border-slate-200 bg-slate-50 text-slate-900 ui-interactive focus:border-slate-300 focus:shadow-sm",
+    "rounded-2xl border border-slate-200 bg-slate-50 text-slate-900 ui-interactive focus:border-slate-300 focus:shadow-sm",
 };
 
 const sizeStyles: Record<Size, string> = {

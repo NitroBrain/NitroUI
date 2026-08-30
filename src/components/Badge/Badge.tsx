@@ -15,7 +15,7 @@ export const Badge: React.FC<BadgeProps> = ({
       "inline-flex items-center font-medium tracking-tight",
       variantStyles[variant],
       sizeStyles[size],
-      rounded ? "rounded-full" : "rounded-md",
+      rounded ? "rounded-full" : "rounded-xl",
       className,
     )}
   >

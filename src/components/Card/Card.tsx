@@ -55,7 +55,7 @@ const Card: React.FC<CardProps> = ({
     <article
       className={`
         group relative w-full overflow-hidden
-        rounded-2xl border
+        rounded-3xl border
         transition-[border-color,background-color]
         duration-200
         ${variantStyles[variant]}
@@ -87,7 +87,7 @@ const Card: React.FC<CardProps> = ({
           <img
             src={imageUrl}
             alt=""
-            className="h-full w-full rounded-xl object-cover"
+            className="h-full w-full rounded-2xl object-cover"
           />
         </div>
       )}
