@@ -27,7 +27,7 @@ const Footer: React.FC<FooterProps> = ({
             align === "center" ? "text-center" : "text-left"
           )}
         >
-          {(brand || description) && (
+          {(brand || description || socials.length > 0) && (
             <div className="w-full">
               {brand && (
                 <div className="text-base font-semibold tracking-tight">
@@ -61,7 +61,7 @@ const Footer: React.FC<FooterProps> = ({
                       }
                       className="
                         inline-flex h-8 w-8 items-center justify-center
-                        rounded-lg
+                        rounded-full
                         text-muted-foreground
                         transition-colors
                         hover:bg-muted

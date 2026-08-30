@@ -32,7 +32,7 @@ const PostCard: React.FC<CardProps> = ({
         />
       )}
       <div className="flex flex-col flex-1">
-        <h3 className="text-lg font-semibold mb-2 dark:text-black tracking-tight">{title}</h3>
+        <h3 className="text-lg font-semibold mb-2 tracking-tight">{title}</h3>
         <div
           className={`flex items-center gap-2 text-slate-500 text-nowrap ${textSizeVariant[textSize]}`}
         >
