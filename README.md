@@ -20,8 +20,6 @@ yarn add @nitrobrain/ui
 > **Requires** React 16.8+. This library uses Tailwind CSS utility classes.
 > Make sure Tailwind is installed and configured in your project.
 
----
-
 ## Quick Start
 
 ```tsx
@@ -36,8 +34,6 @@ export default function App() {
   );
 }
 ```
-
----
 
 ## Components
 
@@ -106,15 +102,11 @@ export default function App() {
 | `Divider` | Horizontal or vertical separator |
 | `Panel` | Collapsible content panel |
 
----
-
 ## Variants
 
 Most components accept a `variant` prop:
 
 `"primary"` · `"secondary"` · `"success"` · `"info"` · `"warning"` · `"danger"` · `"help"` · `"text"` · `"white"`
-
----
 
 ## Sidebar Example
 
@@ -153,8 +145,6 @@ export default function Layout() {
 }
 ```
 
----
-
 ## TypeScript
 
 All components are fully typed. Import prop types:
@@ -167,8 +157,6 @@ import type {
   PostCardProps,
 } from "@nitrobrain/ui";
 ```
-
----
 
 ## License
 
