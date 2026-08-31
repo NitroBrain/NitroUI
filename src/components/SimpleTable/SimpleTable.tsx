@@ -17,9 +17,9 @@ export const SimpleTable = <T extends Record<string, React.ReactNode>>({
   rows,
   className = "",
 }: SimpleTableProps<T>) => (
-  <div className={clsx("overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 shadow-sm shadow-slate-900/5", className)}>
+  <div className={clsx("overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/5", className)}>
     <table className="min-w-full text-left text-sm">
-      <thead className="bg-slate-50 text-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
+      <thead className="bg-slate-50 text-slate-700">
         <tr>
           {columns.map((column) => (
             <th key={String(column.key)} className="px-4 py-3 font-semibold">
@@ -57,7 +57,7 @@ export const SimpleTable = <T extends Record<string, React.ReactNode>>({
                   .join("|");
 
           return (
-            <tr key={rowKey} className="border-t border-slate-100 dark:border-slate-800/80 text-slate-700 dark:text-slate-300">
+            <tr key={rowKey} className="border-t border-slate-100 text-slate-700">
               {columns.map((column) => (
                 <td key={String(column.key)} className="px-4 py-3">
                   {row[column.key]}

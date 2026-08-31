@@ -49,7 +49,7 @@ const Modal: React.FC<ModalProps> = ({
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-slate-900/40 dark:bg-black/60 backdrop-blur-[2px] transition-opacity duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-slate-900/40 backdrop-blur-[2px] transition-opacity duration-200"
       role="presentation"
     >
       <div
@@ -59,13 +59,13 @@ const Modal: React.FC<ModalProps> = ({
         aria-labelledby={title ? "modal-title" : undefined}
       >
         {title && (
-          <div className="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-800">
-            <h3 id="modal-title" className="text-lg font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
+          <div className="flex justify-between items-center p-4 border-b border-slate-200">
+            <h3 id="modal-title" className="text-lg font-semibold text-slate-900 tracking-tight">
               {title}
             </h3>
             <button
               onClick={onClose}
-              className="text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 ui-interactive ui-press"
+              className="text-slate-500 hover:text-slate-700 ui-interactive ui-press"
               aria-label="Close modal"
             >
               <X />
@@ -75,7 +75,7 @@ const Modal: React.FC<ModalProps> = ({
 
         <div className="p-6">{children}</div>
 
-        {footer && <div className="p-4 border-t border-slate-200 dark:border-slate-800">{footer}</div>}
+        {footer && <div className="p-4 border-t border-slate-200">{footer}</div>}
       </div>
     </div>
   );

@@ -10,8 +10,8 @@ export const variantStyles: Record<Variant, string> = {
   default: "ui-surface",
   glass: "bg-white/80 backdrop-blur-xl border border-slate-200 shadow-sm",
   gradient: "bg-slate-900 text-white border border-slate-900 shadow-md",
-  minimal: "bg-transparent dark:bg-transparent border-0 shadow-none",
-  outlined: "bg-transparent dark:bg-transparent border border-slate-300 shadow-none",
+  minimal: "bg-transparent border-0 shadow-none",
+  outlined: "bg-transparent border border-slate-300 shadow-none",
 };
 
 export const sizeStyles: Record<Size, string> = {

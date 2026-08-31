@@ -69,7 +69,7 @@ const Select: React.FC<SelectProps> = ({
 
       {isOpen && (
         <div
-          className={`origin-top border ${borderColor} mt-1 w-full bg-white dark:bg-slate-900 dark:border-slate-800 rounded-2xl shadow-xl shadow-slate-900/5 dark:shadow-slate-950/40 overflow-hidden p-1`}
+          className={`origin-top border ${borderColor} mt-1 w-full bg-white rounded-2xl shadow-xl shadow-slate-900/5 overflow-hidden p-1`}
         >
           {options.map((option) => (
             <button
@@ -77,7 +77,7 @@ const Select: React.FC<SelectProps> = ({
               type="button"
               className={`w-full rounded-xl text-left px-3 py-2 text-sm font-medium tracking-tight transition-all duration-200 ease-in-out ${
                 selectedOptionId === option.id ? variants[variant].filled : ""
-              } ${selectedOptionId === option.id ? "" : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"} ui-press`}
+              } ${selectedOptionId === option.id ? "" : "text-slate-700 hover:bg-slate-50"} ui-press`}
               onClick={() => handleOptionClick(option.id)}
             >
               {option.label}
