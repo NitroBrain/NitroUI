@@ -305,7 +305,7 @@ export default function App() {
           onSearchChange={setSearchValue}
           searchPlaceholder="Search the showcase"
           userMenu={
-            <div className="flex h-9 items-center gap-2 rounded-xl border border-line bg-inset pl-1 pr-3 text-[13px] text-fg-muted shadow-highlight">
+            <div className="flex h-10 items-center gap-2 rounded-xl border border-line bg-inset pl-1.5 pr-3 text-[13px] text-fg-muted shadow-highlight">
               <Avatar name="Nitro Brain" size="sm" className="!h-7 !w-7 !rounded-lg text-[10px]" />
               <span className="hidden sm:inline">Preview mode</span>
             </div>
@@ -313,7 +313,7 @@ export default function App() {
           endSlot={
             <div className="flex items-center gap-2">
               <ThemeToggle size="md" />
-              <Button size="sm" appearance="outlined" variant="primary">
+              <Button size="md" appearance="outlined" variant="primary">
                 View docs
               </Button>
             </div>

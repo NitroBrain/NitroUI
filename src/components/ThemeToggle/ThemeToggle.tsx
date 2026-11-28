@@ -37,7 +37,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
       role="radiogroup"
       aria-label="Theme"
       className={clsx(
-        "relative inline-flex items-center gap-0.5 rounded-xl border border-line bg-inset p-1 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.25*var(--nb-sk)))]",
+        "relative inline-flex items-center gap-0.5 rounded-xl border border-line bg-inset p-[3px] shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.25*var(--nb-sk)))]",
         className,
       )}
     >

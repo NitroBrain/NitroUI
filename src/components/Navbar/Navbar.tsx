@@ -150,7 +150,7 @@ const Navbar: React.FC<NavbarProps> = ({
       className={clsx(
         "group/search relative flex items-center gap-2 rounded-xl border border-line bg-inset pl-3 pr-1.5 shadow-highlight",
         "ui-interactive focus-within:border-line-strong focus-within:bg-elevated focus-within:ring-4 focus-within:ring-overlay/[0.04]",
-        mobile ? "h-10 w-full" : clsx("w-[220px] lg:w-[260px]", floating ? "h-11" : "h-9"),
+        mobile ? "h-10 w-full" : clsx("w-[220px] lg:w-[260px]", floating ? "h-10" : "h-9"),
       )}
     >
       <Search
@@ -185,7 +185,7 @@ const Navbar: React.FC<NavbarProps> = ({
       <div
         className={clsx(
           "flex items-center gap-3",
-          floating ? "h-14 pl-4 pr-2 sm:pl-5 md:pr-1.5" : "h-14 px-3 sm:px-4",
+          floating ? "h-14 pl-4 pr-2 sm:pl-5" : "h-14 px-3 sm:px-4",
           containerClassName,
         )}
       >
@@ -210,7 +210,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 aria-hidden="true"
                 className={clsx(
                   "pointer-events-none absolute left-0 top-0",
-                  floating ? "rounded-xl" : "rounded-lg",
+                  floating ? "rounded-[10px]" : "rounded-lg",
                   variant === "text" ? "border border-transparent" : "ui-active",
                   indicator.animate &&
                     "transition-[transform,width,height,opacity] duration-500 ease-glide",
@@ -238,7 +238,7 @@ const Navbar: React.FC<NavbarProps> = ({
                     aria-current={active ? "page" : undefined}
                     className={clsx(
                       "relative inline-flex items-center gap-2 border border-transparent text-[13px] transition-colors duration-300 ui-focus",
-                      floating ? "h-11 rounded-xl px-4" : "h-8 rounded-lg px-3",
+                      floating ? "h-10 rounded-[10px] px-4" : "h-8 rounded-lg px-3",
                       active
                         ? "text-fg"
                         : "text-fg-subtle hover:bg-overlay/[0.04] hover:text-fg-soft",
