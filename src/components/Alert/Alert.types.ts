@@ -14,7 +14,7 @@ export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const AlertSize: Record<Size, string> = {
-  sm: "p-3",
-  md: "p-4",
-  lg: "p-5",
+  sm: "px-3 py-2.5",
+  md: "px-4 py-3.5",
+  lg: "px-5 py-4",
 };

@@ -1,7 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import { AlertSize, type AlertProps } from "./Alert.types";
-import { variantsAlert } from "./Alert.variants";
+import { alertAccent, alertSurface } from "./Alert.variants";
 
 export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   (
@@ -10,60 +10,41 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
       styleType = "filled",
       size = "md",
       title,
-      icon,
+      icon: Icon,
       children,
       className,
       ...props
     },
     ref,
-  ) => {
-    const recipe = variantsAlert[variant];
-    const Icon = icon || recipe.icon;
-
-    return (
-      <article
-        ref={ref}
-        role="alert"
-        className={clsx(
-          "relative flex w-full items-start gap-3 overflow-hidden rounded-2xl border shadow-highlight",
-          recipe[styleType],
-          AlertSize[size],
-          className,
-        )}
-        {...props}
+  ) => (
+    <article
+      ref={ref}
+      role="alert"
+      className={clsx(
+        "flex w-full items-start gap-3 rounded-xl",
+        variant === "text" ? "bg-transparent" : alertSurface[styleType],
+        AlertSize[size],
+        className,
+      )}
+      {...props}
+    >
+      <span
+        aria-hidden="true"
+        className={clsx("flex h-5 shrink-0 items-center", alertAccent[variant])}
       >
-        {variant !== "text" && (
-          <span
-            aria-hidden="true"
-            className={clsx(
-              "pointer-events-none absolute inset-y-4 left-0 w-[2px] rounded-r-full bg-current shadow-[0_0_12px_currentColor]",
-              recipe.accent,
-            )}
-          />
-        )}
+        {Icon ? <Icon size={15} strokeWidth={2} /> : <span className="ui-dot" />}
+      </span>
 
-        {Icon && (
-          <span
-            className={clsx(
-              "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border shadow-highlight",
-              recipe.chip,
-            )}
-          >
-            <Icon size={15} strokeWidth={2} aria-hidden="true" />
-          </span>
-        )}
-
-        <div className={clsx("min-w-0 flex-1", !title && "self-center")}>
-          {title && (
-            <h3 className="text-sm font-medium leading-5 tracking-tight text-fg">{title}</h3>
-          )}
+      <div className="min-w-0 flex-1">
+        {title && <h3 className="text-sm font-medium leading-5 text-fg">{title}</h3>}
+        {children && (
           <div className={clsx("text-[13px] leading-5 text-fg-muted", title && "mt-0.5")}>
             {children}
           </div>
-        </div>
-      </article>
-    );
-  },
+        )}
+      </div>
+    </article>
+  ),
 );
 
 export default Alert;
