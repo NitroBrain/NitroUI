@@ -19,12 +19,12 @@ export const Skeleton: React.FC<SkeletonProps> = ({
   const defaultSize = {
     line: { width: "100%", height: "12px", shape: "rounded-full" },
     circle: { width: "40px", height: "40px", shape: "rounded-full" },
-    block: { width: "100%", height: "120px", shape: "rounded-2xl" },
+    block: { width: "100%", height: "120px", shape: "rounded-xl" },
   }[variant];
 
   return (
     <div
-      className={clsx("animate-pulse bg-slate-200", defaultSize.shape, className)}
+      className={clsx("animate-shimmer bg-[linear-gradient(90deg,rgb(var(--nb-overlay)/0.05)_0%,rgb(var(--nb-overlay)/0.1)_50%,rgb(var(--nb-overlay)/0.05)_100%)] bg-[length:200%_100%]", defaultSize.shape, className)}
       style={{ width: width ?? defaultSize.width, height: height ?? defaultSize.height }}
       aria-hidden="true"
     />

@@ -7,5 +7,6 @@ export interface BadgeProps {
   variant?: BadgeVariant;
   size?: Size;
   rounded?: boolean;
+  dot?: boolean;
   className?: string;
 }

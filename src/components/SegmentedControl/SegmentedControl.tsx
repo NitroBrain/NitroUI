@@ -19,7 +19,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
   onChange,
   className = "",
 }) => (
-  <div className={clsx("inline-flex rounded-full bg-slate-100 p-1 border border-transparent", className)} role="tablist">
+  <div className={clsx("inline-flex gap-0.5 rounded-xl border border-line bg-inset p-1 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.4*var(--nb-sk)))]", className)} role="tablist">
     {items.map((item) => {
       const active = item.id === value;
       return (
@@ -30,10 +30,10 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
           aria-selected={active}
           onClick={() => onChange(item.id)}
           className={clsx(
-            "rounded-full px-4 py-1.5 text-sm font-medium transition-colors ui-interactive ui-press",
+            "rounded-lg border px-3.5 py-1.5 text-[13px] ui-interactive ui-focus",
             active
-              ? "bg-white text-slate-900 shadow-sm shadow-slate-900/5"
-              : "text-slate-600 hover:text-slate-900",
+              ? "ui-active"
+              : "border-transparent text-fg-subtle hover:text-fg-soft",
           )}
         >
           {item.label}

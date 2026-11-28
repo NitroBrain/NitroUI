@@ -1,5 +1,4 @@
 import React from "react";
-import { ChevronRight } from "lucide-react";
 import clsx from "clsx";
 
 export interface BreadcrumbItem {
@@ -21,7 +20,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, separator, clas
         <a
           href={item.href}
           onClick={item.onClick}
-          className="hover:text-slate-900 ui-interactive ui-press transition-colors"
+          className="hover:text-fg ui-interactive ui-press transition-colors"
         >
           {item.label}
         </a>
@@ -33,25 +32,25 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, separator, clas
         <button
           type="button"
           onClick={item.onClick}
-          className="hover:text-slate-900 ui-interactive ui-press transition-colors rounded-xl px-1.5 py-0.5"
+          className="hover:text-fg ui-interactive ui-press transition-colors rounded-xl px-1.5 py-0.5"
         >
           {item.label}
         </button>
       );
     }
 
-    return <span className={isLast ? "font-medium text-slate-900" : ""}>{item.label}</span>;
+    return <span className={isLast ? "text-fg" : ""} aria-current={isLast ? "page" : undefined}>{item.label}</span>;
   };
 
   return (
     <nav aria-label="Breadcrumb" className={clsx("w-full", className)}>
-      <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-fg-subtle">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
-            <li key={`${item.label}-${index}`} className="inline-flex items-center gap-2">
+            <li key={`${item.label}-${index}`} className="inline-flex items-center gap-1.5">
               {renderItemContent(item, isLast)}
-              {!isLast && (separator ?? <ChevronRight className="h-4 w-4" />)}
+              {!isLast && (separator ?? <span className="text-fg-faint">/</span>)}
             </li>
           );
         })}

@@ -1,74 +1,39 @@
-import React, { useMemo, useState } from "react";
-import { ChevronDown, ChevronLeft } from "lucide-react";
+import React, { useState, useMemo } from "react";
+import { createPortal } from "react-dom";
+import { ChevronDown, ChevronLeft, X, Github, Twitter, Globe } from "lucide-react";
 import clsx from "clsx";
-import { variantStyles, type Variant } from "../theme";
+import type { NavItem, SidebarProps, NavItemBadgeProp, SidebarSocialLink } from "./Sidebar.types";
+import { surfaceStyles, variantThemes } from "./Sidebar.variants";
 
-type Variants = Record<
-  Variant,
-  {
-    filled: string;
-    outlined: string;
-    badge: string;
-  }
->;
-
-const variants: Variants = {
-  primary: variantStyles.primary,
-  white: variantStyles.white,
-  secondary: variantStyles.secondary,
-  success: variantStyles.success,
-  info: variantStyles.info,
-  warning: variantStyles.warning,
-  help: variantStyles.help,
-  danger: variantStyles.danger,
-  text: variantStyles.text,
-};
-
-type NavItem = {
-  id: string;
-  label: string;
-  icon?: React.ElementType;
-  href?: string;
-  badge?: number;
-  children?: NavItem[];
-};
-
-interface SidebarProps {
-  sections: { title: string; items: NavItem[] }[];
-  variant?: Variant;
-  surface?: "glass" | "solid" | "muted";
-  defaultCollapsed?: boolean;
-  sticky?: boolean;
-  showCollapseButton?: boolean;
-  activeItemId?: string;
-  onItemSelect?: (id: string) => void;
-  expandedWidthPx?: number;
-  collapsedWidthPx?: number;
-  headerClassName?: string;
-  navClassName?: string;
-  sectionClassName?: string;
-  sectionTitleClassName?: string;
-  itemClassName?: string;
-  activeItemClassName?: string;
-  childItemClassName?: string;
-  childActiveItemClassName?: string;
-  footerClassName?: string;
-  className?: string;
-  logo?: React.ReactNode;
-  footer?: React.ReactNode | ((collapsed: boolean) => React.ReactNode);
-}
+const defaultSocialsList: SidebarSocialLink[] = [
+  { label: "GitHub", href: "https://github.com", icon: Github },
+  { label: "Twitter", href: "https://twitter.com", icon: Twitter },
+  { label: "Website", href: "https://nitrobrain.dev", icon: Globe },
+];
 
 const Sidebar: React.FC<SidebarProps> = ({
   sections,
   variant = "primary",
   surface = "glass",
+  collapsed: controlledCollapsed,
   defaultCollapsed = false,
-  sticky = false,
+  onCollapseChange,
+  collapsible = true,
   showCollapseButton = true,
+  collapseButtonPosition = "header",
+  sticky = false,
   activeItemId,
   onItemSelect,
   expandedWidthPx = 272,
-  collapsedWidthPx = 64,
+  collapsedWidthPx = 68,
+  logo,
+  headerSlot,
+  footer,
+  footerSlot,
+  socials,
+  showTooltips = true,
+  onClose,
+  className = "",
   headerClassName = "",
   navClassName = "",
   sectionClassName = "",
@@ -78,209 +43,482 @@ const Sidebar: React.FC<SidebarProps> = ({
   childItemClassName = "",
   childActiveItemClassName = "",
   footerClassName = "",
-  className = "",
-  logo,
-  footer,
 }) => {
-  const [collapsed, setCollapsed] = useState(defaultCollapsed);
-  const [open, setOpen] = useState<Set<string>>(new Set());
-  const theme = useMemo(() => variants[variant], [variant]);
+  const isControlled = controlledCollapsed !== undefined;
+  const [internalCollapsed, setInternalCollapsed] = useState(defaultCollapsed);
+  const isCollapsed = isControlled ? controlledCollapsed : internalCollapsed;
 
-  const toggleSub = (id: string) => {
-    setOpen((prev) => {
-      const s = new Set(prev);
-      if (s.has(id)) s.delete(id);
-      else s.add(id);
-      return s;
+  const [openSubmenus, setOpenSubmenus] = useState<Set<string>>(() => {
+    const initial = new Set<string>();
+    if (activeItemId) {
+      sections.forEach((sec) => {
+        sec.items.forEach((item) => {
+          if (item.children?.some((child) => child.id === activeItemId)) {
+            initial.add(item.id);
+          }
+        });
+      });
+    }
+    return initial;
+  });
+
+  const [hoveredItemId, setHoveredItemId] = useState<string | null>(null);
+  const [flyoutPos, setFlyoutPos] = useState<{ top: number; left: number } | null>(null);
+
+  const theme = useMemo(() => variantThemes[variant] || variantThemes.primary, [variant]);
+  const activeSocials = socials ?? defaultSocialsList;
+
+  const toggleCollapse = () => {
+    if (!collapsible) return;
+    const next = !isCollapsed;
+    if (!isControlled) {
+      setInternalCollapsed(next);
+    }
+    onCollapseChange?.(next);
+  };
+
+  const toggleSubmenu = (id: string) => {
+    setOpenSubmenus((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
     });
   };
 
-  const isActive = (id?: string) => !!id && id === activeItemId;
-
-  const surfaceStyles: Record<NonNullable<SidebarProps["surface"]>, string> = {
-    glass:
-      "bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/65 border-r border-slate-200/70",
-    solid: "bg-white border-r border-slate-200/70",
-    muted: "bg-slate-50/90 border-r border-slate-200/60",
-  };
-
-  const navActiveStyles: Record<Variant, string> = {
-    primary: "bg-slate-900 text-white",
-    white: "bg-white text-slate-900 border border-slate-200",
-    secondary: "bg-slate-800 text-white",
-    success: "bg-emerald-50 text-emerald-800 border border-emerald-200",
-    info: "bg-sky-50 text-sky-800 border border-sky-200",
-    warning: "bg-amber-50 text-amber-900 border border-amber-200",
-    help: "bg-violet-50 text-violet-800 border border-violet-200",
-    danger: "bg-rose-50 text-rose-800 border border-rose-200",
-    text: "bg-slate-100 text-slate-900",
-  };
-
-  const baseItem: string =
-    "group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm leading-6 transition-colors duration-200 ui-interactive";
-  const idleItem: string =
-    "border border-transparent bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/80";
-  const activeItem: string = navActiveStyles[variant];
-  const iconCls: string = "h-5 w-5 shrink-0";
-  const sectionTitleCls: string = clsx(
-    "text-[11px] font-medium text-slate-500 px-2 mb-2 tracking-wide uppercase",
-    sectionTitleClassName,
-  );
-  const resolvedFooter = typeof footer === "function" ? footer(collapsed) : footer;
-
-  const handleDirectItemSelect = (item: NavItem) => {
-    onItemSelect?.(item.id);
-    if (item.href && typeof window !== "undefined") globalThis.location.assign(item.href);
-  };
+  const isActive = (id?: string) => Boolean(id && id === activeItemId);
 
   const handleItemClick = (item: NavItem, hasChildren: boolean) => {
+    if (item.disabled) return;
     if (hasChildren) {
-      toggleSub(item.id);
+      if (isCollapsed) {
+        setHoveredItemId(item.id);
+      } else {
+        toggleSubmenu(item.id);
+      }
       return;
     }
 
-    handleDirectItemSelect(item);
+    onItemSelect?.(item.id, item);
+    if (item.href && typeof window !== "undefined") {
+      if (item.target === "_blank") {
+        window.open(item.href, "_blank", "noopener,noreferrer");
+      } else {
+        window.location.assign(item.href);
+      }
+    }
   };
 
-  const handleChildItemClick = (child: NavItem) => {
-    onItemSelect?.(child.id);
-    if (child.href && typeof window !== "undefined") globalThis.location.assign(child.href);
+  const handleChildClick = (child: NavItem, _parent: NavItem) => {
+    if (child.disabled) return;
+    onItemSelect?.(child.id, child);
+    setHoveredItemId(null);
+    if (child.href && typeof window !== "undefined") {
+      if (child.target === "_blank") {
+        window.open(child.href, "_blank", "noopener,noreferrer");
+      } else {
+        window.location.assign(child.href);
+      }
+    }
   };
 
-  const renderChildItem = (child: NavItem) => {
-    const childActive = isActive(child.id);
+  const renderBadge = (badgeProp?: NavItemBadgeProp, inCollapsed = false) => {
+    if (badgeProp === undefined || badgeProp === null) return null;
 
-    return (
-      <button
-        key={child.id}
-        onClick={() => handleChildItemClick(child)}
-        className={clsx(
-          "w-full text-left rounded-lg px-3 py-1.5 text-sm transition-colors ui-interactive",
-          childItemClassName,
-          childActive
-            ? clsx(activeItem, childActiveItemClassName || activeItemClassName)
-            : idleItem,
-        )}
-      >
-        <span className={clsx(childActive ? "font-medium" : "text-slate-600")}>{child.label}</span>
-      </button>
-    );
+    if (typeof badgeProp === "number" || typeof badgeProp === "string") {
+      if (inCollapsed) {
+        return (
+          <span className="absolute -top-1 -right-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-primary px-1 font-mono text-[8px] font-medium leading-none text-primary-fg ring-2 ring-surface pointer-events-none">
+            {typeof badgeProp === "number" && badgeProp > 99 ? "99+" : badgeProp}
+          </span>
+        );
+      }
+      return (
+        <span
+          className={clsx(
+            "ml-auto inline-flex shrink-0 items-center font-mono text-[11px] tabular-nums opacity-80",
+            theme.badge,
+          )}
+        >
+          {badgeProp}
+        </span>
+      );
+    }
+
+    if (badgeProp.dot) {
+      return (
+        <span
+          className={clsx(
+            "ui-dot !h-1.5 !w-1.5",
+            inCollapsed ? "absolute top-0.5 right-0.5" : "ml-auto",
+            badgeProp.variant ? variantThemes[badgeProp.variant].indicator : theme.indicator,
+          )}
+        />
+      );
+    }
+
+    if (badgeProp.count !== undefined) {
+      if (inCollapsed) {
+        return (
+          <span
+            className={clsx(
+              "absolute -top-1 -right-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-elevated-2 px-1 font-mono text-[8px] leading-none ring-2 ring-surface pointer-events-none",
+              badgeProp.variant ? variantThemes[badgeProp.variant].badge : theme.badge,
+            )}
+          >
+            {badgeProp.count}
+          </span>
+        );
+      }
+      return (
+        <span
+          className={clsx(
+            "ml-auto inline-flex shrink-0 items-center font-mono text-[11px] tabular-nums opacity-80",
+            badgeProp.variant ? variantThemes[badgeProp.variant].badge : theme.badge,
+          )}
+        >
+          {badgeProp.count}
+        </span>
+      );
+    }
+
+    return null;
   };
+
+  const renderIcon = (icon: React.ElementType | React.ReactNode, active: boolean) => {
+    if (!icon) return null;
+    if (typeof icon === "function" || (typeof icon === "object" && "render" in (icon as any))) {
+      const IconComponent = icon as React.ElementType;
+      return (
+        <IconComponent
+          className={clsx(
+            "h-4 w-4 shrink-0 transition-colors duration-200",
+            active ? theme.iconActive : "text-fg-subtle group-hover:text-fg-soft",
+          )}
+        />
+      );
+    }
+    return <span className="h-4 w-4 shrink-0 flex items-center justify-center">{icon}</span>;
+  };
+
+  const resolvedLogo = typeof logo === "function" ? logo(isCollapsed) : logo;
+  const resolvedFooter = typeof footer === "function" ? footer(isCollapsed) : footer;
 
   return (
     <aside
       className={clsx(
-        "h-screen flex flex-col transition-[width] duration-300 ease-in-out",
+        "relative flex flex-col transition-[width] duration-300 ease-in-out select-none overflow-hidden",
+        "h-full max-h-screen text-fg",
         surfaceStyles[surface],
-        sticky && "sticky top-0",
+        sticky && "sticky top-0 z-30",
         className,
       )}
-      style={{ width: collapsed ? collapsedWidthPx : expandedWidthPx }}
+      style={{
+        width: isCollapsed ? `${collapsedWidthPx}px` : `${expandedWidthPx}px`,
+        minWidth: isCollapsed ? `${collapsedWidthPx}px` : `${expandedWidthPx}px`,
+      }}
+      aria-expanded={!isCollapsed}
     >
       <div
         className={clsx(
-          "flex items-center px-3 py-3 border-b border-slate-200/70 bg-transparent",
-          collapsed ? "justify-center" : "justify-between",
+          "flex h-16 w-full items-center shrink-0 gap-2 overflow-hidden transition-[padding] duration-300",
+          isCollapsed ? "justify-center px-0" : "justify-between px-4",
           headerClassName,
         )}
       >
-        {!collapsed && (
-          <div className="transition-opacity duration-200 min-w-0">
-            {logo ?? (
-              <span className="font-semibold text-base tracking-tight text-slate-900">NitroUI</span>
-            )}
-          </div>
-        )}
-        {showCollapseButton && (
-          <button
-            type="button"
-            onClick={() => setCollapsed((v) => !v)}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="p-1.5 rounded-full text-slate-500 hover:text-slate-900 hover:bg-slate-100 ui-interactive"
-          >
-            <ChevronLeft className={clsx("h-4 w-4", collapsed && "rotate-180")} />
-          </button>
-        )}
+        <div
+          className={clsx(
+            "flex items-center gap-2.5 overflow-hidden min-w-0",
+            isCollapsed ? "w-7 flex-none" : "flex-1",
+            isCollapsed && collapsible && showCollapseButton && collapseButtonPosition === "header" && "hidden",
+          )}
+        >
+          {resolvedLogo ?? (
+            <div className="flex items-center gap-2.5 shrink-0">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-b from-primary-hi to-primary text-primary-fg font-semibold text-sm">
+                N
+              </div>
+              <span
+                className={clsx(
+                  "font-medium text-[17px] tracking-tight text-fg whitespace-nowrap overflow-hidden transition-[opacity,max-width] duration-300",
+                  isCollapsed ? "opacity-0 max-w-0" : "opacity-100 max-w-xs",
+                )}
+              >
+                NitroUI
+              </span>
+            </div>
+          )}
+          {headerSlot}
+        </div>
+
+        <div className="flex items-center gap-1 shrink-0">
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close sidebar"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg transition-colors"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+
+          {collapsible && showCollapseButton && collapseButtonPosition === "header" && (
+            <button
+              type="button"
+              onClick={toggleCollapse}
+              aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              className="group/toggle inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg transition-all duration-200"
+            >
+              <ChevronLeft
+                className={clsx(
+                  "h-4 w-4 transition-transform duration-300 ease-out",
+                  isCollapsed ? "rotate-180" : "rotate-0",
+                )}
+              />
+            </button>
+          )}
+        </div>
       </div>
 
-      <nav className={clsx("flex-1 overflow-y-auto px-2 py-3 no-scrollbar", navClassName)}>
-        {sections.map((section) => (
-          <div key={section.title} className={clsx("mb-5", sectionClassName)}>
-            {!collapsed && <h3 className={sectionTitleCls}>{section.title}</h3>}
-            {section.items.map((item) => {
-              const hasChildren = !!item.children?.length;
-              const openSub = open.has(item.id);
-              const active = isActive(item.id);
-              return (
-                <div key={item.id} className="mb-1">
-                  <button
-                    type="button"
-                    title={collapsed ? item.label : undefined}
-                    onClick={() => handleItemClick(item, hasChildren)}
-                    className={clsx(
-                      baseItem,
-                      itemClassName,
-                      active ? clsx(activeItem, activeItemClassName) : idleItem,
-                      collapsed && "justify-center px-2",
-                    )}
-                  >
-                    {item.icon && (
-                      <item.icon className={clsx(iconCls, active ? "opacity-100" : "opacity-80")} />
-                    )}
-                    {!collapsed && (
-                      <span className={clsx("truncate", active ? "font-medium" : "text-slate-700")}>
-                        {item.label}
-                      </span>
-                    )}
-                    {!!item.badge && !collapsed && !hasChildren && (
-                      <span
-                        className={clsx(
-                          "ml-auto text-[11px] px-2 py-0.5 rounded-full font-medium",
-                          theme.badge,
-                        )}
-                      >
-                        {item.badge}
-                      </span>
-                    )}
-                    {hasChildren && !collapsed && (
-                      <ChevronDown
-                        className={clsx(
-                          "ml-auto h-4 w-4 transition-transform",
-                          openSub && "rotate-180",
-                        )}
-                      />
-                    )}
-                  </button>
+      <nav
+        className={clsx(
+          "no-scrollbar flex-1 overflow-y-auto overflow-x-hidden px-3 py-3 w-full divide-y divide-line [&>*]:py-4 [&>*:first-child]:pt-0",
+          navClassName,
+        )}
+      >
+        {sections.map((section, sIndex) => (
+          <div key={section.title || `section-${sIndex}`} className={clsx("space-y-1 w-full", sectionClassName)}>
+            {section.title && (
+              <div
+                className={clsx(
+                  "ui-caption px-3 whitespace-nowrap overflow-hidden transition-[opacity,max-height,padding] duration-300",
+                  isCollapsed ? "opacity-0 max-h-0 pb-0" : "opacity-100 max-h-8 pb-2",
+                  sectionTitleClassName,
+                )}
+              >
+                {section.title}
+              </div>
+            )}
 
-                  {hasChildren && !collapsed && (
-                    <div
+            <div className="space-y-0.5 w-full">
+              {section.items.map((item) => {
+                const hasChildren = Boolean(item.children && item.children.length > 0);
+                const isSubOpen = openSubmenus.has(item.id);
+                const isChildActive = hasChildren && item.children?.some((c) => isActive(c.id));
+                const itemActive = isActive(item.id) || isChildActive;
+                const isHovered = hoveredItemId === item.id;
+
+                return (
+                  <div
+                    key={item.id}
+                    className="relative w-full"
+                    onMouseEnter={(e) => {
+                      if (!isCollapsed) return;
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      setFlyoutPos({ top: rect.top, left: rect.right });
+                      setHoveredItemId(item.id);
+                    }}
+                    onMouseLeave={() => isCollapsed && setHoveredItemId(null)}
+                  >
+                    <button
+                      type="button"
+                      disabled={item.disabled}
+                      onClick={() => handleItemClick(item, hasChildren)}
+                      aria-expanded={hasChildren ? (!isCollapsed && isSubOpen) : undefined}
                       className={clsx(
-                        "pl-9 mt-1 space-y-1 overflow-hidden transition-all duration-200",
-                        openSub ? "max-h-96 opacity-100" : "max-h-0 opacity-0",
+                        "group relative flex h-10 items-center rounded-xl border text-[14px] transition-colors duration-200 text-left overflow-hidden ui-focus",
+                        isCollapsed ? "mx-auto w-10 justify-center gap-0 px-0" : "w-full gap-3 px-2.5",
+                        item.disabled && "opacity-40 cursor-not-allowed",
+                        itemActive
+                          ? clsx(theme.activeItem, activeItemClassName)
+                          : "border-transparent text-fg-soft/90 hover:bg-overlay/[0.03] hover:text-fg",
+                        itemClassName,
                       )}
                     >
-                      {item.children!.map(renderChildItem)}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                      <div className="relative shrink-0 flex items-center justify-center h-5 w-5">
+                        {renderIcon(item.icon, Boolean(itemActive))}
+                        {isCollapsed && renderBadge(item.badge, true)}
+                      </div>
+
+                      <span
+                        className={clsx(
+                          "truncate tracking-tight whitespace-nowrap overflow-hidden transition-[opacity,max-width] duration-300",
+                          isCollapsed ? "w-0 flex-none opacity-0 max-w-0" : "flex-1 opacity-100 max-w-full",
+                        )}
+                      >
+                        {item.label}
+                      </span>
+
+                      {!isCollapsed && renderBadge(item.badge, false)}
+
+                      {!isCollapsed && hasChildren && (
+                        <ChevronDown
+                          className={clsx(
+                            "h-3.5 w-3.5 shrink-0 text-fg-faint transition-transform duration-200",
+                            isSubOpen && "rotate-180",
+                          )}
+                        />
+                      )}
+                    </button>
+
+                    {hasChildren && !isCollapsed && (
+                      <div
+                        className={clsx(
+                          "w-full grid transition-[grid-template-rows] duration-200 ease-out",
+                          isSubOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                        )}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="relative ml-[21px] pl-3 my-1 space-y-0.5 border-l border-line-strong">
+                            {item.children!.map((child) => {
+                              const childActive = isActive(child.id);
+                              return (
+                                <button
+                                  key={child.id}
+                                  type="button"
+                                  disabled={child.disabled}
+                                  onClick={() => handleChildClick(child, item)}
+                                  className={clsx(
+                                    "group/child flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] transition-all duration-150 text-left",
+                                    child.disabled && "opacity-40 cursor-not-allowed",
+                                    childActive
+                                      ? clsx(theme.activeChild, childActiveItemClassName)
+                                      : "text-fg-muted hover:bg-overlay/[0.03] hover:text-fg",
+                                    childItemClassName,
+                                  )}
+                                >
+                                  {child.icon && (
+                                    <span className="h-4 w-4 shrink-0 flex items-center justify-center opacity-80">
+                                      {renderIcon(child.icon, childActive)}
+                                    </span>
+                                  )}
+                                  <span className="truncate flex-1">{child.label}</span>
+                                  {renderBadge(child.badge, false)}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {isCollapsed && showTooltips && isHovered && flyoutPos && typeof document !== "undefined" && createPortal(
+                      <div
+                        className="fixed z-50 pl-3 animate-fade-up pointer-events-auto"
+                        style={{ top: flyoutPos.top, left: flyoutPos.left }}
+                      >
+                        <div className="ui-elevated rounded-xl p-1.5 min-w-[200px] max-w-xs">
+                          <div className="flex items-center justify-between border-b border-line px-2.5 py-1.5 mb-1.5">
+                            <span className="text-xs font-medium text-fg truncate">
+                              {item.label}
+                            </span>
+                            {renderBadge(item.badge, false)}
+                          </div>
+
+                          {hasChildren ? (
+                            <div className="space-y-1">
+                              {item.children!.map((child) => {
+                                const childActive = isActive(child.id);
+                                return (
+                                  <button
+                                    key={child.id}
+                                    type="button"
+                                    onClick={() => handleChildClick(child, item)}
+                                    className={clsx(
+                                      "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs transition-colors text-left",
+                                      childActive
+                                        ? clsx(theme.activeChild, childActiveItemClassName)
+                                        : "text-fg-muted hover:bg-overlay/[0.04] hover:text-fg",
+                                    )}
+                                  >
+                                    {child.icon && (
+                                      <span className="h-3.5 w-3.5 shrink-0 opacity-80">
+                                        {renderIcon(child.icon, childActive)}
+                                      </span>
+                                    )}
+                                    <span className="truncate flex-1">{child.label}</span>
+                                    {renderBadge(child.badge, false)}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          ) : (
+                            <div className="px-2 py-0.5 ui-caption">
+                              Click to open
+                            </div>
+                          )}
+                        </div>
+                      </div>,
+                      document.body,
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         ))}
       </nav>
 
-      <div className={clsx("border-t border-slate-200/70 p-3", footerClassName)}>
+      {collapsible && showCollapseButton && collapseButtonPosition === "bottom" && (
+        <div className={clsx("border-t border-line w-full overflow-hidden py-3", isCollapsed ? "px-0" : "px-3")}>
+          <button
+            type="button"
+            onClick={toggleCollapse}
+            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className={clsx(
+              "flex h-9 items-center rounded-lg text-xs text-fg-subtle hover:bg-overlay/[0.04] hover:text-fg transition-colors overflow-hidden",
+              isCollapsed ? "mx-auto w-9 justify-center" : "w-full gap-2.5 px-2.5",
+            )}
+          >
+            <ChevronLeft className={clsx("h-4 w-4 shrink-0 transition-transform", isCollapsed && "rotate-180")} />
+            <span
+              className={clsx(
+                "whitespace-nowrap overflow-hidden transition-[opacity,max-width] duration-300",
+                isCollapsed ? "opacity-0 max-w-0" : "opacity-100 max-w-xs",
+              )}
+            >
+              Collapse Sidebar
+            </span>
+          </button>
+        </div>
+      )}
+
+      <div
+        className={clsx(
+          "border-t border-line py-3 shrink-0 bg-transparent overflow-hidden w-full",
+          isCollapsed ? "px-0" : "px-3",
+          footerClassName,
+        )}
+      >
         {resolvedFooter ?? (
-          <div className="flex items-center gap-3">
-            <img src="/user.jpg" alt="User" className="h-8 w-8 rounded-full" />
-            {!collapsed && (
-              <div>
-                <p className="text-sm font-medium text-slate-800 tracking-tight">Webbro Software</p>
-                <p className="text-xs text-slate-500">webbro.software@gamil.com</p>
-              </div>
+          <div className={clsx("flex items-center gap-2 w-full overflow-hidden", isCollapsed && "justify-center")}>
+            {activeSocials.map((social, idx) => (
+              <a
+                key={social.label}
+                href={social.href}
+                aria-label={social.label}
+                title={social.label}
+                target={social.target ?? "_blank"}
+                rel="noopener noreferrer"
+                className={clsx(
+                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-inset text-fg-subtle shadow-highlight hover:border-line-strong hover:text-fg transition-colors",
+                  isCollapsed && idx > 0 ? "hidden" : "inline-flex",
+                )}
+              >
+                {renderIcon(social.icon, false)}
+              </a>
+            ))}
+
+            {!isCollapsed && (
+              <span className="ml-auto ui-caption whitespace-nowrap overflow-hidden">
+                NitroUI
+              </span>
             )}
           </div>
         )}
+        {footerSlot}
       </div>
     </aside>
   );

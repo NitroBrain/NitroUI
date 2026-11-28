@@ -1,26 +1,34 @@
 import React from "react";
 import clsx from "clsx";
 import type { BadgeProps } from "./Badge.types";
-import { sizeStyles, variantStyles } from "./Badge.variants";
+import { dotStyles, radiusStyles, sizeStyles, variantStyles } from "./Badge.variants";
 
 export const Badge: React.FC<BadgeProps> = ({
   children,
   variant = "neutral",
   size = "sm",
-  rounded = true,
+  rounded = false,
+  dot,
   className = "",
-}) => (
-  <span
-    className={clsx(
-      "inline-flex items-center font-medium tracking-tight",
-      variantStyles[variant],
-      sizeStyles[size],
-      rounded ? "rounded-full" : "rounded-xl",
-      className,
-    )}
-  >
-    {children}
-  </span>
-);
+}) => {
+  const showDot = dot ?? (variant !== "neutral" && variant !== "primary");
+
+  return (
+    <span
+      className={clsx(
+        "inline-flex shrink-0 items-center whitespace-nowrap border font-medium leading-none tracking-tight",
+        variantStyles[variant],
+        sizeStyles[size],
+        rounded ? "rounded-full" : radiusStyles[size],
+        className,
+      )}
+    >
+      {showDot && (
+        <span aria-hidden="true" className={clsx("ui-dot !h-1.5 !w-1.5", dotStyles[variant])} />
+      )}
+      {children}
+    </span>
+  );
+};
 
 export default Badge;

@@ -1,7 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import { AlertSize, type AlertProps } from "./Alert.types";
-import { variantsAlert } from "./Alert.variants";
+import { alertAccent, alertSurface } from "./Alert.variants";
 
 export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   (
@@ -10,38 +10,41 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
       styleType = "filled",
       size = "md",
       title,
-      icon,
+      icon: Icon,
       children,
       className,
       ...props
     },
     ref,
-  ) => {
-    const Icon = icon || variantsAlert[variant].icon;
-
-    return (
-      <article
-        ref={ref}
-        role="alert"
-        className={clsx(
-          "w-full rounded-2xl p-4 duration-100",
-          variantsAlert[variant][styleType],
-          AlertSize[size],
-          "",
-          className,
-        )}
-        {...props}
+  ) => (
+    <article
+      ref={ref}
+      role="alert"
+      className={clsx(
+        "flex w-full items-start gap-3 rounded-xl",
+        variant === "text" ? "bg-transparent" : alertSurface[styleType],
+        AlertSize[size],
+        className,
+      )}
+      {...props}
+    >
+      <span
+        aria-hidden="true"
+        className={clsx("flex h-5 shrink-0 items-center", alertAccent[variant])}
       >
-        {title && (
-          <header className="flex items-center gap-2 mb-1">
-            {Icon && <Icon size={18} />}
-            <h3 className="font-semibold tracking-tight">{title}</h3>
-          </header>
+        {Icon ? <Icon size={15} strokeWidth={2} /> : <span className="ui-dot" />}
+      </span>
+
+      <div className="min-w-0 flex-1">
+        {title && <h3 className="text-sm font-medium leading-5 text-fg">{title}</h3>}
+        {children && (
+          <div className={clsx("text-[13px] leading-5 text-fg-muted", title && "mt-0.5")}>
+            {children}
+          </div>
         )}
-        <div>{children}</div>
-      </article>
-    );
-  },
+      </div>
+    </article>
+  ),
 );
 
 export default Alert;

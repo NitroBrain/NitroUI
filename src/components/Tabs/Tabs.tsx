@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { AlertTriangle, CheckCircle, Circle, HelpCircle, Info, XCircle } from "lucide-react";
-import { variantStyles, type Variant } from "../theme";
+import { type Variant } from "../theme";
 
 type TabItem = {
   id: string;
@@ -9,43 +9,28 @@ type TabItem = {
   icon?: React.ElementType;
 };
 
-const variants: Record<Variant, { filled: string; outlined: string; icon: React.ElementType }> = {
-  primary: {
-    ...variantStyles.primary,
-    icon: Info,
-  },
-  white: {
-    ...variantStyles.white,
-    icon: Circle,
-  },
-  secondary: {
-    ...variantStyles.secondary,
-    icon: Circle,
-  },
-  success: {
-    ...variantStyles.success,
-    icon: CheckCircle,
-  },
-  info: {
-    ...variantStyles.info,
-    icon: Info,
-  },
-  warning: {
-    ...variantStyles.warning,
-    icon: AlertTriangle,
-  },
-  help: {
-    ...variantStyles.help,
-    icon: HelpCircle,
-  },
-  danger: {
-    ...variantStyles.danger,
-    icon: XCircle,
-  },
-  text: {
-    ...variantStyles.text,
-    icon: Info,
-  },
+const variants: Record<Variant, { icon: React.ElementType }> = {
+  primary: { icon: Info },
+  white: { icon: Circle },
+  secondary: { icon: Circle },
+  success: { icon: CheckCircle },
+  info: { icon: Info },
+  warning: { icon: AlertTriangle },
+  help: { icon: HelpCircle },
+  danger: { icon: XCircle },
+  text: { icon: Info },
+};
+
+const accentText: Record<Variant, string> = {
+  primary: "text-primary",
+  white: "text-fg",
+  secondary: "text-fg-soft",
+  success: "text-success",
+  info: "text-info",
+  warning: "text-warning",
+  help: "text-help",
+  danger: "text-danger",
+  text: "text-fg-soft",
 };
 
 interface TabsProps {
@@ -68,9 +53,9 @@ const Tabs: React.FC<TabsProps> = ({
   };
 
   return (
-    <div className={`w-full max-w-2xl flex flex-col md:flex-row ${className}`}>
+    <div className={`w-full max-w-3xl flex flex-col md:flex-row ${className}`}>
       <div
-        className="flex md:flex-col w-full md:w-1/4 pr-0 md:pr-4 gap-2"
+        className="no-scrollbar flex md:flex-col w-full md:w-48 shrink-0 overflow-x-auto pb-3 md:pb-0 md:pr-4 gap-1"
         role="tablist"
         aria-orientation="vertical"
       >
@@ -80,16 +65,20 @@ const Tabs: React.FC<TabsProps> = ({
             <button
               type="button"
               key={item.id}
-              className={`rounded-full flex items-center gap-2 px-4 py-2 text-xs sm:text-sm md:text-base font-medium tracking-tight transition-all duration-200 ease-in-out ${
-                activeTabId === item.id ? `${variants[variant].filled}` : variants[variant].outlined
-              } ui-interactive ui-hover-lift ui-press`}
+              className={`flex items-center gap-2.5 whitespace-nowrap rounded-xl border px-3 py-2 text-sm tracking-tight ui-interactive ui-focus ${
+                activeTabId === item.id
+                  ? "ui-active"
+                  : "border-transparent text-fg-muted hover:bg-overlay/[0.03] hover:text-fg-soft"
+              }`}
               onClick={() => handleTabClick(item.id)}
               aria-selected={activeTabId === item.id}
               role="tab"
               id={`tab-${item.id}`}
               aria-controls={`panel-${item.id}`}
             >
-              <Icon className="h-4 w-4 flex-shrink-0" />
+              <Icon
+                className={`h-4 w-4 flex-shrink-0 ${activeTabId === item.id ? accentText[variant] : "text-fg-subtle"}`}
+              />
               {item.label}
             </button>
           );
@@ -101,8 +90,8 @@ const Tabs: React.FC<TabsProps> = ({
           id={`panel-${item.id}`}
           role="tabpanel"
           aria-labelledby={`tab-${item.id}`}
-          className={`p-2 sm:p-3 md:p-4 ui-surface-muted text-slate-700 text-xs sm:text-sm md:text-base tracking-tight transition-all duration-300 ease-in-out flex-1 ${
-            activeTabId === item.id ? "opacity-100 scale-100" : "opacity-0 scale-95 hidden"
+          className={`ui-surface p-5 text-sm leading-6 text-fg-muted flex-1 ${
+            activeTabId === item.id ? "animate-fade-up" : "hidden"
           }`}
         >
           {item.content}

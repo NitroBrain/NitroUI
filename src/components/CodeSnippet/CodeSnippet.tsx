@@ -19,7 +19,11 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
 
     setTokens(null);
 
-    codeToTokens(code, { lang: language, theme: "github-light", }).then((result) => {
+    codeToTokens(code, {
+      lang: language,
+      themes: { light: "github-light", dark: "vesper" },
+      defaultColor: false,
+    }).then((result) => {
       if (!cancelled) {
         setTokens(result);
       }
@@ -48,10 +52,15 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
 
   return (
     <section
-      className={`overflow-hidden rounded-2xl border border-slate-200/80 bg-white ${className}`}
+      className={`ui-surface overflow-hidden bg-inset ${className}`}
     >
-      <header className="flex h-11 items-center justify-between border-b border-slate-200 px-3">
-        <span className="text-xs font-medium text-slate-500">
+      <header className="flex h-10 items-center justify-between border-b border-line bg-overlay/[0.015] pl-4 pr-1.5">
+        <span className="flex items-center gap-2 ui-caption">
+          <span className="flex gap-1" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-overlay/10" />
+            <span className="h-2 w-2 rounded-full bg-overlay/10" />
+            <span className="h-2 w-2 rounded-full bg-overlay/10" />
+          </span>
           {language}
         </span>
 
@@ -65,7 +74,7 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
         )}
       </header>
 
-      <pre className="overflow-x-auto p-4 text-sm leading-6">
+      <pre className="nb-code overflow-x-auto p-4 font-mono text-[13px] leading-6 text-fg-soft">
         <code>
           {tokens?.tokens.map((line, lineIndex) => (
             <span
@@ -75,7 +84,7 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
               {showLineNumbers && (
                 <span
                   aria-hidden="true"
-                  className="mr-6 w-6 shrink-0 select-none text-right text-slate-400"
+                  className="mr-6 w-6 shrink-0 select-none text-right text-fg-faint"
                 >
                   {lineIndex + 1}
                 </span>
@@ -86,7 +95,7 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
                   <span
                     key={tokenIndex}
                     style={{
-                      color: token.color,
+                      ...(token.htmlStyle as React.CSSProperties),
                       fontStyle:
                         token.fontStyle === 1
                           ? "italic"

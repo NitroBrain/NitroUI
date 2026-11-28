@@ -19,7 +19,7 @@ describe("Select", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: /basic/i }));
-    fireEvent.click(screen.getByRole("button", { name: "Pro" }));
+    fireEvent.click(screen.getByRole("option", { name: "Pro" }));
 
     expect(handleSelect).toHaveBeenCalledWith("pro");
     expect(screen.getByRole("button", { name: /pro/i })).toBeInTheDocument();

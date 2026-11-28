@@ -5,44 +5,6 @@ import { variantStyles, type Variant } from "../theme";
 
 type Direction = "left" | "right" | "top" | "bottom";
 
-const variants: Record<Variant, { filled: string; outlined: string; icon: React.ElementType }> = {
-  primary: {
-    ...variantStyles.primary,
-    icon: ChevronLeft,
-  },
-  white: {
-    ...variantStyles.white,
-    icon: ChevronLeft,
-  },
-  secondary: {
-    ...variantStyles.secondary,
-    icon: ChevronLeft,
-  },
-  success: {
-    ...variantStyles.success,
-    icon: ChevronLeft,
-  },
-  info: {
-    ...variantStyles.info,
-    icon: ChevronLeft,
-  },
-  warning: {
-    ...variantStyles.warning,
-    icon: ChevronLeft,
-  },
-  help: {
-    ...variantStyles.help,
-    icon: ChevronLeft,
-  },
-  danger: {
-    ...variantStyles.danger,
-    icon: ChevronLeft,
-  },
-  text: {
-    ...variantStyles.text,
-    icon: ChevronLeft,
-  },
-};
 
 interface DrawerProps {
   children: React.ReactNode;
@@ -117,7 +79,7 @@ const Drawer: React.FC<DrawerProps> = ({
   const drawerContent = (
     <>
       <div
-        className={`fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] transition-opacity duration-300 z-30 ${
+        className={`fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 z-30 ${
           isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       />
@@ -126,14 +88,14 @@ const Drawer: React.FC<DrawerProps> = ({
         id="drawer-panel"
         role="dialog"
         aria-label={ariaLabel}
-        className={`fixed bg-white border border-slate-200/80 shadow-2xl shadow-slate-900/15 p-5 overflow-y-auto transition-all duration-300 z-40 ${
+        className={`fixed ui-elevated rounded-none p-5 overflow-y-auto transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] z-40 ${
           direction === "left"
-            ? "rounded-r-3xl"
+            ? "!rounded-r-2xl border-l-0"
             : direction === "right"
-            ? "rounded-l-3xl"
+            ? "!rounded-l-2xl border-r-0"
             : direction === "top"
-            ? "rounded-b-3xl"
-            : "rounded-t-3xl"
+            ? "!rounded-b-2xl border-t-0"
+            : "!rounded-t-2xl border-b-0"
         }`}
         style={getDirectionStyles()}
       >
@@ -145,13 +107,13 @@ const Drawer: React.FC<DrawerProps> = ({
   return (
     <div className={`relative ${className}`}>
       <button
-        className={`w-12 h-12 rounded-full ${variants[variant].filled} flex items-center justify-center ui-interactive ui-hover-lift ui-press z-50`}
+        className={`h-10 w-10 rounded-xl ${variantStyles[variant].filled} flex items-center justify-center ui-interactive ui-press ui-focus z-50`}
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={ariaLabel}
         aria-expanded={isOpen}
         aria-controls="drawer-panel"
       >
-        <ChevronLeft className="h-6 w-6 text-white" />
+        <ChevronLeft className={`h-4 w-4 transition-transform duration-300 ${isOpen ? "" : "rotate-180"}`} />
       </button>
       {typeof document !== "undefined"
         ? createPortal(drawerContent, document.body)

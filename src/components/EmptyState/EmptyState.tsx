@@ -18,14 +18,19 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => (
   <div
     className={clsx(
-      "flex w-full flex-col items-center justify-center rounded-3xl border border-slate-200/80 bg-white p-8 text-center shadow-sm shadow-slate-900/5",
+      "relative flex w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-line-strong bg-surface p-10 text-center",
       className,
     )}
   >
-    {icon && <div className="mb-3 text-slate-500">{icon}</div>}
-    <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-    {description && <p className="mt-2 max-w-md text-sm text-slate-600">{description}</p>}
-    {action && <div className="mt-4">{action}</div>}
+    <div aria-hidden="true" className="ui-grid-bg pointer-events-none absolute inset-0" />
+    {icon && (
+      <div className="relative mb-4 flex h-12 w-12 items-center justify-center rounded-xl text-fg-soft ui-active">
+        {icon}
+      </div>
+    )}
+    <h3 className="relative text-base font-medium tracking-tight text-fg">{title}</h3>
+    {description && <p className="relative mt-1.5 max-w-sm text-sm text-fg-muted">{description}</p>}
+    {action && <div className="relative mt-5">{action}</div>}
   </div>
 );
 

@@ -10,10 +10,10 @@ export interface StatusDotProps {
 }
 
 const variantStyles: Record<StatusDotVariant, string> = {
-  online: "bg-emerald-500",
-  offline: "bg-slate-400",
-  away: "bg-amber-500",
-  busy: "bg-rose-500",
+  online: "text-success",
+  offline: "text-fg-faint",
+  away: "text-warning",
+  busy: "text-danger",
 };
 
 export const StatusDot: React.FC<StatusDotProps> = ({
@@ -22,8 +22,11 @@ export const StatusDot: React.FC<StatusDotProps> = ({
   className = "",
 }) => (
   <span className={clsx("inline-flex items-center gap-2", className)}>
-    <span className={clsx("h-2.5 w-2.5 rounded-full", variantStyles[variant])} aria-hidden="true" />
-    {label && <span className="text-sm text-slate-700">{label}</span>}
+    <span
+      className={clsx("ui-dot", variantStyles[variant], variant === "online" && "animate-pulse")}
+      aria-hidden="true"
+    />
+    {label && <span className="text-sm text-fg-soft">{label}</span>}
   </span>
 );
 

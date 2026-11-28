@@ -1,5 +1,7 @@
-import React, { useState } from "react";
-import { variantStyles, type Variant } from "../theme";
+import React, { useEffect, useRef, useState } from "react";
+import clsx from "clsx";
+import { Check, ChevronsUpDown } from "lucide-react";
+import { type Variant } from "../theme";
 
 type SelectOption = {
   id: string;
@@ -7,16 +9,16 @@ type SelectOption = {
   icon?: React.ElementType;
 };
 
-const variants: Record<Variant, { filled: string; outlined: string }> = {
-  primary:   { ...variantStyles.primary },
-  white:     { ...variantStyles.white },
-  secondary: { ...variantStyles.secondary },
-  success:   { ...variantStyles.success },
-  info:      { ...variantStyles.info },
-  warning:   { ...variantStyles.warning },
-  help:      { ...variantStyles.help },
-  danger:    { ...variantStyles.danger },
-  text:      { ...variantStyles.text },
+const accentText: Record<Variant, string> = {
+  primary: "text-primary",
+  white: "text-fg",
+  secondary: "text-fg-soft",
+  success: "text-success",
+  info: "text-info",
+  warning: "text-warning",
+  help: "text-help",
+  danger: "text-danger",
+  text: "text-fg-soft",
 };
 
 interface SelectProps {
@@ -36,6 +38,21 @@ const Select: React.FC<SelectProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOptionId, setSelectedOptionId] = useState(defaultOptionId);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setIsOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen]);
 
   const handleOptionClick = (id: string) => {
     setSelectedOptionId(id);
@@ -44,45 +61,53 @@ const Select: React.FC<SelectProps> = ({
   };
 
   const selectedOption = options.find((option) => option.id === selectedOptionId);
-  const borderColor =
-    /border-[a-z]+-\d+/.exec(variants[variant].outlined)?.[0] || "border-slate-300";
+  const SelectedIcon = selectedOption?.icon;
 
   return (
-    <div className={`w-full max-w-xs ${borderColor} rounded-2xl ${className}`}>
+    <div ref={rootRef} className={clsx("relative h-fit w-full max-w-xs self-start", className)}>
       <button
         type="button"
-        className={`w-full rounded-2xl ${variants[variant].outlined} px-3.5 py-2.5 text-sm font-medium tracking-tight flex items-center justify-between ui-interactive ui-hover-lift ui-press`}
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        className={clsx(
+          "ui-control flex h-10 w-full items-center justify-between gap-2 px-3 text-left text-sm ui-interactive",
+          isOpen && "border-line-strong bg-elevated ring-4 ring-overlay/[0.04]",
+        )}
         onClick={() => setIsOpen((prev) => !prev)}
       >
-        <span className="flex items-center gap-2">
-          {selectedOption ? selectedOption.label : "Select an option"}
+        <span className={clsx("flex min-w-0 items-center gap-2", !selectedOption && "text-fg-subtle")}>
+          {SelectedIcon && <SelectedIcon className={clsx("h-4 w-4 shrink-0", accentText[variant])} />}
+          <span className="truncate">{selectedOption ? selectedOption.label : "Select an option"}</span>
         </span>
-        <svg
-          className={`h-4 w-4 transform transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-        </svg>
+        <ChevronsUpDown className="h-4 w-4 shrink-0 text-fg-subtle" />
       </button>
 
       {isOpen && (
         <div
-          className={`origin-top border ${borderColor} mt-1 w-full bg-white rounded-2xl shadow-xl shadow-slate-900/5 overflow-hidden p-1`}
+          role="listbox"
+          className="ui-elevated absolute left-0 right-0 z-30 mt-1.5 max-h-72 origin-top animate-fade-up overflow-auto p-1"
         >
-          {options.map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              className={`w-full rounded-xl text-left px-3 py-2 text-sm font-medium tracking-tight transition-all duration-200 ease-in-out ${
-                selectedOptionId === option.id ? variants[variant].filled : ""
-              } ${selectedOptionId === option.id ? "" : "text-slate-700 hover:bg-slate-50"} ui-press`}
-              onClick={() => handleOptionClick(option.id)}
-            >
-              {option.label}
-            </button>
-          ))}
+          {options.map((option) => {
+            const selected = selectedOptionId === option.id;
+            const Icon = option.icon;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                role="option"
+                aria-selected={selected}
+                className={clsx(
+                  "flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm ui-interactive",
+                  selected ? "bg-overlay/[0.06] text-fg" : "text-fg-muted hover:bg-overlay/[0.04] hover:text-fg",
+                )}
+                onClick={() => handleOptionClick(option.id)}
+              >
+                {Icon && <Icon className="h-4 w-4 shrink-0 text-fg-subtle" />}
+                <span className="flex-1 truncate">{option.label}</span>
+                {selected && <Check className={clsx("h-4 w-4 shrink-0", accentText[variant])} />}
+              </button>
+            );
+          })}
         </div>
       )}
     </div>

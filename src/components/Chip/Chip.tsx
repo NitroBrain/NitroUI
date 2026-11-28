@@ -12,8 +12,8 @@ export interface ChipProps {
 }
 
 const variantStyles: Record<ChipVariant, string> = {
-  filled: "bg-slate-100 text-slate-800 border border-slate-200",
-  outlined: "bg-white text-slate-700 border border-slate-300",
+  filled: "ui-active",
+  outlined: "bg-transparent text-fg-soft border border-line-strong hover:border-fg-faint",
 };
 
 export const Chip: React.FC<ChipProps> = ({
@@ -24,7 +24,7 @@ export const Chip: React.FC<ChipProps> = ({
 }) => (
   <span
     className={clsx(
-      "inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm tracking-tight",
+      "inline-flex h-7 items-center gap-1.5 rounded-lg pl-2.5 pr-2 text-[13px] tracking-tight ui-interactive",
       variantStyles[variant],
       className,
     )}
@@ -35,7 +35,7 @@ export const Chip: React.FC<ChipProps> = ({
         type="button"
         onClick={onRemove}
         aria-label={`Remove ${label}`}
-        className="rounded-full p-0.5 hover:bg-slate-200 ui-interactive ui-press"
+        className="-mr-0.5 rounded-md p-0.5 text-fg-subtle hover:bg-overlay/10 hover:text-fg ui-interactive ui-press"
       >
         <X className="h-3 w-3" />
       </button>

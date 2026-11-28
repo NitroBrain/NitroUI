@@ -12,10 +12,10 @@ export interface ProgressBarProps {
 }
 
 const variantStyles: Record<ProgressVariant, string> = {
-  primary: "[&::-webkit-progress-value]:bg-slate-900 [&::-moz-progress-bar]:bg-slate-900",
-  success: "[&::-webkit-progress-value]:bg-emerald-600 [&::-moz-progress-bar]:bg-emerald-600",
-  warning: "[&::-webkit-progress-value]:bg-amber-500 [&::-moz-progress-bar]:bg-amber-500",
-  danger: "[&::-webkit-progress-value]:bg-rose-600 [&::-moz-progress-bar]:bg-rose-600",
+  primary: "text-primary",
+  success: "text-success",
+  warning: "text-warning",
+  danger: "text-danger",
 };
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
@@ -30,15 +30,27 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
 
   return (
     <div className={clsx("w-full", className)}>
-      <progress
-        value={safeValue}
-        max={max}
-        className={clsx(
-          "h-2 w-full overflow-hidden rounded-full [&::-webkit-progress-bar]:rounded-full [&::-webkit-progress-bar]:bg-slate-200 [&::-webkit-progress-value]:rounded-full",
-          variantStyles[variant],
-        )}
-      />
-      {showLabel && <p className="mt-1 text-xs font-medium text-slate-600">{percent}%</p>}
+      {showLabel && (
+        <div className="mb-2 flex items-baseline justify-between">
+          <span className="ui-caption">Progress</span>
+          <span className="ui-meta text-fg-soft">{percent}%</span>
+        </div>
+      )}
+      <div
+        role="progressbar"
+        aria-valuenow={safeValue}
+        aria-valuemin={0}
+        aria-valuemax={max}
+        className="relative h-1.5 w-full overflow-hidden rounded-full bg-overlay/[0.06] shadow-[inset_0_1px_1px_rgb(0_0_0/calc(0.4*var(--nb-sk)))]"
+      >
+        <div
+          className={clsx(
+            "h-full rounded-full bg-current transition-[width] duration-500 ease-out",
+            variantStyles[variant],
+          )}
+          style={{ width: `${percent}%` }}
+        />
+      </div>
     </div>
   );
 };

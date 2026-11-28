@@ -1,45 +1,18 @@
-import { variantStyles } from "../theme";
-import { Info, CheckCircle, AlertTriangle, XCircle, HelpCircle, Circle } from "lucide-react";
 import type { AlertVariant } from "./Alert.types";
 
-export const variantsAlert: Record<
-  AlertVariant,
-  { filled: string; outlined: string; icon: React.ElementType }
-> = {
-  primary: {
-    ...variantStyles.primary,
-    icon: Info,
-  },
-  white: {
-    ...variantStyles.white,
-    icon: Circle,
-  },
-  secondary: {
-    ...variantStyles.secondary,
-    icon: Circle,
-  },
-  success: {
-    ...variantStyles.success,
-    icon: CheckCircle,
-  },
-  info: {
-    ...variantStyles.info,
-    icon: Info,
-  },
-  warning: {
-    ...variantStyles.warning,
-    icon: AlertTriangle,
-  },
-  help: {
-    ...variantStyles.help,
-    icon: HelpCircle,
-  },
-  danger: {
-    ...variantStyles.danger,
-    icon: XCircle,
-  },
-  text: {
-    ...variantStyles.text,
-    icon: Info,
-  },
+export const alertSurface = {
+  filled: "ui-surface",
+  outlined: "border border-line-strong bg-transparent",
+} as const;
+
+export const alertAccent: Record<AlertVariant, string> = {
+  primary: "text-fg",
+  white: "text-fg",
+  secondary: "text-fg-muted",
+  success: "text-success",
+  info: "text-info",
+  warning: "text-warning",
+  help: "text-help",
+  danger: "text-danger",
+  text: "text-fg-subtle",
 };

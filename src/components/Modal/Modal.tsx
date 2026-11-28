@@ -49,33 +49,37 @@ const Modal: React.FC<ModalProps> = ({
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-slate-900/40 backdrop-blur-[2px] transition-opacity duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-black/60 p-4 backdrop-blur-sm transition-opacity duration-200"
       role="presentation"
     >
       <div
-        className={`ui-surface rounded-3xl shadow-2xl shadow-slate-900/15 ${sizeStyles[size]} ${className}`}
+        className={`ui-elevated animate-fade-up overflow-hidden ${sizeStyles[size]} ${className}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? "modal-title" : undefined}
       >
         {title && (
-          <div className="flex justify-between items-center p-4 border-b border-slate-200">
-            <h3 id="modal-title" className="text-lg font-semibold text-slate-900 tracking-tight">
+          <div className="flex justify-between items-center gap-4 px-5 py-4 border-b border-line">
+            <h3 id="modal-title" className="text-base font-medium text-fg tracking-tight">
               {title}
             </h3>
             <button
               onClick={onClose}
-              className="text-slate-500 hover:text-slate-700 ui-interactive ui-press"
+              className="flex h-7 w-7 items-center justify-center rounded-lg text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg ui-interactive ui-press ui-focus"
               aria-label="Close modal"
             >
-              <X />
+              <X className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        <div className="p-6">{children}</div>
+        <div className="px-5 py-5 text-sm leading-6 text-fg-muted">{children}</div>
 
-        {footer && <div className="p-4 border-t border-slate-200">{footer}</div>}
+        {footer && (
+          <div className="flex items-center justify-end gap-2 border-t border-line bg-black/20 px-5 py-3">
+            {footer}
+          </div>
+        )}
       </div>
     </div>
   );

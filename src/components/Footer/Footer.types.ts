@@ -17,6 +17,12 @@ export interface FooterSocial {
   icon?: React.ReactNode;
 }
 
+export interface FooterStatus {
+  label: string;
+  variant?: "success" | "warning" | "danger";
+  href?: string;
+}
+
 export interface FooterProps {
   brand?: React.ReactNode;
   description?: string;
@@ -24,6 +30,7 @@ export interface FooterProps {
   socials?: FooterSocial[];
   copyright?: string;
   bottomLinks?: FooterLink[];
+  status?: FooterStatus;
   variant?: "default" | "minimal" | "bordered" | "glass";
   align?: "left" | "center";
   className?: string;

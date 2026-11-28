@@ -12,10 +12,10 @@ export interface BannerProps {
 }
 
 const variantStyles: Record<BannerVariant, string> = {
-  info: "bg-sky-50 text-sky-900 border-sky-200",
-  success: "bg-emerald-50 text-emerald-900 border-emerald-200",
-  warning: "bg-amber-50 text-amber-900 border-amber-200",
-  danger: "bg-rose-50 text-rose-900 border-rose-200",
+  info: "text-info",
+  success: "text-success",
+  warning: "text-warning",
+  danger: "text-danger",
 };
 
 export const Banner: React.FC<BannerProps> = ({
@@ -26,12 +26,20 @@ export const Banner: React.FC<BannerProps> = ({
   className = "",
 }) => (
   <section
-    className={clsx("w-full rounded-2xl border p-4 shadow-sm", variantStyles[variant], className)}
+    className={clsx(
+      "ui-surface w-full rounded-xl px-4 py-3.5",
+      className,
+    )}
   >
-    <div className="flex items-start justify-between gap-4">
-      <div>
-        <h3 className="text-sm font-semibold">{title}</h3>
-        {description && <p className="mt-1 text-sm opacity-90">{description}</p>}
+    <div className="flex items-center justify-between gap-4">
+      <div className="flex items-start gap-3">
+        <span className={clsx("flex h-5 shrink-0 items-center", variantStyles[variant])} aria-hidden="true">
+          <span className="ui-dot" />
+        </span>
+        <div>
+          <h3 className="text-sm font-medium text-fg">{title}</h3>
+          {description && <p className="mt-0.5 text-sm text-fg-muted">{description}</p>}
+        </div>
       </div>
       {action && <div>{action}</div>}
     </div>

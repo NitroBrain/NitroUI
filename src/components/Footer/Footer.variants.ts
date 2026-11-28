@@ -1,6 +1,12 @@
 export const variantStyles = {
-  default: "bg-background text-foreground",
-  minimal: "bg-transparent text-foreground",
-  bordered: "bg-background text-foreground border border-border rounded-3xl",
-  glass: "bg-background/70 text-foreground border border-border/60 backdrop-blur-xl",
+  default: "ui-surface text-fg",
+  minimal: "bg-transparent text-fg",
+  bordered: "ui-surface border border-line text-fg",
+  glass: "rounded-2xl border border-overlay/[0.08] bg-surface/70 text-fg shadow-highlight",
+};
+
+export const statusStyles = {
+  success: "text-success",
+  warning: "text-warning",
+  danger: "text-danger",
 };
