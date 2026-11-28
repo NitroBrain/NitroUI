@@ -7,31 +7,31 @@
   [data-theme="dark"] {
     color-scheme: dark;
 
-    --nb-canvas: 9 9 11;
-    --nb-surface: 17 17 19;
-    --nb-inset: 21 21 24;
-    --nb-elevated: 27 27 31;
-    --nb-elevated-2: 36 36 41;
+    --nb-canvas: 18 18 18;
+    --nb-surface: 30 30 30;
+    --nb-inset: 35 35 35;
+    --nb-elevated: 44 44 44;
+    --nb-elevated-2: 51 51 51;
 
-    --nb-line: 36 36 40;
-    --nb-line-strong: 52 52 58;
+    --nb-line: 57 57 57;
+    --nb-line-strong: 75 75 75;
 
-    --nb-fg: 240 240 242;
-    --nb-fg-soft: 212 212 218;
-    --nb-fg-muted: 156 156 166;
-    --nb-fg-subtle: 112 112 122;
-    --nb-fg-faint: 72 72 80;
+    --nb-fg: 225 225 225;
+    --nb-fg-soft: 196 196 196;
+    --nb-fg-muted: 165 165 165;
+    --nb-fg-subtle: 142 142 142;
+    --nb-fg-faint: 116 116 116;
 
-    --nb-success: 126 226 168;
-    --nb-info: 122 167 255;
-    --nb-warning: 245 197 107;
-    --nb-help: 182 156 255;
-    --nb-danger: 255 122 138;
-    --nb-pink: 242 143 181;
+    --nb-success: 129 201 149;
+    --nb-info: 138 180 248;
+    --nb-warning: 253 214 99;
+    --nb-help: 197 138 249;
+    --nb-danger: 207 102 121;
+    --nb-pink: 244 143 177;
 
-    --nb-primary: 240 240 242;
+    --nb-primary: 225 225 225;
     --nb-primary-hi: 255 255 255;
-    --nb-primary-fg: 9 9 11;
+    --nb-primary-fg: 18 18 18;
 
     --nb-overlay: 255 255 255;
     --nb-shadow: 0.7;
