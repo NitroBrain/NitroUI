@@ -16,9 +16,9 @@ export const NumberTicker: React.FC<NumberTickerProps> = ({
   suffix = "",
   className = "",
 }) => (
-  <div className={clsx("rounded-xl border border-slate-200 bg-white p-4", className)}>
-    {label && <p className="text-xs text-slate-500">{label}</p>}
-    <p className="text-2xl font-bold text-slate-900">
+  <div className={clsx("ui-surface p-5", className)}>
+    {label && <p className="text-sm text-fg-muted">{label}</p>}
+    <p className="mt-2 text-3xl font-medium tabular-nums tracking-tight text-fg">
       {prefix}
       {new Intl.NumberFormat().format(value)}
       {suffix}

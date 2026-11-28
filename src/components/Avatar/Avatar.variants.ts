@@ -9,6 +9,6 @@ export const sizeStyles: Record<Size, string> = {
 
 export const shapeStyles: Record<AvatarShape, string> = {
   circle: "rounded-full",
-  rounded: "rounded-2xl",
+  rounded: "rounded-xl",
   square: "rounded-none",
 };

@@ -29,7 +29,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
       <span
         role="tooltip"
         className={clsx(
-          "pointer-events-none absolute z-20 whitespace-nowrap rounded-xl bg-slate-900/90 backdrop-blur-md px-2.5 py-1.5 text-xs text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100",
+          "pointer-events-none absolute z-20 whitespace-nowrap rounded-lg border border-line-strong bg-elevated/95 px-2.5 py-1.5 text-xs text-fg-soft opacity-0 shadow-float backdrop-blur-md transition-[opacity,transform] duration-150 group-hover:opacity-100 group-focus-within:opacity-100",
           positionStyles[position],
         )}
       >
