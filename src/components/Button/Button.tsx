@@ -64,7 +64,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         className={clsx(
           baseStyles,
-          // The hover sheen needs a positioned parent; keep caller-supplied positioning.
           !/(^|\s)(absolute|fixed|sticky)(\s|$)/.test(className ?? "") && "relative",
           variants[variant][appearance],
           sizes[size],

@@ -15,8 +15,6 @@ interface RadioGroupContextValue {
 
 const RadioGroupContext = createContext<RadioGroupContextValue | null>(null);
 
-// ─── RadioGroup ───────────────────────────────────────────────────────────────
-
 export interface RadioGroupProps {
   name: string;
   value: string;
@@ -57,8 +55,6 @@ export const RadioGroup: React.FC<RadioGroupProps> = ({
     </fieldset>
   </RadioGroupContext.Provider>
 );
-
-// ─── Radio ────────────────────────────────────────────────────────────────────
 
 export interface RadioProps {
   value: string;

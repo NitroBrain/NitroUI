@@ -20,8 +20,6 @@ interface PopoverContextValue {
 
 const PopoverContext = createContext<PopoverContextValue | null>(null);
 
-// ─── Root ─────────────────────────────────────────────────────────────────────
-
 export interface PopoverProps {
   children: React.ReactNode;
   placement?: PopoverPlacement;
@@ -59,7 +57,6 @@ export const Popover: React.FC<PopoverProps> & {
   const close = useCallback(() => setOpen(false), [setOpen]);
   const toggle = useCallback(() => setOpen(!isOpen), [setOpen, isOpen]);
 
-  // Close on outside click
   useEffect(() => {
     if (!isOpen) return;
     const handler = (e: MouseEvent) => {
@@ -75,7 +72,6 @@ export const Popover: React.FC<PopoverProps> & {
     return () => document.removeEventListener("mousedown", handler);
   }, [isOpen, close]);
 
-  // Close on Escape
   useEffect(() => {
     if (!isOpen) return;
     const handler = (e: KeyboardEvent) => {
@@ -98,8 +94,6 @@ export const Popover: React.FC<PopoverProps> & {
   );
 };
 
-// ─── Trigger ──────────────────────────────────────────────────────────────────
-
 export interface PopoverTriggerProps {
   children: React.ReactElement;
   asChild?: boolean;
@@ -121,8 +115,6 @@ const PopoverTriggerComponent: React.FC<PopoverTriggerProps> = ({ children }) =>
     "aria-expanded": ctx.isOpen,
   } as never);
 };
-
-// ─── Content ──────────────────────────────────────────────────────────────────
 
 export interface PopoverContentProps {
   children: React.ReactNode;
@@ -172,11 +164,9 @@ const PopoverContent: React.FC<PopoverContentProps> = ({
     </div>
   );
 
-  // Render inline (inside relative parent) for correct positioning
   return content;
 };
 
-// Attach sub-components
 Popover.Trigger = PopoverTriggerComponent;
 Popover.Content = PopoverContent;
 

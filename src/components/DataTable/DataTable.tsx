@@ -5,8 +5,6 @@ import {
   ChevronLeft, ChevronRight, Search, X,
 } from "lucide-react";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
 export type DataTableColumnDef<T> = {
   key: keyof T & string;
   header: string;
@@ -37,8 +35,6 @@ export interface DataTableProps<T extends Record<string, unknown>> {
   emptyMessage?: string;
   loading?: boolean;
 }
-
-// ─── Component ────────────────────────────────────────────────────────────────
 
 export function DataTable<T extends Record<string, unknown>>({
   columns,
@@ -77,7 +73,6 @@ export function DataTable<T extends Record<string, unknown>>({
     [isControlled, onSelectionChange],
   );
 
-  // Search
   const searched = useMemo(() => {
     if (!query) return data;
     const q = query.toLowerCase();
@@ -87,7 +82,6 @@ export function DataTable<T extends Record<string, unknown>>({
     );
   }, [data, query, searchKeys, columns]);
 
-  // Sort
   const sorted = useMemo(() => {
     if (!sortKey || !sortDir) return searched;
     return [...searched].sort((a, b) => {
@@ -101,7 +95,6 @@ export function DataTable<T extends Record<string, unknown>>({
     });
   }, [searched, sortKey, sortDir]);
 
-  // Pagination
   const totalPages = Math.max(1, Math.ceil(sorted.length / pageSize));
   const paginated = pagination ? sorted.slice((page - 1) * pageSize, page * pageSize) : sorted;
 
@@ -114,7 +107,6 @@ export function DataTable<T extends Record<string, unknown>>({
 
   const handleSearch = (q: string) => { setQuery(q); setPage(1); };
 
-  // Selection
   const rowId = (row: T): string =>
     rowKey ? String(row[rowKey]) : JSON.stringify(row);
 
@@ -142,7 +134,6 @@ export function DataTable<T extends Record<string, unknown>>({
 
   return (
     <div className={clsx("flex flex-col gap-3 w-full", className)}>
-      {/* Toolbar */}
       {searchable && (
         <div className="flex items-center gap-2">
           <div className="relative flex-1 max-w-xs">
@@ -172,7 +163,6 @@ export function DataTable<T extends Record<string, unknown>>({
         </div>
       )}
 
-      {/* Table */}
       <div className="ui-surface w-full overflow-x-auto">
         <table className="w-full border-collapse text-sm">
           <thead>
@@ -278,7 +268,6 @@ export function DataTable<T extends Record<string, unknown>>({
         </table>
       </div>
 
-      {/* Pagination */}
       {pagination && (
         <div className="flex items-center justify-between text-xs text-fg-muted">
           <div className="flex items-center gap-2">

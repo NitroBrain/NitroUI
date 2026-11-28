@@ -86,7 +86,6 @@ export const TagInput: React.FC<TagInputProps> = ({
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
-    // Handle comma separator inline
     const commaSeps = separators.filter((s) => s !== "Enter");
     for (const sep of commaSeps) {
       if (val.endsWith(sep)) {

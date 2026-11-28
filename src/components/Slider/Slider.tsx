@@ -85,7 +85,6 @@ export const Slider: React.FC<SliderProps> = ({
     ? [{ value: min }, { value: max }]
     : Array.isArray(marks) ? marks : [];
 
-  // For range, we render two range inputs stacked
   if (isRange) {
     const [lo, hi] = current as [number, number];
     const loPercent = toPercent(lo);
@@ -113,28 +112,24 @@ export const Slider: React.FC<SliderProps> = ({
           </div>
         )}
         <div className="relative flex items-center">
-          {/* Track */}
           <div className={clsx("absolute w-full bg-white/[0.06] rounded-full shadow-[inset_0_1px_1px_rgb(0_0_0/0.5)]", trackSizes[size])}>
             <div
               className={clsx("absolute rounded-full shadow-[0_0_12px_-1px_currentColor]", trackColors[variant], trackSizes[size])}
               style={{ left: `${loPercent}%`, width: `${hiPercent - loPercent}%` }}
             />
           </div>
-          {/* Lo thumb */}
           <input
             type="range" id={id} min={min} max={max} step={step} value={lo}
             disabled={disabled} onChange={handleLo}
             className={clsx("absolute w-full appearance-none bg-transparent cursor-pointer range-thumb", disabled && "opacity-50 cursor-not-allowed")}
             style={{ zIndex: lo > max - (max - min) / 2 ? 5 : 3 }}
           />
-          {/* Hi thumb */}
           <input
             type="range" min={min} max={max} step={step} value={hi}
             disabled={disabled} onChange={handleHi}
             className={clsx("absolute w-full appearance-none bg-transparent cursor-pointer range-thumb", disabled && "opacity-50 cursor-not-allowed")}
             style={{ zIndex: 4 }}
           />
-          {/* Spacer */}
           <div className={clsx("w-full", trackSizes[size])} />
         </div>
         {normMarks.length > 0 && (
@@ -151,7 +146,6 @@ export const Slider: React.FC<SliderProps> = ({
     );
   }
 
-  // Single thumb
   const single = current as number;
   const percent = toPercent(single);
 
@@ -171,7 +165,6 @@ export const Slider: React.FC<SliderProps> = ({
       )}
 
       <div className="relative flex items-center">
-        {/* Track BG */}
         <div className={clsx("absolute w-full bg-white/[0.06] rounded-full shadow-[inset_0_1px_1px_rgb(0_0_0/0.5)]", trackSizes[size])}>
           <div
             className={clsx("absolute left-0 rounded-full shadow-[0_0_12px_-1px_currentColor] transition-all", trackColors[variant], trackSizes[size])}

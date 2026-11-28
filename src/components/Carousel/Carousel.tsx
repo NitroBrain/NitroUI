@@ -1,7 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import React, { useState, useEffect, useCallback } from "react";
 
-/** Slide duration in ms — keep in sync with the track's transition. */
 const SLIDE_MS = 600;
 
 const navButton = (side: string) =>
@@ -30,17 +29,10 @@ const Carousel: React.FC<CarouselProps> = ({
   const count = items?.length ?? 0;
   const loops = count > 1;
 
-  /*
-   * Infinite loop: the track renders [...items, clone of first]. `position` indexes into
-   * that track. Moving forward past the last real slide lands on the clone, and once the
-   * slide finishes we snap (without animation) to the real first slide — which looks
-   * identical, so the carousel appears to keep going forward forever.
-   */
   const [position, setPosition] = useState(0);
   const [animated, setAnimated] = useState(true);
   const currentIndex = count ? position % count : 0;
 
-  // Landed on the clone → silently jump back to the real first slide.
   useEffect(() => {
     if (!loops || position !== count) return;
     const t = setTimeout(() => {
@@ -61,7 +53,6 @@ const Carousel: React.FC<CarouselProps> = ({
       setPosition(position - 1);
       return;
     }
-    // At the first slide: snap to the clone (same picture), then animate back one step.
     setAnimated(false);
     setPosition(count);
     requestAnimationFrame(() =>

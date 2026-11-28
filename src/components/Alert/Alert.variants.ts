@@ -4,13 +4,11 @@ import type { AlertVariant } from "./Alert.types";
 export type AlertRecipe = {
   filled: string;
   outlined: string;
-  /** Text colour; the side bar renders with currentColor */
   accent: string;
   chip: string;
   icon: React.ElementType;
 };
 
-// Class strings are literal so Tailwind's JIT can see them.
 export const variantsAlert: Record<AlertVariant, AlertRecipe> = {
   primary: {
     filled: "bg-surface border-line bg-[radial-gradient(80%_140%_at_0%_0%,rgb(255_255_255/0.06),transparent_60%)]",

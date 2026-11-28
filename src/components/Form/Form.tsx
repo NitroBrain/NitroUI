@@ -1,8 +1,6 @@
 import React, { createContext, useContext } from "react";
 import clsx from "clsx";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
 type FormVariant = "default" | "filled";
 type FormSize = "sm" | "md" | "lg";
 
@@ -19,8 +17,6 @@ const FormContext = createContext<FormContextValue>({
 });
 
 export const useFormContext = () => useContext(FormContext);
-
-// ─── Form ─────────────────────────────────────────────────────────────────────
 
 export interface FormProps extends React.FormHTMLAttributes<HTMLFormElement> {
   variant?: FormVariant;
@@ -45,8 +41,6 @@ export const Form: React.FC<FormProps> = ({
   </FormContext.Provider>
 );
 
-// ─── FormGroup ────────────────────────────────────────────────────────────────
-
 export interface FormGroupProps {
   children: React.ReactNode;
   className?: string;
@@ -55,8 +49,6 @@ export interface FormGroupProps {
 export const FormGroup: React.FC<FormGroupProps> = ({ children, className = "" }) => (
   <div className={clsx("flex flex-col gap-1.5", className)}>{children}</div>
 );
-
-// ─── FormLabel ────────────────────────────────────────────────────────────────
 
 export interface FormLabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {
   required?: boolean;
@@ -81,8 +73,6 @@ export const FormLabel: React.FC<FormLabelProps> = ({
   </label>
 );
 
-// ─── FormDescription ──────────────────────────────────────────────────────────
-
 export interface FormDescriptionProps {
   children: React.ReactNode;
   className?: string;
@@ -91,8 +81,6 @@ export interface FormDescriptionProps {
 export const FormDescription: React.FC<FormDescriptionProps> = ({ children, className = "" }) => (
   <p className={clsx("text-xs text-fg-subtle leading-relaxed", className)}>{children}</p>
 );
-
-// ─── FormMessage ──────────────────────────────────────────────────────────────
 
 export type FormMessageVariant = "error" | "success" | "warning" | "info";
 
@@ -118,8 +106,6 @@ export const FormMessage: React.FC<FormMessageProps> = ({
     {children}
   </p>
 );
-
-// ─── FormSection ──────────────────────────────────────────────────────────────
 
 export interface FormSectionProps {
   title?: string;
@@ -149,8 +135,6 @@ export const FormSection: React.FC<FormSectionProps> = ({
   </div>
 );
 
-// ─── FormRow ──────────────────────────────────────────────────────────────────
-
 export interface FormRowProps {
   children: React.ReactNode;
   columns?: 2 | 3 | 4;
@@ -169,8 +153,6 @@ export const FormRow: React.FC<FormRowProps> = ({
     </div>
   );
 };
-
-// ─── FormActions ──────────────────────────────────────────────────────────────
 
 export interface FormActionsProps {
   children: React.ReactNode;
@@ -194,8 +176,6 @@ export const FormActions: React.FC<FormActionsProps> = ({
     {children}
   </div>
 );
-
-// ─── Named export convenience ─────────────────────────────────────────────────
 
 export const FormRoot = Object.assign(Form, {
   Group:       FormGroup,

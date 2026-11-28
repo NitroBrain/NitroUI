@@ -888,7 +888,6 @@ export default function App() {
               description="Visual keycap indicators for hotkeys, key combinations, and system shortcuts."
             >
               <div className="space-y-6">
-                {/* Search Bar / Command Palette Preview */}
                 <div className="rounded-2xl border border-line bg-inset/50 p-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
@@ -935,9 +934,7 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Grid of Kbd features */}
                 <div className="grid gap-6 md:grid-cols-3">
-                  {/* Variants */}
                   <div className="rounded-2xl border border-line bg-surface p-4 space-y-3">
                     <span className="ui-caption">
                       Style Variants
@@ -962,7 +959,6 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Sizes */}
                   <div className="rounded-2xl border border-line bg-surface p-4 space-y-3">
                     <span className="ui-caption">
                       Sizes
@@ -987,7 +983,6 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Compound Groups & Sequences */}
                   <div className="rounded-2xl border border-line bg-surface p-4 space-y-3">
                     <span className="ui-caption">
                       Combinations & Groups

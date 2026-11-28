@@ -59,7 +59,6 @@ export const Combobox: React.FC<ComboboxProps> = ({
       )
     : options;
 
-  // Group options
   const groups = filtered.reduce<Record<string, ComboboxOption[]>>((acc, opt) => {
     const key = opt.group ?? "__ungrouped__";
     if (!acc[key]) acc[key] = [];
@@ -88,7 +87,6 @@ export const Combobox: React.FC<ComboboxProps> = ({
     onChange?.(null);
   };
 
-  // Outside click
   useEffect(() => {
     if (!isOpen) return;
     const handler = (e: MouseEvent) => {
@@ -98,7 +96,6 @@ export const Combobox: React.FC<ComboboxProps> = ({
     return () => document.removeEventListener("mousedown", handler);
   }, [isOpen, close]);
 
-  // Escape
   useEffect(() => {
     if (!isOpen) return;
     const handler = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
@@ -114,7 +111,6 @@ export const Combobox: React.FC<ComboboxProps> = ({
         </label>
       )}
 
-      {/* Trigger */}
       <button
         id={id}
         type="button"
@@ -159,7 +155,6 @@ export const Combobox: React.FC<ComboboxProps> = ({
         </span>
       </button>
 
-      {/* Dropdown */}
       {isOpen && (
         <div
           role="listbox"
@@ -168,7 +163,6 @@ export const Combobox: React.FC<ComboboxProps> = ({
             "ui-elevated rounded-xl overflow-hidden animate-fade-up",
           )}
         >
-          {/* Search */}
           <div className="p-2 border-b border-line">
             <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-black/20 border border-line">
               <Search className="h-3.5 w-3.5 shrink-0 text-fg-subtle" />
@@ -188,7 +182,6 @@ export const Combobox: React.FC<ComboboxProps> = ({
             </div>
           </div>
 
-          {/* Options */}
           <div className="max-h-60 overflow-y-auto p-1">
             {filtered.length === 0 ? (
               <div className="px-3 py-6 text-center text-sm text-fg-subtle">{emptyMessage}</div>

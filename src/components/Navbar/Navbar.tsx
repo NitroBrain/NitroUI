@@ -10,16 +10,13 @@ interface NavItem {
   id: string;
   label: string;
   href: string;
-  /** Optional leading icon (component or element) */
   icon?: React.ElementType | React.ReactNode;
 }
 
 interface NavbarProps {
   variant?: Variant;
   surface?: "glass" | "solid" | "muted";
-  /** Corner radius. Defaults to "2xl" when floating, "none" otherwise. */
   rounded?: BorderRadius;
-  /** Floating dock (default) — matches BottomNavbar. `false` renders a full-width bar. */
   floating?: boolean;
   sticky?: boolean;
   centerItems?: boolean;
@@ -33,7 +30,6 @@ interface NavbarProps {
   searchValue?: string;
   onSearchChange?: (value: string) => void;
   searchPlaceholder?: string;
-  /** Keys shown in the search field and bound as a focus hotkey (Cmd/Ctrl + last key). `false` hides it. */
   searchShortcut?: string[] | false;
   showMobileToggle?: boolean;
   containerClassName?: string;
@@ -46,7 +42,6 @@ interface NavbarProps {
   className?: string;
 }
 
-/** Colour of the active item's icon. */
 const accentStyles: Record<Variant, string> = {
   primary: "text-fg",
   white: "text-fg",
@@ -59,7 +54,6 @@ const accentStyles: Record<Variant, string> = {
   text: "text-fg",
 };
 
-/** Floating dock surfaces — identical to BottomNavbar's. */
 const dockSurfaceStyles: Record<NonNullable<NavbarProps["surface"]>, string> = {
   glass:
     "border border-white/[0.08] bg-elevated/70 backdrop-blur-xl backdrop-saturate-150 shadow-float",
@@ -67,7 +61,6 @@ const dockSurfaceStyles: Record<NonNullable<NavbarProps["surface"]>, string> = {
   muted: "border border-line bg-inset shadow-highlight",
 };
 
-/** Full-width bar surfaces (floating={false}). */
 const barSurfaceStyles: Record<NonNullable<NavbarProps["surface"]>, string> = {
   glass:
     "border border-white/[0.06] bg-surface/60 shadow-highlight backdrop-blur-xl backdrop-saturate-150",
@@ -138,7 +131,6 @@ const Navbar: React.FC<NavbarProps> = ({
     }
   };
 
-  // Cmd/Ctrl + <last shortcut key> focuses the desktop search field.
   useEffect(() => {
     if (!search || !shortcutKey || typeof document === "undefined") return;
     const onKeyDown = (e: KeyboardEvent) => {

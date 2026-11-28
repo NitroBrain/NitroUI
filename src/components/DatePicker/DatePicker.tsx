@@ -2,8 +2,6 @@ import React, { useState, useRef, useEffect, useId } from "react";
 import clsx from "clsx";
 import { ChevronLeft, ChevronRight, Calendar, X } from "lucide-react";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
 export type DatePickerMode = "single" | "range";
 
 export interface DatePickerProps {
@@ -21,8 +19,6 @@ export interface DatePickerProps {
   className?: string;
   id?: string;
 }
-
-// ─── Helpers ──────────────────────────────────────────────────────────────────
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -52,8 +48,6 @@ function getFirstDayOfWeek(year: number, month: number) {
   return new Date(year, month, 1).getDay();
 }
 
-// ─── Component ────────────────────────────────────────────────────────────────
-
 export const DatePicker: React.FC<DatePickerProps> = ({
   value,
   onChange,
@@ -79,11 +73,9 @@ export const DatePicker: React.FC<DatePickerProps> = ({
   const [viewYear, setViewYear] = useState(today.getFullYear());
   const [viewMonth, setViewMonth] = useState(today.getMonth());
 
-  // Range selection state
   const [rangeAnchor, setRangeAnchor] = useState<Date | null>(null);
   const [hoverDate, setHoverDate] = useState<Date | null>(null);
 
-  // Derived values
   const isSingle = mode === "single";
   const single = isSingle ? (value as Date | null | undefined) : null;
   const range = !isSingle ? (value as [Date | null, Date | null] | undefined) : null;
@@ -94,7 +86,6 @@ export const DatePicker: React.FC<DatePickerProps> = ({
       ? [range[0] && formatDate(range[0]), range[1] && formatDate(range[1])].filter(Boolean).join(" → ")
       : "";
 
-  // Close on outside click
   useEffect(() => {
     if (!isOpen) return;
     const handler = (e: MouseEvent) => {
@@ -104,7 +95,6 @@ export const DatePicker: React.FC<DatePickerProps> = ({
     return () => document.removeEventListener("mousedown", handler);
   }, [isOpen]);
 
-  // Escape
   useEffect(() => {
     if (!isOpen) return;
     const handler = (e: KeyboardEvent) => { if (e.key === "Escape") setIsOpen(false); };
@@ -134,7 +124,6 @@ export const DatePicker: React.FC<DatePickerProps> = ({
       onChange?.(day);
       setIsOpen(false);
     } else {
-      // Range: first click sets anchor, second click completes range
       if (!rangeAnchor) {
         setRangeAnchor(day);
         onChange?.([day, null]);
@@ -155,14 +144,12 @@ export const DatePicker: React.FC<DatePickerProps> = ({
     setRangeAnchor(null);
   };
 
-  // Build calendar grid
   const daysInMonth = getDaysInMonth(viewYear, viewMonth);
   const firstDow = getFirstDayOfWeek(viewYear, viewMonth);
   const cells: (Date | null)[] = [
     ...Array(firstDow).fill(null),
     ...Array.from({ length: daysInMonth }, (_, i) => new Date(viewYear, viewMonth, i + 1)),
   ];
-  // Pad to full weeks
   while (cells.length % 7 !== 0) cells.push(null);
 
   const getDayState = (day: Date) => {
@@ -193,7 +180,6 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         </label>
       )}
 
-      {/* Trigger */}
       <button
         id={id}
         type="button"
@@ -231,12 +217,10 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         )}
       </button>
 
-      {/* Calendar dropdown */}
       {isOpen && (
         <div className={clsx(
           "ui-elevated absolute z-50 mt-1.5 w-72 animate-fade-up p-3",
         )}>
-          {/* Month nav */}
           <div className="flex items-center justify-between mb-3">
             <button
               type="button"
@@ -257,7 +241,6 @@ export const DatePicker: React.FC<DatePickerProps> = ({
             </button>
           </div>
 
-          {/* Day-of-week headers */}
           <div className="grid grid-cols-7 mb-1">
             {DAYS.map((d) => (
               <div key={d} className="text-center font-mono text-[10px] text-fg-subtle py-1">
@@ -266,7 +249,6 @@ export const DatePicker: React.FC<DatePickerProps> = ({
             ))}
           </div>
 
-          {/* Days grid */}
           <div className="grid grid-cols-7 gap-y-0.5">
             {cells.map((day, i) => {
               if (!day) return <div key={i} />;
@@ -283,11 +265,9 @@ export const DatePicker: React.FC<DatePickerProps> = ({
                   onMouseLeave={() => setHoverDate(null)}
                   className={clsx(
                     "relative h-8 w-full font-mono text-xs tabular-nums transition-colors focus:outline-none",
-                    // Range background strip
                     inRange && !selected && "bg-white/[0.06]",
                     isStart && !isEnd && "rounded-l-full",
                     isEnd && !isStart && "rounded-r-full",
-                    // Day circle
                     selected
                       ? "rounded-lg z-10 text-canvas [&>span]:bg-fg [&>span]:shadow-[0_0_14px_-2px_rgb(255_255_255/0.5)]"
                       : isToday && !inRange
@@ -308,7 +288,6 @@ export const DatePicker: React.FC<DatePickerProps> = ({
             })}
           </div>
 
-          {/* Today shortcut */}
           <div className="mt-3 border-t border-line pt-2.5">
             <button
               type="button"

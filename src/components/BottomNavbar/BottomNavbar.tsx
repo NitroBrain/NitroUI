@@ -21,7 +21,6 @@ export interface BottomNavbarProps {
   variant?: Variant;
   surface?: "glass" | "solid" | "muted";
   fixed?: boolean;
-  /** Render as a floating dock (default) instead of a full-width bar */
   floating?: boolean;
   safeAreaInset?: boolean;
   showLabels?: boolean;
@@ -34,7 +33,6 @@ export interface BottomNavbarProps {
   ariaLabel?: string;
 }
 
-/** Active icon colour and glow indicator colour. */
 const accentStyles: Record<Variant, string> = {
   primary: "text-fg",
   white: "text-fg",

@@ -3,8 +3,6 @@ import clsx from "clsx";
 import { createPortal } from "react-dom";
 import { CheckCircle2, XCircle, AlertTriangle, Info, X } from "lucide-react";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
 export type ToastVariant = "success" | "error" | "warning" | "info" | "default";
 export type ToastPosition =
   | "top-right" | "top-left" | "top-center"
@@ -26,8 +24,6 @@ interface ToastContextValue {
   dismissAll: () => void;
 }
 
-// ─── Context ──────────────────────────────────────────────────────────────────
-
 const ToastContext = createContext<ToastContextValue | null>(null);
 
 export const useToast = (): ToastContextValue => {
@@ -35,8 +31,6 @@ export const useToast = (): ToastContextValue => {
   if (!ctx) throw new Error("useToast must be used inside <ToastProvider>");
   return ctx;
 };
-
-// ─── Provider ─────────────────────────────────────────────────────────────────
 
 export interface ToastProviderProps {
   children: React.ReactNode;
@@ -86,7 +80,6 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({
     setToasts([]);
   }, []);
 
-  // Cleanup on unmount
   useEffect(() => {
     return () => {
       timers.current.forEach((t) => clearTimeout(t));
@@ -100,8 +93,6 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({
     </ToastContext.Provider>
   );
 };
-
-// ─── Container ────────────────────────────────────────────────────────────────
 
 const positionStyles: Record<ToastPosition, string> = {
   "top-right":     "top-4 right-4 items-end",
@@ -136,8 +127,6 @@ const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, position, onDis
     document.body,
   );
 };
-
-// ─── Card ─────────────────────────────────────────────────────────────────────
 
 const variantConfig: Record<
   ToastVariant,

@@ -30,7 +30,6 @@ module.exports = {
         help: token("help"),
         danger: token("danger"),
         pink: token("pink"),
-        // Back-compat aliases (shadcn-style names used by older components)
         background: token("canvas"),
         foreground: token("fg"),
         card: { DEFAULT: token("surface"), foreground: token("fg") },

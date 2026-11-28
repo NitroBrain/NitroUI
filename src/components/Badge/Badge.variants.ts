@@ -15,7 +15,6 @@ export const variantStyles: Record<BadgeVariant, string> = {
   info: "text-fg-soft border-info/20 bg-info/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]",
 };
 
-/** Status dot colour (rendered with currentColor). */
 export const dotStyles: Record<BadgeVariant, string> = {
   neutral: "text-fg-subtle",
   primary: "text-canvas",

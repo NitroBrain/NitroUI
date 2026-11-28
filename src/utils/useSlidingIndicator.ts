@@ -7,19 +7,8 @@ export interface IndicatorRect {
   height: number;
 }
 
-// useLayoutEffect warns during SSR; fall back to useEffect there.
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-/**
- * Tracks the position of the active item inside a `position: relative` container so a
- * single indicator element can slide between items.
- *
- * - `containerRef` goes on the relative wrapper.
- * - `register(key)` returns a ref callback for each item.
- * - `rect` is the active item's box relative to the container (null when none is active).
- * - `animate` turns true one frame after the first measurement, so the indicator appears
- *   in place on mount and only slides on later changes.
- */
 export function useSlidingIndicator<T extends HTMLElement = HTMLElement>(activeKey?: string) {
   const containerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef(new Map<string, T>());
@@ -61,14 +50,12 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLElement>(activeK
     measure();
   }, [measure]);
 
-  // Enable the transition only after the first placement.
   useEffect(() => {
     if (!rect || animate || typeof requestAnimationFrame === "undefined") return;
     const id = requestAnimationFrame(() => setAnimate(true));
     return () => cancelAnimationFrame(id);
   }, [rect, animate]);
 
-  // Re-measure when the container or any item resizes (fonts loading, breakpoints, labels).
   useEffect(() => {
     const container = containerRef.current;
     if (!container || typeof ResizeObserver === "undefined") return;

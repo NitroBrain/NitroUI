@@ -3,7 +3,6 @@ import clsx from "clsx";
 import { type Variant } from "../theme";
 import type { Size } from "../../type/common";
 
-// Class strings are written out literally so Tailwind's JIT can see them.
 const trackOn: Record<Variant, string> = {
   primary:
     "border-white/30 bg-white/[0.18] shadow-[inset_0_1px_2px_rgb(0_0_0/0.35),0_0_18px_-6px_rgb(255_255_255/0.55)]",
@@ -33,17 +32,12 @@ const knobOn: Record<Variant, string> = {
   text: "bg-fg-soft",
 };
 
-/**
- * Exact geometry in px. The track uses border-box sizing with a 1px border, so the
- * knob travels: (width - 2 border) - knob - 2 * inset.
- */
 const geometry: Record<Size, { w: number; h: number; knob: number; inset: number }> = {
   sm: { w: 34, h: 20, knob: 14, inset: 2 },
   md: { w: 42, h: 24, knob: 18, inset: 2 },
   lg: { w: 52, h: 30, knob: 24, inset: 2 },
 };
 
-/** How much the knob stretches while pressed. */
 const STRETCH = 4;
 
 interface SwitchProps {

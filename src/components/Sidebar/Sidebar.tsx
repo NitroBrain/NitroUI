@@ -63,7 +63,6 @@ const Sidebar: React.FC<SidebarProps> = ({
   });
 
   const [hoveredItemId, setHoveredItemId] = useState<string | null>(null);
-  // The flyout is portaled so the aside's overflow can't clip it
   const [flyoutPos, setFlyoutPos] = useState<{ top: number; left: number } | null>(null);
 
   const theme = useMemo(() => variantThemes[variant] || variantThemes.primary, [variant]);

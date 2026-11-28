@@ -40,10 +40,6 @@ export const KBD_KEY_MAP: Record<string, KeyDefinition> = {
 export const baseKbdStyles =
   "inline-flex items-center justify-center gap-0.5 whitespace-nowrap font-mono font-medium leading-none tabular-nums tracking-tight align-middle select-none transition-[color,background-color,box-shadow,transform] duration-150";
 
-/*
- * Keycaps share the button system's "lit from above" recipe and add physical depth:
- * a 1px top highlight, a darker bottom lip and a short drop shadow.
- */
 export const variantStyles: Record<KbdVariant, string> = {
   outline:
     "text-fg-soft border border-white/[0.08] bg-gradient-to-b from-elevated-2 to-elevated shadow-[inset_0_1px_0_rgb(255_255_255/0.08),inset_0_-1.5px_0_rgb(0_0_0/0.35),0_1px_0_rgb(0_0_0/0.55),0_2px_4px_-1px_rgb(0_0_0/0.45)]",

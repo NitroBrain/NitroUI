@@ -11,10 +11,8 @@ export const surfaceStyles: Record<SidebarSurface, string> = {
 export interface VariantTheme {
   activeItem: string;
   activeChild: string;
-  /** Colour of the glowing dot badge (applied as text colour; the dot uses currentColor) */
   indicator: string;
   iconActive: string;
-  /** Count badge text colour */
   badge: string;
 }
 
@@ -26,7 +24,6 @@ const accent = (text: string, glow: string): VariantTheme => ({
   badge: text,
 });
 
-// Literal class strings so Tailwind's JIT can see them.
 export const variantThemes: Record<Variant, VariantTheme> = {
   primary: accent("text-fg", ""),
   white: accent("text-fg", ""),

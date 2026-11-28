@@ -7,8 +7,6 @@ export type VariantStyles = {
   badge: string;
 };
 
-// Shared by Button, IconButton, Drawer and SpeedDial. Class strings are written out
-// literally so Tailwind's JIT can see them.
 export const variantStyles: Record<Variant, VariantStyles> = {
   primary: {
     filled:

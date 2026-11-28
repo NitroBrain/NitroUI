@@ -2,31 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens. Colours are RGB triplets so Tailwind alpha modifiers work
-   (e.g. bg-success/10); override them on :root to re-skin the library. */
 @layer base {
   :root {
     color-scheme: dark;
 
-    /* Layers — darkest to lightest */
     --nb-canvas: 9 9 11;
     --nb-surface: 17 17 19;
     --nb-inset: 21 21 24;
     --nb-elevated: 27 27 31;
     --nb-elevated-2: 36 36 41;
 
-    /* Hairlines */
     --nb-line: 36 36 40;
     --nb-line-strong: 52 52 58;
 
-    /* Text */
     --nb-fg: 240 240 242;
     --nb-fg-soft: 212 212 218;
     --nb-fg-muted: 156 156 166;
     --nb-fg-subtle: 112 112 122;
     --nb-fg-faint: 72 72 80;
 
-    /* Pastel accents (glow-friendly) */
     --nb-success: 126 226 168;
     --nb-info: 122 167 255;
     --nb-warning: 245 197 107;
@@ -56,7 +50,6 @@
 }
 
 @layer components {
-  /* Card-like panel with a soft top-light gradient */
   .ui-surface {
     @apply rounded-2xl border border-line bg-surface shadow-highlight;
     background-image: linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 48px);
@@ -66,30 +59,25 @@
     @apply rounded-2xl border border-line bg-inset;
   }
 
-  /* Floating layers: popovers, menus, modals, toasts */
   .ui-elevated {
     @apply rounded-2xl border border-line-strong bg-elevated shadow-float;
     background-image: linear-gradient(180deg, rgb(255 255 255 / 0.04), transparent 64px);
   }
 
-  /* Form fields */
   .ui-control {
     @apply rounded-xl border border-line bg-inset text-fg shadow-highlight placeholder:text-fg-subtle
       focus:border-line-strong focus:bg-elevated focus:outline-none focus:ring-4 focus:ring-white/[0.04];
   }
 
-  /* The "selected" pill used by nav items, tabs and segmented controls */
   .ui-active {
     @apply border border-white/[0.07] bg-elevated-2 text-fg shadow-highlight-strong;
     background-image: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015));
   }
 
-  /* Monospace metadata: counts, deltas, timestamps */
   .ui-meta {
     @apply font-mono text-xs tabular-nums tracking-tight text-fg-subtle;
   }
 
-  /* Section caption, e.g. "Navigation" */
   .ui-caption {
     @apply font-mono text-[11px] tracking-wide text-fg-subtle;
   }
@@ -110,7 +98,6 @@
     @apply active:translate-y-0 active:scale-[0.98];
   }
 
-  /* Colored status dot with a soft halo — use with text-{accent} */
   .ui-dot {
     @apply inline-block h-2 w-2 shrink-0 rounded-full bg-current;
     box-shadow:
@@ -118,7 +105,6 @@
       0 0 10px 0 currentColor;
   }
 
-  /* Ambient grid backdrop for hero / empty areas */
   .ui-grid-bg {
     background-image:
       linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
@@ -155,8 +141,6 @@ input[type="search"]::-webkit-search-results-decoration {
   }
 }
 
-/* Range thumbs used by <Slider>. Dual-range sliders stack two inputs, so the
-   track ignores pointer events and only the thumbs receive them. */
 @layer components {
   .range-thumb {
     @apply h-5 outline-none;

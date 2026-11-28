@@ -22,7 +22,6 @@ interface KbdContextValue {
 
 const KbdContext = createContext<KbdContextValue | null>(null);
 
-/** Arrow glyphs differ wildly in size between fonts, so they're drawn as icons. */
 const ARROW_ICONS: Record<string, React.ElementType> = {
   "↑": ArrowUp,
   "↓": ArrowDown,
@@ -30,7 +29,6 @@ const ARROW_ICONS: Record<string, React.ElementType> = {
   "→": ArrowRight,
 };
 
-/** Single non-alphanumeric character, e.g. ⌘ ⇧ ⌥ ↑ ↵ ⌫ (but not "+" or "/"). */
 const isSymbolGlyph = (value: string) =>
   [...value].length === 1 && /[^\p{L}\p{N}\s+\-/.,]/u.test(value);
 
@@ -67,8 +65,6 @@ const SingleKbd = forwardRef<HTMLElement, KbdProps & { displayContent?: React.Re
     const size = propSize ?? context?.size ?? "sm";
 
     const raw = displayContent ?? children;
-    // Symbol glyphs (⌘ ⇧ ↑ ↵ …) are tiny and sit low in monospace fonts; render them in the
-    // sans face, slightly larger, so every keycap reads at the same optical size.
     const Arrow = typeof raw === "string" ? ARROW_ICONS[raw] : undefined;
     const content = Arrow ? (
       <Arrow className="h-[1em] w-[1em]" strokeWidth={2.25} aria-label={raw as string} />
@@ -157,7 +153,6 @@ export const KbdRoot = forwardRef<HTMLElement, KbdProps>(
     },
     ref,
   ) => {
-    // If keys array with multiple keys is supplied, render a group
     if (Array.isArray(keys) && keys.length > 1) {
       return (
         <span className={clsx("inline-flex items-center gap-1", className)}>
@@ -187,7 +182,6 @@ export const KbdRoot = forwardRef<HTMLElement, KbdProps>(
       );
     }
 
-    // If single key provided via `keys`
     if (keys !== undefined) {
       const singleKey = Array.isArray(keys) ? keys[0] : keys;
       const { display, title } = resolveKey(singleKey);
@@ -204,7 +198,6 @@ export const KbdRoot = forwardRef<HTMLElement, KbdProps>(
       );
     }
 
-    // Standard children render
     return (
       <SingleKbd
         ref={ref}
