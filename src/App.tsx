@@ -226,7 +226,7 @@ const bottomNavItems = [
   { id: "overview", label: "Home", icon: <Home className="h-5 w-5" />, href: "#overview" },
   { id: "layout", label: "Layout", icon: <LayoutGrid className="h-5 w-5" />, href: "#layout" },
   { id: "inputs", label: "Inputs", icon: <Search className="h-5 w-5" />, href: "#inputs" },
-  { id: "feedback", label: "Feedback", icon: <Bell className="h-5 w-5" />, href: "#feedback" },
+  { id: "feedback", label: "Feedback", icon: <Bell className="h-5 w-5" />, href: "#feedback", badge: 3 },
 ];
 
 const tableColumns = [
