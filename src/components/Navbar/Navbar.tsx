@@ -266,7 +266,7 @@ const Navbar: React.FC<NavbarProps> = ({
           {showMobileToggle && (
             <button
               type="button"
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={() => setIsOpen((open) => !open)}
               className={clsx(
                 "inline-flex shrink-0 items-center justify-center rounded-[10px] text-fg-muted hover:bg-overlay/[0.06] hover:text-fg ui-interactive ui-press ui-focus md:hidden",
                 isOpen && "bg-overlay/[0.06] text-fg",

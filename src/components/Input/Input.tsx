@@ -89,7 +89,7 @@ const Input: React.FC<InputProps> = ({
         {isPassword && value && (
           <button
             type="button"
-            onClick={() => setShowPassword(!showPassword)}
+            onClick={() => setShowPassword((shown) => !shown)}
             className="absolute right-3 rounded-md p-0.5 text-fg-subtle hover:text-fg ui-press"
           >
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
