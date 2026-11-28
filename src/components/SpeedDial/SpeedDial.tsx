@@ -97,12 +97,12 @@ const SpeedDial: React.FC<SpeedDialProps> = ({
   return (
     <div className={`relative ${className}`}>
       <button
-        className={`w-12 h-12 rounded-full ${variants[variant].filled} flex items-center justify-center ui-interactive ui-hover-lift ui-press transition-transform duration-300 ${
-          isOpen ? "rotate-45 scale-110" : ""
+        className={`h-12 w-12 rounded-2xl ${variants[variant].filled} flex items-center justify-center ui-interactive ui-press ui-focus transition-transform duration-300 ${
+          isOpen ? "rotate-45" : ""
         }`}
         onClick={() => setIsOpen((prev) => !prev)}
       >
-        <svg className="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -122,7 +122,7 @@ const SpeedDial: React.FC<SpeedDialProps> = ({
         {actions.map((action, index) => (
           <button
             key={action.id}
-            className={`flex items-center gap-2 px-4 py-2 rounded-full ${variants[variant].outlined} shadow-sm ui-interactive ui-hover-lift ui-press transition-all duration-300 opacity-0 ${
+            className={`ui-elevated flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-fg-soft hover:text-fg hover:bg-elevated-2 ui-interactive ui-press transition-all duration-300 opacity-0 ${
               isOpen ? "opacity-100" : ""
             }`}
             style={{ transitionDelay: `${(index + 1) * 100}ms` }}
@@ -131,8 +131,8 @@ const SpeedDial: React.FC<SpeedDialProps> = ({
               setIsOpen(false);
             }}
           >
-            <action.icon className="h-5 w-5" />
-            <span className="text-sm font-medium tracking-tight">{action.label}</span>
+            <action.icon className="h-4 w-4 text-fg-subtle" />
+            <span className="text-sm tracking-tight">{action.label}</span>
           </button>
         ))}
       </div>

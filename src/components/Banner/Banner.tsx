@@ -12,10 +12,10 @@ export interface BannerProps {
 }
 
 const variantStyles: Record<BannerVariant, string> = {
-  info: "bg-sky-50 text-sky-900 border-sky-200",
-  success: "bg-emerald-50 text-emerald-900 border-emerald-200",
-  warning: "bg-amber-50 text-amber-900 border-amber-200",
-  danger: "bg-rose-50 text-rose-900 border-rose-200",
+  info: "border-info/20 [--banner:var(--nb-info)] text-info",
+  success: "border-success/20 [--banner:var(--nb-success)] text-success",
+  warning: "border-warning/20 [--banner:var(--nb-warning)] text-warning",
+  danger: "border-danger/20 [--banner:var(--nb-danger)] text-danger",
 };
 
 export const Banner: React.FC<BannerProps> = ({
@@ -26,12 +26,20 @@ export const Banner: React.FC<BannerProps> = ({
   className = "",
 }) => (
   <section
-    className={clsx("w-full rounded-2xl border p-4 shadow-sm", variantStyles[variant], className)}
+    className={clsx(
+      "relative w-full overflow-hidden rounded-2xl border bg-surface p-4 shadow-highlight",
+      "bg-[radial-gradient(120%_140%_at_0%_0%,rgb(var(--banner)/0.14),transparent_55%)]",
+      variantStyles[variant],
+      className,
+    )}
   >
-    <div className="flex items-start justify-between gap-4">
-      <div>
-        <h3 className="text-sm font-semibold">{title}</h3>
-        {description && <p className="mt-1 text-sm opacity-90">{description}</p>}
+    <div className="flex items-center justify-between gap-4">
+      <div className="flex items-start gap-3">
+        <span className="ui-dot mt-1.5" aria-hidden="true" />
+        <div>
+          <h3 className="text-sm font-medium text-fg">{title}</h3>
+          {description && <p className="mt-0.5 text-sm text-fg-muted">{description}</p>}
+        </div>
       </div>
       {action && <div>{action}</div>}
     </div>

@@ -17,28 +17,50 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     },
     ref,
   ) => {
-    const Icon = icon || variantsAlert[variant].icon;
+    const recipe = variantsAlert[variant];
+    const Icon = icon || recipe.icon;
 
     return (
       <article
         ref={ref}
         role="alert"
         className={clsx(
-          "w-full rounded-2xl p-4 duration-100",
-          variantsAlert[variant][styleType],
+          "relative flex w-full items-start gap-3 overflow-hidden rounded-2xl border shadow-highlight",
+          recipe[styleType],
           AlertSize[size],
-          "",
           className,
         )}
         {...props}
       >
-        {title && (
-          <header className="flex items-center gap-2 mb-1">
-            {Icon && <Icon size={18} />}
-            <h3 className="font-semibold tracking-tight">{title}</h3>
-          </header>
+        {variant !== "text" && (
+          <span
+            aria-hidden="true"
+            className={clsx(
+              "pointer-events-none absolute inset-y-4 left-0 w-[2px] rounded-r-full bg-current shadow-[0_0_12px_currentColor]",
+              recipe.accent,
+            )}
+          />
         )}
-        <div>{children}</div>
+
+        {Icon && (
+          <span
+            className={clsx(
+              "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border shadow-highlight",
+              recipe.chip,
+            )}
+          >
+            <Icon size={15} strokeWidth={2} aria-hidden="true" />
+          </span>
+        )}
+
+        <div className={clsx("min-w-0 flex-1", !title && "self-center")}>
+          {title && (
+            <h3 className="text-sm font-medium leading-5 tracking-tight text-fg">{title}</h3>
+          )}
+          <div className={clsx("text-[13px] leading-5 text-fg-muted", title && "mt-0.5")}>
+            {children}
+          </div>
+        </div>
       </article>
     );
   },
