@@ -1,6 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import type { Size } from "../../type/common";
+import { variantStyles as themeVariants } from "../theme";
 
 type IconButtonVariant = "default" | "primary" | "danger";
 
@@ -12,15 +13,15 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEl
 }
 
 const variantStyles: Record<IconButtonVariant, string> = {
-  default: "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50",
-  primary: "bg-slate-900 text-white border border-slate-900 hover:bg-slate-800",
-  danger: "bg-rose-600 text-white border border-rose-700 hover:bg-rose-500",
+  default: themeVariants.secondary.filled,
+  primary: themeVariants.primary.filled,
+  danger: themeVariants.danger.filled,
 };
 
 const sizeStyles: Record<Size, string> = {
-  sm: "h-8 w-8",
-  md: "h-10 w-10",
-  lg: "h-12 w-12",
+  sm: "h-8 w-8 rounded-lg [&_svg]:h-4 [&_svg]:w-4",
+  md: "h-10 w-10 rounded-xl [&_svg]:h-[18px] [&_svg]:w-[18px]",
+  lg: "h-12 w-12 rounded-xl [&_svg]:h-5 [&_svg]:w-5",
 };
 
 export const IconButton: React.FC<IconButtonProps> = ({
@@ -36,7 +37,7 @@ export const IconButton: React.FC<IconButtonProps> = ({
     aria-label={label}
     title={label}
     className={clsx(
-      "inline-flex items-center justify-center rounded-full ui-interactive ui-hover-lift ui-press",
+      "inline-flex shrink-0 items-center justify-center ui-interactive ui-press ui-focus disabled:pointer-events-none disabled:opacity-40",
       variantStyles[variant],
       sizeStyles[size],
       className,

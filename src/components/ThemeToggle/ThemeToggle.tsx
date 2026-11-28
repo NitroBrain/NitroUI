@@ -30,7 +30,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className = "", size =
     });
   };
 
-  const icon = isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-slate-700" />
+  const icon = isDark ? <Sun className="h-4 w-4 text-warning" /> : <Moon className="h-4 w-4 text-fg-soft" />
 
   return (
     <IconButton
@@ -39,7 +39,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className = "", size =
       size={size}
       label="Toggle dark mode"
       onClick={toggleTheme}
-      className={`bg-card text-foreground border-border hover:bg-muted ${className}`}
+      className={className}
     />
   );
 };
