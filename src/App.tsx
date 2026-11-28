@@ -78,6 +78,35 @@ import {
   Play,
   Layers,
   Keyboard,
+  Menu,
+  Type,
+  Palette,
+  MousePointerClick,
+  ClipboardList,
+  PanelsTopLeft,
+  ChevronDown,
+  Table,
+  SquareStack,
+  MessageSquare,
+  ListCollapse,
+  UserCircle,
+  Loader,
+  Activity,
+  ChartNoAxesCombined,
+  Plug,
+  Code,
+  Webhook,
+  ShieldCheck,
+  Database,
+  Gauge,
+  ScrollText,
+  Bug,
+  User,
+  Users,
+  CreditCard,
+  Lock,
+  SlidersHorizontal,
+  CircleHelp,
 } from "lucide-react";
 import PostCard from "./components/PostCard/PostCard";
 
@@ -132,16 +161,63 @@ const sidebarSections = [
         children: [
           { id: "inputs", label: "Inputs", icon: Search },
           { id: "feedback", label: "Feedback", icon: Bell },
+          { id: "navigation", label: "Navigation", icon: Menu },
+          { id: "typography", label: "Typography", icon: Type },
+          { id: "colors", label: "Colors", icon: Palette },
         ],
       },
+      { id: "installation", label: "Installation", icon: Download },
+      { id: "quick-start", label: "Quick Start Guide", icon: Rocket },
+    ],
+  },
+  {
+    title: "Components",
+    items: [
+      { id: "buttons", label: "Buttons", icon: MousePointerClick },
+      { id: "forms", label: "Form Elements", icon: ClipboardList },
+      { id: "dialogs", label: "Dialogs & Modals", icon: PanelsTopLeft },
+      { id: "dropdowns", label: "Dropdowns", icon: ChevronDown },
+      { id: "tables", label: "Data Tables", icon: Table },
+      { id: "cards", label: "Cards", icon: SquareStack },
+      { id: "tooltips", label: "Tooltips", icon: MessageSquare },
+      { id: "accordions", label: "Accordions", icon: ListCollapse },
+      { id: "avatars", label: "Avatars", icon: UserCircle },
+      { id: "skeletons", label: "Skeleton Loaders", icon: Loader },
     ],
   },
   {
     title: "Utilities",
     items: [
-      { id: "docs", label: "Docs", icon: FileText, badge: 12 },
+      { id: "docs", label: "Documentation", icon: FileText, badge: 12 },
       { id: "support", label: "Support", icon: MessageCircle },
       { id: "settings", label: "Settings", icon: Settings },
+      { id: "notifications", label: "Notifications", icon: Bell, badge: 99 },
+      { id: "activity", label: "Activity Log", icon: Activity },
+      { id: "analytics", label: "Analytics", icon: ChartNoAxesCombined },
+      { id: "integrations", label: "Integrations", icon: Plug },
+    ],
+  },
+  {
+    title: "Development",
+    items: [
+      { id: "api", label: "API Reference", icon: Code },
+      { id: "webhooks", label: "Webhooks", icon: Webhook },
+      { id: "authentication", label: "Authentication", icon: ShieldCheck },
+      { id: "database", label: "Database", icon: Database },
+      { id: "performance", label: "Performance Monitoring", icon: Gauge },
+      { id: "logs", label: "System Logs", icon: ScrollText },
+      { id: "debugging", label: "Debugging Tools", icon: Bug },
+    ],
+  },
+  {
+    title: "Account",
+    items: [
+      { id: "profile", label: "My Profile", icon: User },
+      { id: "team", label: "Team Management", icon: Users },
+      { id: "billing", label: "Billing & Subscription", icon: CreditCard },
+      { id: "security", label: "Security & Privacy", icon: Lock },
+      { id: "preferences", label: "Preferences", icon: SlidersHorizontal },
+      { id: "help", label: "Help Center", icon: CircleHelp },
     ],
   },
 ];
@@ -294,7 +370,7 @@ export default function App() {
           logo={
             <span className="inline-flex items-center gap-2 text-sm font-medium tracking-tight text-fg">
               <Sparkles className="h-4 w-4" />
-              NitroUI Atlas
+              NitroUI
             </span>
           }
           items={navItems}
@@ -321,11 +397,10 @@ export default function App() {
         />
 
         <main
-          className={`mx-auto grid grid-cols-[minmax(0,1fr)] px-4 py-6 pb-28 gap-6 transition-[grid-template-columns] duration-[350ms] ease-smooth ${
-            sidebarCollapsed
-              ? "lg:grid-cols-[68px_minmax(0,1fr)]"
-              : "lg:grid-cols-[272px_minmax(0,1fr)]"
-          } lg:px-6`}
+          className={`mx-auto grid grid-cols-[minmax(0,1fr)] px-4 py-6 pb-28 gap-6 transition-[grid-template-columns] duration-[350ms] ease-smooth ${sidebarCollapsed
+            ? "lg:grid-cols-[68px_minmax(0,1fr)]"
+            : "lg:grid-cols-[272px_minmax(0,1fr)]"
+            } lg:px-6`}
         >
           <aside className="lg:sticky lg:top-[84px] lg:h-[calc(100vh-100px)] lg:self-start">
             <Sidebar
@@ -340,7 +415,7 @@ export default function App() {
                   <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-b from-primary-hi to-primary text-primary-fg">
                     <Rocket className="h-4 w-4" />
                   </div>
-                  <span className="text-[17px] font-medium tracking-tight text-fg">Ember</span>
+                  <span className="text-[17px] font-medium tracking-tight text-fg">Nitro UI</span>
                 </div>
               }
               className="rounded-2xl border border-line"

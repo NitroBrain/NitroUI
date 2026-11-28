@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, ChevronLeft, X, Github, Twitter, Globe } from "lucide-react";
 import clsx from "clsx";
@@ -64,6 +64,30 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const [hoveredItemId, setHoveredItemId] = useState<string | null>(null);
   const [flyoutPos, setFlyoutPos] = useState<{ top: number; left: number } | null>(null);
+
+  const navRef = useRef<HTMLElement>(null);
+  const [fade, setFade] = useState({ top: false, bottom: false });
+
+  const updateFade = useCallback(() => {
+    const el = navRef.current;
+    if (!el) return;
+    const top = el.scrollTop > 1;
+    const bottom = el.scrollTop + el.clientHeight < el.scrollHeight - 1;
+    setFade((prev) => (prev.top === top && prev.bottom === bottom ? prev : { top, bottom }));
+  }, []);
+
+  useEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+    updateFade();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(updateFade);
+    observer.observe(el);
+    Array.from(el.children).forEach((child) => observer.observe(child));
+    return () => observer.disconnect();
+  }, [updateFade, sections, isCollapsed, openSubmenus]);
+
+  const fadeMask = `linear-gradient(to bottom, transparent 0, #000 ${fade.top ? 28 : 0}px, #000 calc(100% - ${fade.bottom ? 28 : 0}px), transparent 100%)`;
 
   const theme = useMemo(() => variantThemes[variant] || variantThemes.primary, [variant]);
   const activeSocials = socials ?? defaultSocialsList;
@@ -286,6 +310,9 @@ const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       <nav
+        ref={navRef}
+        onScroll={updateFade}
+        style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
         className={clsx(
           "no-scrollbar flex-1 overflow-y-auto overflow-x-hidden px-3 py-3 w-full divide-y divide-line [&>*]:py-4 [&>*:first-child]:pt-0",
           navClassName,
