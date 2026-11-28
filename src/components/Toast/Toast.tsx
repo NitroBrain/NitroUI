@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback, createContext, useContext } from "react";
+import React, { useEffect, useRef, useCallback, useState, createContext, useContext } from "react";
 import clsx from "clsx";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
@@ -15,7 +15,10 @@ export interface ToastItem {
   variant?: ToastVariant;
   duration?: number;
   action?: { label: string; onClick: () => void };
+  leaving?: boolean;
 }
+
+const EXIT_MS = 320;
 
 interface ToastContextValue {
   toasts: ToastItem[];
@@ -47,12 +50,13 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({
   const timers = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
 
   const dismiss = useCallback((id: string) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
     const timer = timers.current.get(id);
     if (timer) {
       clearTimeout(timer);
       timers.current.delete(id);
     }
+    setToasts((prev) => prev.map((t) => (t.id === id ? { ...t, leaving: true } : t)));
+    setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), EXIT_MS);
   }, []);
 
   const toast = useCallback(
@@ -116,12 +120,17 @@ const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, position, onDis
       aria-live="polite"
       aria-atomic="false"
       className={clsx(
-        "fixed z-[9999] flex flex-col gap-2 pointer-events-none",
+        "fixed z-[9999] flex flex-col pointer-events-none",
         positionStyles[position],
       )}
     >
       {toasts.map((t) => (
-        <ToastCard key={t.id} toast={t} onDismiss={onDismiss} />
+        <ToastCard
+          key={t.id}
+          toast={t}
+          onDismiss={onDismiss}
+          fromTop={position.startsWith("top")}
+        />
       ))}
     </div>,
     document.body,
@@ -139,57 +148,94 @@ const variantConfig: Record<ToastVariant, { accent: string }> = {
 interface ToastCardProps {
   toast: ToastItem;
   onDismiss: (id: string) => void;
+  fromTop: boolean;
 }
 
-const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss }) => {
+const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss, fromTop }) => {
   const cfg = variantConfig[toast.variant ?? "default"];
+  const [entered, setEntered] = useState(false);
+
+  useEffect(() => {
+    let inner = 0;
+    const outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => setEntered(true));
+    });
+    return () => {
+      cancelAnimationFrame(outer);
+      cancelAnimationFrame(inner);
+    };
+  }, []);
+
+  const visible = entered && !toast.leaving;
 
   return (
     <div
-      role="status"
-      aria-live="polite"
       className={clsx(
-        "group pointer-events-auto relative flex w-[360px] max-w-[calc(100vw-2rem)] items-start gap-3",
-        "ui-elevated rounded-xl px-4 py-3.5 backdrop-blur-xl",
-        "animate-fade-up",
+        "grid w-[360px] max-w-[calc(100vw-2rem)] motion-reduce:transition-none",
+        toast.leaving
+          ? "transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.4,0,1,1)]"
+          : "transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        visible ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
       )}
     >
-      <span aria-hidden="true" className={clsx("flex h-5 shrink-0 items-center", cfg.accent)}>
-        <span className="ui-dot" />
-      </span>
-
-      <div className="flex-1 min-w-0">
-        {toast.title && (
-          <p className="text-sm font-medium leading-5 text-fg">
-            {toast.title}
-          </p>
-        )}
-        {toast.description && (
-          <p className="mt-1 text-[13px] leading-relaxed text-fg-muted">
-            {toast.description}
-          </p>
-        )}
-        {toast.action && (
-          <button
-            type="button"
-            onClick={toast.action.onClick}
+      <div className={clsx("min-h-0", visible ? "overflow-visible" : "overflow-hidden")}>
+        <div className={fromTop ? "pb-2" : "pt-2"}>
+          <div
+            role="status"
+            aria-live="polite"
             className={clsx(
-              "mt-2.5 inline-flex h-7 items-center rounded-lg border border-line-strong bg-overlay/[0.04] px-2.5 text-xs font-medium text-fg-soft hover:bg-overlay/[0.08] hover:text-fg",
+              "group pointer-events-auto relative flex w-full items-start gap-3",
+              "ui-elevated rounded-xl px-4 py-3.5",
+              "motion-reduce:transition-none",
+              toast.leaving
+                ? "transition-[transform] duration-300 ease-[cubic-bezier(0.4,0,1,1)]"
+                : "transition-[transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              visible
+                ? "translate-y-0 scale-100"
+                : fromTop
+                  ? "-translate-y-3 scale-[0.96]"
+                  : "translate-y-3 scale-[0.96]",
             )}
           >
-            {toast.action.label}
-          </button>
-        )}
-      </div>
+            <span aria-hidden="true" className={clsx("flex h-5 shrink-0 items-center", cfg.accent)}>
+              <span className="ui-dot" />
+            </span>
 
-      <button
-        type="button"
-        onClick={() => onDismiss(toast.id)}
-        aria-label="Dismiss"
-        className="-mr-1 shrink-0 rounded-md p-1 text-fg-subtle opacity-60 transition hover:bg-overlay/[0.06] hover:text-fg group-hover:opacity-100"
-      >
-        <X className="h-3.5 w-3.5" />
-      </button>
+            <div className="flex-1 min-w-0">
+              {toast.title && (
+                <p className="text-sm font-medium leading-5 text-fg">
+                  {toast.title}
+                </p>
+              )}
+              {toast.description && (
+                <p className="mt-1 text-[13px] leading-relaxed text-fg-muted">
+                  {toast.description}
+                </p>
+              )}
+              {toast.action && (
+                <button
+                  type="button"
+                  onClick={toast.action.onClick}
+                  className={clsx(
+                    "mt-2.5 inline-flex h-7 items-center rounded-lg border border-line-strong bg-overlay/[0.04] px-2.5 text-xs font-medium text-fg-soft hover:bg-overlay/[0.08] hover:text-fg",
+                  )}
+                >
+                  {toast.action.label}
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onDismiss(toast.id)}
+              aria-label="Dismiss"
+              className="-mr-1 shrink-0 rounded-md p-1 text-fg-subtle opacity-60 transition hover:bg-overlay/[0.06] hover:text-fg group-hover:opacity-100"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
