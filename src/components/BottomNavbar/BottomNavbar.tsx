@@ -142,14 +142,7 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
                 }
               : undefined
           }
-        >
-          <span
-            className={clsx(
-              "absolute -bottom-[7px] left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-current shadow-[0_0_10px_1px_currentColor]",
-              accentStyles[variant],
-            )}
-          />
-        </span>
+        />
 
         {items.map((item) => {
           const active = item.id === activeItemId;

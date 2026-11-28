@@ -25,11 +25,11 @@ const sizeStyles: Record<CheckboxSize, { box: string; label: string; desc: strin
 };
 
 const variantStyles: Record<CheckboxVariant, string> = {
-  primary: "bg-primary text-primary-fg shadow-[0_0_14px_-2px_rgb(var(--nb-primary)/calc(0.5*var(--nb-glow)))]",
-  success: "bg-success text-canvas shadow-[0_0_14px_-2px_rgb(var(--nb-success)/0.6)]",
-  info: "bg-info text-canvas shadow-[0_0_14px_-2px_rgb(var(--nb-info)/0.6)]",
-  warning: "bg-warning text-canvas shadow-[0_0_14px_-2px_rgb(var(--nb-warning)/0.6)]",
-  danger: "bg-danger text-canvas shadow-[0_0_14px_-2px_rgb(var(--nb-danger)/0.6)]",
+  primary: "bg-primary text-primary-fg",
+  success: "bg-success text-canvas",
+  info: "bg-info text-canvas",
+  warning: "bg-warning text-canvas",
+  danger: "bg-danger text-canvas",
 };
 
 const focusRingStyles: Record<CheckboxVariant, string> = {
