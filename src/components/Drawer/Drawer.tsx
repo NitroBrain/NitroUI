@@ -5,7 +5,6 @@ import { variantStyles, type Variant } from "../theme";
 
 type Direction = "left" | "right" | "top" | "bottom";
 
-
 interface DrawerProps {
   children: React.ReactNode;
   variant?: Variant;
@@ -92,10 +91,10 @@ const Drawer: React.FC<DrawerProps> = ({
           direction === "left"
             ? "!rounded-r-2xl border-l-0"
             : direction === "right"
-            ? "!rounded-l-2xl border-r-0"
-            : direction === "top"
-            ? "!rounded-b-2xl border-t-0"
-            : "!rounded-t-2xl border-b-0"
+              ? "!rounded-l-2xl border-r-0"
+              : direction === "top"
+                ? "!rounded-b-2xl border-t-0"
+                : "!rounded-t-2xl border-b-0"
         }`}
         style={getDirectionStyles()}
       >
@@ -113,11 +112,11 @@ const Drawer: React.FC<DrawerProps> = ({
         aria-expanded={isOpen}
         aria-controls="drawer-panel"
       >
-        <ChevronLeft className={`h-4 w-4 transition-transform duration-300 ${isOpen ? "" : "rotate-180"}`} />
+        <ChevronLeft
+          className={`h-4 w-4 transition-transform duration-300 ${isOpen ? "" : "rotate-180"}`}
+        />
       </button>
-      {typeof document !== "undefined"
-        ? createPortal(drawerContent, document.body)
-        : drawerContent}
+      {typeof document !== "undefined" ? createPortal(drawerContent, document.body) : drawerContent}
     </div>
   );
 };

@@ -75,9 +75,15 @@ const Select: React.FC<SelectProps> = ({
         )}
         onClick={() => setIsOpen((prev) => !prev)}
       >
-        <span className={clsx("flex min-w-0 items-center gap-2", !selectedOption && "text-fg-subtle")}>
-          {SelectedIcon && <SelectedIcon className={clsx("h-4 w-4 shrink-0", accentText[variant])} />}
-          <span className="truncate">{selectedOption ? selectedOption.label : "Select an option"}</span>
+        <span
+          className={clsx("flex min-w-0 items-center gap-2", !selectedOption && "text-fg-subtle")}
+        >
+          {SelectedIcon && (
+            <SelectedIcon className={clsx("h-4 w-4 shrink-0", accentText[variant])} />
+          )}
+          <span className="truncate">
+            {selectedOption ? selectedOption.label : "Select an option"}
+          </span>
         </span>
         <ChevronsUpDown className="h-4 w-4 shrink-0 text-fg-subtle" />
       </button>
@@ -98,7 +104,9 @@ const Select: React.FC<SelectProps> = ({
                 aria-selected={selected}
                 className={clsx(
                   "flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm ui-interactive",
-                  selected ? "bg-overlay/[0.06] text-fg" : "text-fg-muted hover:bg-overlay/[0.04] hover:text-fg",
+                  selected
+                    ? "bg-overlay/[0.06] text-fg"
+                    : "text-fg-muted hover:bg-overlay/[0.04] hover:text-fg",
                 )}
                 onClick={() => handleOptionClick(option.id)}
               >

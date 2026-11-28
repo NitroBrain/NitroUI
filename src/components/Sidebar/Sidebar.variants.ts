@@ -28,7 +28,10 @@ const accent = (text: string, glow: string): VariantTheme => ({
 export const variantThemes: Record<Variant, VariantTheme> = {
   primary: accent("text-primary", ""),
   white: accent("text-fg", ""),
-  secondary: { ...accent("text-fg-soft", ""), activeItem: "bg-overlay/[0.04] text-fg border border-transparent" },
+  secondary: {
+    ...accent("text-fg-soft", ""),
+    activeItem: "bg-overlay/[0.04] text-fg border border-transparent",
+  },
   success: accent("text-success", "shadow-[inset_2px_0_0_rgb(var(--nb-success))]"),
   info: accent("text-info", "shadow-[inset_2px_0_0_rgb(var(--nb-info))]"),
   warning: accent("text-warning", "shadow-[inset_2px_0_0_rgb(var(--nb-warning))]"),

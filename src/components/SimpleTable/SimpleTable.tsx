@@ -22,7 +22,10 @@ export const SimpleTable = <T extends Record<string, React.ReactNode>>({
       <thead className="text-fg-subtle">
         <tr>
           {columns.map((column) => (
-            <th key={String(column.key)} className="px-4 py-3 font-mono text-[11px] font-normal tracking-wide">
+            <th
+              key={String(column.key)}
+              className="px-4 py-3 font-mono text-[11px] font-normal tracking-wide"
+            >
               {column.header}
             </th>
           ))}
@@ -57,7 +60,10 @@ export const SimpleTable = <T extends Record<string, React.ReactNode>>({
                   .join("|");
 
           return (
-            <tr key={rowKey} className="border-t border-line text-fg-soft transition-colors hover:bg-overlay/[0.02]">
+            <tr
+              key={rowKey}
+              className="border-t border-line text-fg-soft transition-colors hover:bg-overlay/[0.02]"
+            >
               {columns.map((column) => (
                 <td key={String(column.key)} className="px-4 py-3">
                   {row[column.key]}

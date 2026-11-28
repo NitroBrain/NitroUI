@@ -230,7 +230,11 @@ const Sidebar: React.FC<SidebarProps> = ({
           className={clsx(
             "flex items-center gap-2.5 overflow-hidden min-w-0",
             isCollapsed ? "w-7 flex-none" : "flex-1",
-            isCollapsed && collapsible && showCollapseButton && collapseButtonPosition === "header" && "hidden",
+            isCollapsed &&
+              collapsible &&
+              showCollapseButton &&
+              collapseButtonPosition === "header" &&
+              "hidden",
           )}
         >
           {resolvedLogo ?? (
@@ -289,7 +293,10 @@ const Sidebar: React.FC<SidebarProps> = ({
         )}
       >
         {sections.map((section, sIndex) => (
-          <div key={section.title || `section-${sIndex}`} className={clsx("space-y-1 w-full", sectionClassName)}>
+          <div
+            key={section.title || `section-${sIndex}`}
+            className={clsx("space-y-1 w-full", sectionClassName)}
+          >
             {section.title && (
               <div
                 className={clsx(
@@ -326,10 +333,12 @@ const Sidebar: React.FC<SidebarProps> = ({
                       type="button"
                       disabled={item.disabled}
                       onClick={() => handleItemClick(item, hasChildren)}
-                      aria-expanded={hasChildren ? (!isCollapsed && isSubOpen) : undefined}
+                      aria-expanded={hasChildren ? !isCollapsed && isSubOpen : undefined}
                       className={clsx(
                         "group relative flex h-10 items-center rounded-xl border text-[14px] transition-colors duration-200 text-left overflow-hidden ui-focus",
-                        isCollapsed ? "mx-auto w-10 justify-center gap-0 px-0" : "w-full gap-3 px-2.5",
+                        isCollapsed
+                          ? "mx-auto w-10 justify-center gap-0 px-0"
+                          : "w-full gap-3 px-2.5",
                         item.disabled && "opacity-40 cursor-not-allowed",
                         itemActive
                           ? clsx(theme.activeItem, activeItemClassName)
@@ -345,7 +354,9 @@ const Sidebar: React.FC<SidebarProps> = ({
                       <span
                         className={clsx(
                           "truncate tracking-tight whitespace-nowrap overflow-hidden transition-[opacity,max-width] duration-300",
-                          isCollapsed ? "w-0 flex-none opacity-0 max-w-0" : "flex-1 opacity-100 max-w-full",
+                          isCollapsed
+                            ? "w-0 flex-none opacity-0 max-w-0"
+                            : "flex-1 opacity-100 max-w-full",
                         )}
                       >
                         {item.label}
@@ -404,55 +415,58 @@ const Sidebar: React.FC<SidebarProps> = ({
                       </div>
                     )}
 
-                    {isCollapsed && showTooltips && isHovered && flyoutPos && typeof document !== "undefined" && createPortal(
-                      <div
-                        className="fixed z-50 pl-3 animate-fade-up pointer-events-auto"
-                        style={{ top: flyoutPos.top, left: flyoutPos.left }}
-                      >
-                        <div className="ui-elevated rounded-xl p-1.5 min-w-[200px] max-w-xs">
-                          <div className="flex items-center justify-between border-b border-line px-2.5 py-1.5 mb-1.5">
-                            <span className="text-xs font-medium text-fg truncate">
-                              {item.label}
-                            </span>
-                            {renderBadge(item.badge, false)}
-                          </div>
+                    {isCollapsed &&
+                      showTooltips &&
+                      isHovered &&
+                      flyoutPos &&
+                      typeof document !== "undefined" &&
+                      createPortal(
+                        <div
+                          className="fixed z-50 pl-3 animate-fade-up pointer-events-auto"
+                          style={{ top: flyoutPos.top, left: flyoutPos.left }}
+                        >
+                          <div className="ui-elevated rounded-xl p-1.5 min-w-[200px] max-w-xs">
+                            <div className="flex items-center justify-between border-b border-line px-2.5 py-1.5 mb-1.5">
+                              <span className="text-xs font-medium text-fg truncate">
+                                {item.label}
+                              </span>
+                              {renderBadge(item.badge, false)}
+                            </div>
 
-                          {hasChildren ? (
-                            <div className="space-y-1">
-                              {item.children!.map((child) => {
-                                const childActive = isActive(child.id);
-                                return (
-                                  <button
-                                    key={child.id}
-                                    type="button"
-                                    onClick={() => handleChildClick(child, item)}
-                                    className={clsx(
-                                      "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs transition-colors text-left",
-                                      childActive
-                                        ? clsx(theme.activeChild, childActiveItemClassName)
-                                        : "text-fg-muted hover:bg-overlay/[0.04] hover:text-fg",
-                                    )}
-                                  >
-                                    {child.icon && (
-                                      <span className="h-3.5 w-3.5 shrink-0 opacity-80">
-                                        {renderIcon(child.icon, childActive)}
-                                      </span>
-                                    )}
-                                    <span className="truncate flex-1">{child.label}</span>
-                                    {renderBadge(child.badge, false)}
-                                  </button>
-                                );
-                              })}
-                            </div>
-                          ) : (
-                            <div className="px-2 py-0.5 ui-caption">
-                              Click to open
-                            </div>
-                          )}
-                        </div>
-                      </div>,
-                      document.body,
-                    )}
+                            {hasChildren ? (
+                              <div className="space-y-1">
+                                {item.children!.map((child) => {
+                                  const childActive = isActive(child.id);
+                                  return (
+                                    <button
+                                      key={child.id}
+                                      type="button"
+                                      onClick={() => handleChildClick(child, item)}
+                                      className={clsx(
+                                        "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs transition-colors text-left",
+                                        childActive
+                                          ? clsx(theme.activeChild, childActiveItemClassName)
+                                          : "text-fg-muted hover:bg-overlay/[0.04] hover:text-fg",
+                                      )}
+                                    >
+                                      {child.icon && (
+                                        <span className="h-3.5 w-3.5 shrink-0 opacity-80">
+                                          {renderIcon(child.icon, childActive)}
+                                        </span>
+                                      )}
+                                      <span className="truncate flex-1">{child.label}</span>
+                                      {renderBadge(child.badge, false)}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              <div className="px-2 py-0.5 ui-caption">Click to open</div>
+                            )}
+                          </div>
+                        </div>,
+                        document.body,
+                      )}
                   </div>
                 );
               })}
@@ -462,7 +476,12 @@ const Sidebar: React.FC<SidebarProps> = ({
       </nav>
 
       {collapsible && showCollapseButton && collapseButtonPosition === "bottom" && (
-        <div className={clsx("border-t border-line w-full overflow-hidden py-3", isCollapsed ? "px-0" : "px-3")}>
+        <div
+          className={clsx(
+            "border-t border-line w-full overflow-hidden py-3",
+            isCollapsed ? "px-0" : "px-3",
+          )}
+        >
           <button
             type="button"
             onClick={toggleCollapse}
@@ -472,7 +491,9 @@ const Sidebar: React.FC<SidebarProps> = ({
               isCollapsed ? "mx-auto w-9 justify-center" : "w-full gap-2.5 px-2.5",
             )}
           >
-            <ChevronLeft className={clsx("h-4 w-4 shrink-0 transition-transform", isCollapsed && "rotate-180")} />
+            <ChevronLeft
+              className={clsx("h-4 w-4 shrink-0 transition-transform", isCollapsed && "rotate-180")}
+            />
             <span
               className={clsx(
                 "whitespace-nowrap overflow-hidden transition-[opacity,max-width] duration-300",
@@ -493,7 +514,12 @@ const Sidebar: React.FC<SidebarProps> = ({
         )}
       >
         {resolvedFooter ?? (
-          <div className={clsx("flex items-center gap-2 w-full overflow-hidden", isCollapsed && "justify-center")}>
+          <div
+            className={clsx(
+              "flex items-center gap-2 w-full overflow-hidden",
+              isCollapsed && "justify-center",
+            )}
+          >
             {activeSocials.map((social, idx) => (
               <a
                 key={social.label}
@@ -512,9 +538,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             ))}
 
             {!isCollapsed && (
-              <span className="ml-auto ui-caption whitespace-nowrap overflow-hidden">
-                NitroUI
-              </span>
+              <span className="ml-auto ui-caption whitespace-nowrap overflow-hidden">NitroUI</span>
             )}
           </div>
         )}

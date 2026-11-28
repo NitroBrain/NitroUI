@@ -42,14 +42,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
-    const baseStyles =
-      [
-        "group/btn isolate inline-flex select-none items-center justify-center gap-2 overflow-hidden whitespace-nowrap font-medium tracking-tight",
-        "ui-interactive ui-press ui-focus [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0",
-        "before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:-translate-x-full before:bg-gradient-to-r before:from-transparent before:via-overlay/[0.12] before:to-transparent",
-        "before:transition-transform before:duration-700 before:ease-out hover:before:translate-x-full",
-        "disabled:pointer-events-none disabled:opacity-40 disabled:shadow-none",
-      ].join(" ");
+    const baseStyles = [
+      "group/btn isolate inline-flex select-none items-center justify-center gap-2 overflow-hidden whitespace-nowrap font-medium tracking-tight",
+      "ui-interactive ui-press ui-focus [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0",
+      "before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:-translate-x-full before:bg-gradient-to-r before:from-transparent before:via-overlay/[0.12] before:to-transparent",
+      "before:transition-transform before:duration-700 before:ease-out hover:before:translate-x-full",
+      "disabled:pointer-events-none disabled:opacity-40 disabled:shadow-none",
+    ].join(" ");
 
     const variants: Variants = variantStyles;
 

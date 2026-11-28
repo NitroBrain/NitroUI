@@ -101,7 +101,9 @@ const PostCard: React.FC<CardProps> = ({
                   meta,
                 )}
               >
-                <span className="text-fg-faint" aria-hidden="true">#</span>
+                <span className="text-fg-faint" aria-hidden="true">
+                  #
+                </span>
                 <span>{value}</span>
               </span>
             ))}

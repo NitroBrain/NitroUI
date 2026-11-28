@@ -1,19 +1,8 @@
 import React, { createContext, useContext, forwardRef } from "react";
 import clsx from "clsx";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
-import type {
-  KbdProps,
-  KbdGroupProps,
-  KbdKey,
-  KbdSize,
-  KbdVariant,
-} from "./Kbd.types";
-import {
-  baseKbdStyles,
-  variantStyles,
-  sizeStyles,
-  KBD_KEY_MAP,
-} from "./Kbd.variants";
+import type { KbdProps, KbdGroupProps, KbdKey, KbdSize, KbdVariant } from "./Kbd.types";
+import { baseKbdStyles, variantStyles, sizeStyles, KBD_KEY_MAP } from "./Kbd.variants";
 
 interface KbdContextValue {
   size?: KbdSize;
@@ -45,7 +34,10 @@ function resolveKey(key: KbdKey): { display: string; title?: string } {
   };
 }
 
-const SingleKbd = forwardRef<HTMLElement, KbdProps & { displayContent?: React.ReactNode; resolvedTitle?: string }>(
+const SingleKbd = forwardRef<
+  HTMLElement,
+  KbdProps & { displayContent?: React.ReactNode; resolvedTitle?: string }
+>(
   (
     {
       children,
@@ -69,10 +61,10 @@ const SingleKbd = forwardRef<HTMLElement, KbdProps & { displayContent?: React.Re
     const content = Arrow ? (
       <Arrow className="h-[1em] w-[1em]" strokeWidth={2.25} aria-label={raw as string} />
     ) : typeof raw === "string" && isSymbolGlyph(raw) ? (
-        <span className="font-sans text-[1.15em] leading-none">{raw}</span>
-      ) : (
-        raw
-      );
+      <span className="font-sans text-[1.15em] leading-none">{raw}</span>
+    ) : (
+      raw
+    );
     const computedTitle = title ?? resolvedTitle;
     const computedAriaLabel = ariaLabel ?? resolvedTitle;
 
@@ -81,12 +73,7 @@ const SingleKbd = forwardRef<HTMLElement, KbdProps & { displayContent?: React.Re
         ref={ref}
         title={computedTitle}
         aria-label={computedAriaLabel}
-        className={clsx(
-          baseKbdStyles,
-          variantStyles[variant],
-          sizeStyles[size],
-          className,
-        )}
+        className={clsx(baseKbdStyles, variantStyles[variant], sizeStyles[size], className)}
         {...props}
       >
         {content}
@@ -98,17 +85,7 @@ const SingleKbd = forwardRef<HTMLElement, KbdProps & { displayContent?: React.Re
 SingleKbd.displayName = "SingleKbd";
 
 export const KbdGroup = forwardRef<HTMLDivElement, KbdGroupProps>(
-  (
-    {
-      children,
-      size,
-      variant,
-      separator,
-      className = "",
-      ...props
-    },
-    ref,
-  ) => {
+  ({ children, size, variant, separator, className = "", ...props }, ref) => {
     const items = React.Children.toArray(children);
 
     return (
@@ -141,18 +118,7 @@ export const KbdGroup = forwardRef<HTMLDivElement, KbdGroupProps>(
 KbdGroup.displayName = "KbdGroup";
 
 export const KbdRoot = forwardRef<HTMLElement, KbdProps>(
-  (
-    {
-      children,
-      keys,
-      separator,
-      variant,
-      size,
-      className = "",
-      ...props
-    },
-    ref,
-  ) => {
+  ({ children, keys, separator, variant, size, className = "", ...props }, ref) => {
     if (Array.isArray(keys) && keys.length > 1) {
       return (
         <span className={clsx("inline-flex items-center gap-1", className)}>
@@ -199,13 +165,7 @@ export const KbdRoot = forwardRef<HTMLElement, KbdProps>(
     }
 
     return (
-      <SingleKbd
-        ref={ref}
-        variant={variant}
-        size={size}
-        className={className}
-        {...props}
-      >
+      <SingleKbd ref={ref} variant={variant} size={size} className={className} {...props}>
         {children}
       </SingleKbd>
     );

@@ -44,16 +44,10 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
     }, 1500);
   };
 
-  const icon = copied ? (
-    <Check className="h-4 w-4" />
-  ) : (
-    <Copy className="h-4 w-4" />
-  )
+  const icon = copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />;
 
   return (
-    <section
-      className={`ui-surface overflow-hidden bg-inset ${className}`}
-    >
+    <section className={`ui-surface overflow-hidden bg-inset ${className}`}>
       <header className="flex h-10 items-center justify-between border-b border-line bg-overlay/[0.015] pl-4 pr-1.5">
         <span className="flex items-center gap-2 ui-caption">
           <span className="flex gap-1" aria-hidden="true">
@@ -77,10 +71,7 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
       <pre className="nb-code overflow-x-auto p-4 font-mono text-[13px] leading-6 text-fg-soft">
         <code>
           {tokens?.tokens.map((line, lineIndex) => (
-            <span
-              key={lineIndex}
-              className="flex min-w-max"
-            >
+            <span key={lineIndex} className="flex min-w-max">
               {showLineNumbers && (
                 <span
                   aria-hidden="true"
@@ -96,10 +87,7 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
                     key={tokenIndex}
                     style={{
                       ...(token.htmlStyle as React.CSSProperties),
-                      fontStyle:
-                        token.fontStyle === 1
-                          ? "italic"
-                          : undefined,
+                      fontStyle: token.fontStyle === 1 ? "italic" : undefined,
                     }}
                   >
                     {token.content}

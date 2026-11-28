@@ -18,7 +18,13 @@ export const Pagination: React.FC<PaginationProps> = ({
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
   return (
-    <nav aria-label="Pagination" className={clsx("inline-flex items-center gap-1 rounded-xl border border-line bg-inset p-1", className)}>
+    <nav
+      aria-label="Pagination"
+      className={clsx(
+        "inline-flex items-center gap-1 rounded-xl border border-line bg-inset p-1",
+        className,
+      )}
+    >
       <Button
         type="button"
         size="sm"

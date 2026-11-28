@@ -78,7 +78,11 @@ describe("Kbd", () => {
   });
 
   it("applies custom className and attributes", () => {
-    render(<Kbd className="custom-class" data-testid="kbd-el">X</Kbd>);
+    render(
+      <Kbd className="custom-class" data-testid="kbd-el">
+        X
+      </Kbd>,
+    );
     const el = screen.getByTestId("kbd-el");
     expect(el).toHaveClass("custom-class");
   });

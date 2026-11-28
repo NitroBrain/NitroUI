@@ -2,10 +2,18 @@ import React, { useEffect, useRef, useState, useCallback, createContext, useCont
 import clsx from "clsx";
 
 type PopoverPlacement =
-  | "top" | "top-start" | "top-end"
-  | "bottom" | "bottom-start" | "bottom-end"
-  | "left" | "left-start" | "left-end"
-  | "right" | "right-start" | "right-end";
+  | "top"
+  | "top-start"
+  | "top-end"
+  | "bottom"
+  | "bottom-start"
+  | "bottom-end"
+  | "left"
+  | "left-start"
+  | "left-end"
+  | "right"
+  | "right-start"
+  | "right-end";
 
 type PopoverTrigger = "click" | "hover";
 
@@ -34,13 +42,7 @@ export interface PopoverProps {
 export const Popover: React.FC<PopoverProps> & {
   Trigger: typeof PopoverTriggerComponent;
   Content: typeof PopoverContent;
-} = ({
-  children,
-  trigger = "click",
-  defaultOpen = false,
-  open: controlledOpen,
-  onOpenChange,
-}) => {
+} = ({ children, trigger = "click", defaultOpen = false, open: controlledOpen, onOpenChange }) => {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const isControlled = controlledOpen !== undefined;
   const isOpen = isControlled ? controlledOpen! : uncontrolledOpen;
@@ -48,10 +50,13 @@ export const Popover: React.FC<PopoverProps> & {
   const triggerRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  const setOpen = useCallback((val: boolean) => {
-    if (!isControlled) setUncontrolledOpen(val);
-    onOpenChange?.(val);
-  }, [isControlled, onOpenChange]);
+  const setOpen = useCallback(
+    (val: boolean) => {
+      if (!isControlled) setUncontrolledOpen(val);
+      onOpenChange?.(val);
+    },
+    [isControlled, onOpenChange],
+  );
 
   const open = useCallback(() => setOpen(true), [setOpen]);
   const close = useCallback(() => setOpen(false), [setOpen]);
@@ -61,10 +66,7 @@ export const Popover: React.FC<PopoverProps> & {
     if (!isOpen) return;
     const handler = (e: MouseEvent) => {
       const target = e.target as Node;
-      if (
-        !triggerRef.current?.contains(target) &&
-        !contentRef.current?.contains(target)
-      ) {
+      if (!triggerRef.current?.contains(target) && !contentRef.current?.contains(target)) {
         close();
       }
     };
@@ -125,18 +127,18 @@ export interface PopoverContentProps {
 }
 
 const placementStyles: Record<PopoverPlacement, string> = {
-  top:          "bottom-full left-1/2 -translate-x-1/2 mb-2",
-  "top-start":  "bottom-full left-0 mb-2",
-  "top-end":    "bottom-full right-0 mb-2",
-  bottom:       "top-full left-1/2 -translate-x-1/2 mt-2",
+  top: "bottom-full left-1/2 -translate-x-1/2 mb-2",
+  "top-start": "bottom-full left-0 mb-2",
+  "top-end": "bottom-full right-0 mb-2",
+  bottom: "top-full left-1/2 -translate-x-1/2 mt-2",
   "bottom-start": "top-full left-0 mt-2",
   "bottom-end": "top-full right-0 mt-2",
-  left:         "right-full top-1/2 -translate-y-1/2 mr-2",
+  left: "right-full top-1/2 -translate-y-1/2 mr-2",
   "left-start": "right-full top-0 mr-2",
-  "left-end":   "right-full bottom-0 mr-2",
-  right:        "left-full top-1/2 -translate-y-1/2 ml-2",
-  "right-start":"left-full top-0 ml-2",
-  "right-end":  "left-full bottom-0 ml-2",
+  "left-end": "right-full bottom-0 mr-2",
+  right: "left-full top-1/2 -translate-y-1/2 ml-2",
+  "right-start": "left-full top-0 ml-2",
+  "right-end": "left-full bottom-0 ml-2",
 };
 
 const PopoverContent: React.FC<PopoverContentProps> = ({

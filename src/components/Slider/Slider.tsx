@@ -25,9 +25,9 @@ export interface SliderProps {
 const trackColors: Record<SliderVariant, string> = {
   default: "bg-primary text-primary",
   success: "bg-success text-success",
-  info:    "bg-info text-info",
+  info: "bg-info text-info",
   warning: "bg-warning text-warning",
-  danger:  "bg-danger text-danger",
+  danger: "bg-danger text-danger",
 };
 
 const trackSizes: Record<SliderSize, string> = {
@@ -81,9 +81,8 @@ export const Slider: React.FC<SliderProps> = ({
 
   const toPercent = (v: number) => ((v - min) / (max - min)) * 100;
 
-  const normMarks: Array<{ value: number; label?: string }> = marks === true
-    ? [{ value: min }, { value: max }]
-    : Array.isArray(marks) ? marks : [];
+  const normMarks: Array<{ value: number; label?: string }> =
+    marks === true ? [{ value: min }, { value: max }] : Array.isArray(marks) ? marks : [];
 
   if (isRange) {
     const [lo, hi] = current as [number, number];
@@ -103,7 +102,11 @@ export const Slider: React.FC<SliderProps> = ({
       <div className={clsx("w-full", className)}>
         {(label || showValue) && (
           <div className="flex items-center justify-between mb-2">
-            {label && <label htmlFor={id} className="text-[13px] font-medium text-fg-soft">{label}</label>}
+            {label && (
+              <label htmlFor={id} className="text-[13px] font-medium text-fg-soft">
+                {label}
+              </label>
+            )}
             {showValue && (
               <span className="ui-meta rounded-md border border-line bg-inset px-1.5 py-0.5 text-fg-soft">
                 {formatValue(lo)} – {formatValue(hi)}
@@ -112,22 +115,44 @@ export const Slider: React.FC<SliderProps> = ({
           </div>
         )}
         <div className="relative flex items-center">
-          <div className={clsx("absolute w-full bg-overlay/[0.06] rounded-full shadow-[inset_0_1px_1px_rgb(0_0_0/calc(0.5*var(--nb-sk)))]", trackSizes[size])}>
+          <div
+            className={clsx(
+              "absolute w-full bg-overlay/[0.06] rounded-full shadow-[inset_0_1px_1px_rgb(0_0_0/calc(0.5*var(--nb-sk)))]",
+              trackSizes[size],
+            )}
+          >
             <div
               className={clsx("absolute rounded-full", trackColors[variant], trackSizes[size])}
               style={{ left: `${loPercent}%`, width: `${hiPercent - loPercent}%` }}
             />
           </div>
           <input
-            type="range" id={id} min={min} max={max} step={step} value={lo}
-            disabled={disabled} onChange={handleLo}
-            className={clsx("absolute w-full appearance-none bg-transparent cursor-pointer range-thumb", disabled && "opacity-50 cursor-not-allowed")}
+            type="range"
+            id={id}
+            min={min}
+            max={max}
+            step={step}
+            value={lo}
+            disabled={disabled}
+            onChange={handleLo}
+            className={clsx(
+              "absolute w-full appearance-none bg-transparent cursor-pointer range-thumb",
+              disabled && "opacity-50 cursor-not-allowed",
+            )}
             style={{ zIndex: lo > max - (max - min) / 2 ? 5 : 3 }}
           />
           <input
-            type="range" min={min} max={max} step={step} value={hi}
-            disabled={disabled} onChange={handleHi}
-            className={clsx("absolute w-full appearance-none bg-transparent cursor-pointer range-thumb", disabled && "opacity-50 cursor-not-allowed")}
+            type="range"
+            min={min}
+            max={max}
+            step={step}
+            value={hi}
+            disabled={disabled}
+            onChange={handleHi}
+            className={clsx(
+              "absolute w-full appearance-none bg-transparent cursor-pointer range-thumb",
+              disabled && "opacity-50 cursor-not-allowed",
+            )}
             style={{ zIndex: 4 }}
           />
           <div className={clsx("w-full", trackSizes[size])} />
@@ -135,9 +160,15 @@ export const Slider: React.FC<SliderProps> = ({
         {normMarks.length > 0 && (
           <div className="relative mt-2 w-full">
             {normMarks.map((m) => (
-              <div key={m.value} className="absolute flex flex-col items-center" style={{ left: `${toPercent(m.value)}%`, transform: "translateX(-50%)" }}>
+              <div
+                key={m.value}
+                className="absolute flex flex-col items-center"
+                style={{ left: `${toPercent(m.value)}%`, transform: "translateX(-50%)" }}
+              >
                 <div className="h-1.5 w-px bg-line-strong" />
-                {m.label && <span className="mt-1 font-mono text-[10px] text-fg-subtle">{m.label}</span>}
+                {m.label && (
+                  <span className="mt-1 font-mono text-[10px] text-fg-subtle">{m.label}</span>
+                )}
               </div>
             ))}
           </div>
@@ -157,17 +188,32 @@ export const Slider: React.FC<SliderProps> = ({
     <div className={clsx("w-full", className)}>
       {(label || showValue) && (
         <div className="flex items-center justify-between mb-2">
-          {label && <label htmlFor={id} className="text-[13px] font-medium text-fg-soft">{label}</label>}
+          {label && (
+            <label htmlFor={id} className="text-[13px] font-medium text-fg-soft">
+              {label}
+            </label>
+          )}
           {showValue && (
-            <span className="ui-meta rounded-md border border-line bg-inset px-1.5 py-0.5 text-fg-soft">{formatValue(single)}</span>
+            <span className="ui-meta rounded-md border border-line bg-inset px-1.5 py-0.5 text-fg-soft">
+              {formatValue(single)}
+            </span>
           )}
         </div>
       )}
 
       <div className="relative flex items-center">
-        <div className={clsx("absolute w-full bg-overlay/[0.06] rounded-full shadow-[inset_0_1px_1px_rgb(0_0_0/calc(0.5*var(--nb-sk)))]", trackSizes[size])}>
+        <div
+          className={clsx(
+            "absolute w-full bg-overlay/[0.06] rounded-full shadow-[inset_0_1px_1px_rgb(0_0_0/calc(0.5*var(--nb-sk)))]",
+            trackSizes[size],
+          )}
+        >
           <div
-            className={clsx("absolute left-0 rounded-full transition-all", trackColors[variant], trackSizes[size])}
+            className={clsx(
+              "absolute left-0 rounded-full transition-all",
+              trackColors[variant],
+              trackSizes[size],
+            )}
             style={{ width: `${percent}%` }}
           />
         </div>
@@ -190,9 +236,15 @@ export const Slider: React.FC<SliderProps> = ({
       {normMarks.length > 0 && (
         <div className="relative mt-2 w-full">
           {normMarks.map((m) => (
-            <div key={m.value} className="absolute flex flex-col items-center" style={{ left: `${toPercent(m.value)}%`, transform: "translateX(-50%)" }}>
+            <div
+              key={m.value}
+              className="absolute flex flex-col items-center"
+              style={{ left: `${toPercent(m.value)}%`, transform: "translateX(-50%)" }}
+            >
               <div className="h-1.5 w-px bg-line-strong" />
-              {m.label && <span className="mt-1 font-mono text-[10px] text-fg-subtle">{m.label}</span>}
+              {m.label && (
+                <span className="mt-1 font-mono text-[10px] text-fg-subtle">{m.label}</span>
+              )}
             </div>
           ))}
         </div>

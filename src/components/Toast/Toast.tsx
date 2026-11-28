@@ -5,8 +5,7 @@ import { X } from "lucide-react";
 
 export type ToastVariant = "success" | "error" | "warning" | "info" | "default";
 export type ToastPosition =
-  | "top-right" | "top-left" | "top-center"
-  | "bottom-right" | "bottom-left" | "bottom-center";
+  "top-right" | "top-left" | "top-center" | "bottom-right" | "bottom-left" | "bottom-center";
 
 export interface ToastItem {
   id: string;
@@ -99,11 +98,11 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({
 };
 
 const positionStyles: Record<ToastPosition, string> = {
-  "top-right":     "top-4 right-4 items-end",
-  "top-left":      "top-4 left-4 items-start",
-  "top-center":    "top-4 left-1/2 -translate-x-1/2 items-center",
-  "bottom-right":  "bottom-4 right-4 items-end",
-  "bottom-left":   "bottom-4 left-4 items-start",
+  "top-right": "top-4 right-4 items-end",
+  "top-left": "top-4 left-4 items-start",
+  "top-center": "top-4 left-1/2 -translate-x-1/2 items-center",
+  "bottom-right": "bottom-4 right-4 items-end",
+  "bottom-left": "bottom-4 left-4 items-start",
   "bottom-center": "bottom-4 left-1/2 -translate-x-1/2 items-center",
 };
 
@@ -119,10 +118,7 @@ const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, position, onDis
     <div
       aria-live="polite"
       aria-atomic="false"
-      className={clsx(
-        "fixed z-[9999] flex flex-col pointer-events-none",
-        positionStyles[position],
-      )}
+      className={clsx("fixed z-[9999] flex flex-col pointer-events-none", positionStyles[position])}
     >
       {toasts.map((t) => (
         <ToastCard
@@ -203,9 +199,7 @@ const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss, fromTop }) => {
 
             <div className="flex-1 min-w-0">
               {toast.title && (
-                <p className="text-sm font-medium leading-5 text-fg">
-                  {toast.title}
-                </p>
+                <p className="text-sm font-medium leading-5 text-fg">{toast.title}</p>
               )}
               {toast.description && (
                 <p className="mt-1 text-[13px] leading-relaxed text-fg-muted">

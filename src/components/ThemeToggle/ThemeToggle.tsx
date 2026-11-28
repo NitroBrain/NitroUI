@@ -76,7 +76,9 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
               active ? "text-fg" : "text-fg-subtle hover:text-fg-soft",
             )}
           >
-            <Icon className={clsx(sizeStyles[size].icon, active && id === "nitro" && "text-primary")} />
+            <Icon
+              className={clsx(sizeStyles[size].icon, active && id === "nitro" && "text-primary")}
+            />
             {showLabels && <span>{label}</span>}
           </button>
         );

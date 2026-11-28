@@ -99,13 +99,9 @@ const Card: React.FC<CardProps> = ({
       >
         <div className="flex items-start gap-4">
           <div className="min-w-0 flex-1">
-            <h3 className="text-base font-medium tracking-tight text-fg">
-              {title}
-            </h3>
+            <h3 className="text-base font-medium tracking-tight text-fg">{title}</h3>
 
-            <p className="mt-1.5 max-w-2xl text-sm leading-6 text-fg-muted">
-              {description}
-            </p>
+            <p className="mt-1.5 max-w-2xl text-sm leading-6 text-fg-muted">{description}</p>
           </div>
 
           {!buttonLabel && (
@@ -126,12 +122,7 @@ const Card: React.FC<CardProps> = ({
 
         {buttonLabel && (
           <div className="mt-5">
-            <Button
-              type="button"
-              size="sm"
-              variant="white"
-              onClick={onButtonClick}
-            >
+            <Button type="button" size="sm" variant="white" onClick={onButtonClick}>
               {buttonLabel}
             </Button>
           </div>

@@ -18,11 +18,12 @@ export interface CheckboxProps {
   id?: string;
 }
 
-const sizeStyles: Record<CheckboxSize, { box: string; label: string; desc: string; icon: string }> = {
-  sm: { box: "h-4 w-4 rounded-[5px]", label: "text-sm", desc: "text-xs", icon: "h-2.5 w-2.5" },
-  md: { box: "h-5 w-5 rounded-md", label: "text-sm", desc: "text-xs", icon: "h-3 w-3" },
-  lg: { box: "h-6 w-6 rounded-lg", label: "text-base", desc: "text-sm", icon: "h-3.5 w-3.5" },
-};
+const sizeStyles: Record<CheckboxSize, { box: string; label: string; desc: string; icon: string }> =
+  {
+    sm: { box: "h-4 w-4 rounded-[5px]", label: "text-sm", desc: "text-xs", icon: "h-2.5 w-2.5" },
+    md: { box: "h-5 w-5 rounded-md", label: "text-sm", desc: "text-xs", icon: "h-3 w-3" },
+    lg: { box: "h-6 w-6 rounded-lg", label: "text-base", desc: "text-sm", icon: "h-3.5 w-3.5" },
+  };
 
 const variantStyles: Record<CheckboxVariant, string> = {
   primary: "bg-primary text-primary-fg",

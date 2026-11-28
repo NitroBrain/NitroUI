@@ -47,7 +47,8 @@ export const variantStyles: Record<KbdVariant, string> = {
     "text-fg-muted border border-overlay/[0.06] bg-overlay/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/calc(0.04*var(--nb-hl)))]",
   solid:
     "text-primary-fg border border-primary-hi/60 bg-primary bg-gradient-to-b from-primary-hi to-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.3),inset_0_-1.5px_0_rgb(0_0_0/calc(0.18*var(--nb-sk))),0_1px_0_rgb(0_0_0/calc(0.6*var(--nb-sk)))]",
-  ghost: "text-fg-muted border border-transparent bg-transparent hover:bg-overlay/[0.06] hover:text-fg-soft",
+  ghost:
+    "text-fg-muted border border-transparent bg-transparent hover:bg-overlay/[0.06] hover:text-fg-soft",
 };
 
 export const sizeStyles: Record<KbdSize, string> = {

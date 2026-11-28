@@ -46,8 +46,7 @@ const accentStyles: Record<Variant, string> = {
 };
 
 const surfaceStyles: Record<NonNullable<BottomNavbarProps["surface"]>, string> = {
-  glass:
-    "border-overlay/[0.08] bg-elevated/70 backdrop-blur-xl backdrop-saturate-150 shadow-float",
+  glass: "border-overlay/[0.08] bg-elevated/70 backdrop-blur-xl backdrop-saturate-150 shadow-float",
   solid: "ui-elevated",
   muted: "border-line bg-inset shadow-highlight",
 };
@@ -101,7 +100,9 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
         "z-40",
         floating
           ? clsx(
-              fixed ? "fixed inset-x-0 bottom-0 flex justify-center px-4" : "flex w-full justify-center",
+              fixed
+                ? "fixed inset-x-0 bottom-0 flex justify-center px-4"
+                : "flex w-full justify-center",
               fixed && (safeAreaInset ? "pb-[max(env(safe-area-inset-bottom),1rem)]" : "pb-4"),
             )
           : clsx(
@@ -190,7 +191,6 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
                   {item.label}
                 </span>
               )}
-
             </button>
           );
         })}

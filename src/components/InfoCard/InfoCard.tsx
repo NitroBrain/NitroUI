@@ -11,11 +11,15 @@ export const InfoCard: React.FC<InfoCardProps> = ({
   badgeLabel = "Component documentation",
   badgeIcon = <Layers className="h-3.5 w-3.5" />,
 }) => {
-  const baseStyles: string = "relative overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-highlight xl:p-10 bg-[radial-gradient(60%_80%_at_100%_0%,rgb(var(--nb-info)/0.10),transparent_60%),radial-gradient(50%_70%_at_0%_100%,rgb(var(--nb-help)/0.08),transparent_60%)]";
+  const baseStyles: string =
+    "relative overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-highlight xl:p-10 bg-[radial-gradient(60%_80%_at_100%_0%,rgb(var(--nb-info)/0.10),transparent_60%),radial-gradient(50%_70%_at_0%_100%,rgb(var(--nb-help)/0.08),transparent_60%)]";
 
   return (
     <div className={clsx(baseStyles, className)}>
-      <div aria-hidden="true" className="ui-grid-bg pointer-events-none absolute inset-0 opacity-60" />
+      <div
+        aria-hidden="true"
+        className="ui-grid-bg pointer-events-none absolute inset-0 opacity-60"
+      />
       <div className="relative space-y-4">
         <div>
           <Badge variant="neutral" size="md" className="gap-1.5">
@@ -29,9 +33,7 @@ export const InfoCard: React.FC<InfoCardProps> = ({
           </h1>
         )}
         {description && (
-          <p className="max-w-2xl text-base leading-7 text-fg-muted">
-            {description}
-          </p>
+          <p className="max-w-2xl text-base leading-7 text-fg-muted">{description}</p>
         )}
       </div>
     </div>

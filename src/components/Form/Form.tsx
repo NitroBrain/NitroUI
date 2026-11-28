@@ -91,21 +91,17 @@ export interface FormMessageProps {
 }
 
 const messageStyles: Record<FormMessageVariant, string> = {
-  error:   "text-danger",
+  error: "text-danger",
   success: "text-success",
   warning: "text-warning",
-  info:    "text-info",
+  info: "text-info",
 };
 
 export const FormMessage: React.FC<FormMessageProps> = ({
   children,
   variant = "error",
   className = "",
-}) => (
-  <p className={clsx("text-xs font-medium", messageStyles[variant], className)}>
-    {children}
-  </p>
-);
+}) => <p className={clsx("text-xs font-medium", messageStyles[variant], className)}>{children}</p>;
 
 export interface FormSectionProps {
   title?: string;
@@ -123,12 +119,8 @@ export const FormSection: React.FC<FormSectionProps> = ({
   <div className={clsx("border-b border-line pb-6 last:border-0 last:pb-0", className)}>
     {(title || description) && (
       <div className="mb-4">
-        {title && (
-          <h3 className="text-sm font-medium text-fg">{title}</h3>
-        )}
-        {description && (
-          <p className="mt-0.5 text-xs text-fg-subtle">{description}</p>
-        )}
+        {title && <h3 className="text-sm font-medium text-fg">{title}</h3>}
+        {description && <p className="mt-0.5 text-xs text-fg-subtle">{description}</p>}
       </div>
     )}
     <div className="flex flex-col gap-4">{children}</div>
@@ -141,17 +133,9 @@ export interface FormRowProps {
   className?: string;
 }
 
-export const FormRow: React.FC<FormRowProps> = ({
-  children,
-  columns = 2,
-  className = "",
-}) => {
+export const FormRow: React.FC<FormRowProps> = ({ children, columns = 2, className = "" }) => {
   const colClass = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-4" }[columns];
-  return (
-    <div className={clsx("grid grid-cols-1 gap-4", colClass, className)}>
-      {children}
-    </div>
-  );
+  return <div className={clsx("grid grid-cols-1 gap-4", colClass, className)}>{children}</div>;
 };
 
 export interface FormActionsProps {
@@ -161,9 +145,9 @@ export interface FormActionsProps {
 }
 
 const alignStyles: Record<NonNullable<FormActionsProps["align"]>, string> = {
-  left:    "justify-start",
-  center:  "justify-center",
-  right:   "justify-end",
+  left: "justify-start",
+  center: "justify-center",
+  right: "justify-end",
   between: "justify-between",
 };
 
@@ -178,13 +162,13 @@ export const FormActions: React.FC<FormActionsProps> = ({
 );
 
 export const FormRoot = Object.assign(Form, {
-  Group:       FormGroup,
-  Label:       FormLabel,
+  Group: FormGroup,
+  Label: FormLabel,
   Description: FormDescription,
-  Message:     FormMessage,
-  Section:     FormSection,
-  Row:         FormRow,
-  Actions:     FormActions,
+  Message: FormMessage,
+  Section: FormSection,
+  Row: FormRow,
+  Actions: FormActions,
 });
 
 export default FormRoot;

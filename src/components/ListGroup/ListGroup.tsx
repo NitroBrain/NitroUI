@@ -33,8 +33,12 @@ export const ListGroup: React.FC<ListGroupProps> = ({
               active ? "ui-active" : "border-transparent hover:bg-overlay/[0.03]",
             )}
           >
-            <p className={clsx("text-sm tracking-tight", active ? "text-fg" : "text-fg-soft")}>{item.label}</p>
-            {item.description && <p className="mt-0.5 text-xs text-fg-subtle">{item.description}</p>}
+            <p className={clsx("text-sm tracking-tight", active ? "text-fg" : "text-fg-soft")}>
+              {item.label}
+            </p>
+            {item.description && (
+              <p className="mt-0.5 text-xs text-fg-subtle">{item.description}</p>
+            )}
           </button>
         </li>
       );

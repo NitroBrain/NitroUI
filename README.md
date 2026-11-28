@@ -38,69 +38,75 @@ export default function App() {
 ## Components
 
 ### Layout & Navigation
-| Component | Description |
-|-----------|-------------|
-| `Navbar` | Top navigation bar |
-| `BottomNavbar` | Mobile bottom navigation |
-| `Sidebar` | Collapsible sidebar with sections, submenus, and badges |
-| `Breadcrumbs` | Hierarchical page location trail |
-| `Tabs` | Tabbed content panels |
-| `Pagination` | Page navigation controls |
-| `Footer` | Site footer with sections, links, and socials |
+
+| Component      | Description                                             |
+| -------------- | ------------------------------------------------------- |
+| `Navbar`       | Top navigation bar                                      |
+| `BottomNavbar` | Mobile bottom navigation                                |
+| `Sidebar`      | Collapsible sidebar with sections, submenus, and badges |
+| `Breadcrumbs`  | Hierarchical page location trail                        |
+| `Tabs`         | Tabbed content panels                                   |
+| `Pagination`   | Page navigation controls                                |
+| `Footer`       | Site footer with sections, links, and socials           |
 
 ### Data Display
-| Component | Description |
-|-----------|-------------|
-| `Card` | Versatile content container |
-| `InfoCard` | Metric / stat card |
-| `PostCard` | Blog / article preview card |
-| `SimpleTable` | Lightweight HTML table wrapper |
-| `KeyValueList` | Label–value pair list |
-| `ListGroup` | Styled list with optional actions |
-| `Timeline` | Vertical timeline of events |
-| `Avatar` | User avatar with fallback initials |
-| `Badge` | Small status indicator pill |
-| `Chip` | Dismissible tag / filter chip |
-| `StatusDot` | Colored presence indicator dot |
-| `NumberTicker` | Animated number counter |
-| `CodeSnippet` | Syntax-highlighted code block |
+
+| Component      | Description                        |
+| -------------- | ---------------------------------- |
+| `Card`         | Versatile content container        |
+| `InfoCard`     | Metric / stat card                 |
+| `PostCard`     | Blog / article preview card        |
+| `SimpleTable`  | Lightweight HTML table wrapper     |
+| `KeyValueList` | Label–value pair list              |
+| `ListGroup`    | Styled list with optional actions  |
+| `Timeline`     | Vertical timeline of events        |
+| `Avatar`       | User avatar with fallback initials |
+| `Badge`        | Small status indicator pill        |
+| `Chip`         | Dismissible tag / filter chip      |
+| `StatusDot`    | Colored presence indicator dot     |
+| `NumberTicker` | Animated number counter            |
+| `CodeSnippet`  | Syntax-highlighted code block      |
 
 ### Feedback & Overlays
-| Component | Description |
-|-----------|-------------|
-| `Alert` | Inline status messages |
-| `Banner` | Full-width notification banner |
-| `Modal` | Dialog overlay |
-| `Drawer` | Slide-in panel |
-| `Tooltip` | Hover label |
-| `EmptyState` | Zero-data placeholder |
-| `ProgressBar` | Linear progress indicator |
-| `Skeleton` | Loading placeholder shimmer |
+
+| Component     | Description                    |
+| ------------- | ------------------------------ |
+| `Alert`       | Inline status messages         |
+| `Banner`      | Full-width notification banner |
+| `Modal`       | Dialog overlay                 |
+| `Drawer`      | Slide-in panel                 |
+| `Tooltip`     | Hover label                    |
+| `EmptyState`  | Zero-data placeholder          |
+| `ProgressBar` | Linear progress indicator      |
+| `Skeleton`    | Loading placeholder shimmer    |
 
 ### Forms & Controls
-| Component | Description |
-|-----------|-------------|
-| `Button` | Multi-variant action button |
-| `IconButton` | Icon-only button |
-| `Input` | Text input with label/error |
-| `Select` | Dropdown selector |
-| `Switch` | Toggle switch |
+
+| Component          | Description                     |
+| ------------------ | ------------------------------- |
+| `Button`           | Multi-variant action button     |
+| `IconButton`       | Icon-only button                |
+| `Input`            | Text input with label/error     |
+| `Select`           | Dropdown selector               |
+| `Switch`           | Toggle switch                   |
 | `SegmentedControl` | Mutually exclusive option group |
-| `Stepper` | Multi-step form progress |
+| `Stepper`          | Multi-step form progress        |
 
 ### Interactive
-| Component | Description |
-|-----------|-------------|
-| `Accordion` | Expand/collapse content sections |
-| `Carousel` | Image / content slideshow |
-| `SpeedDial` | Floating action menu |
-| `ThemeToggle` | Light/dark mode toggle |
+
+| Component     | Description                      |
+| ------------- | -------------------------------- |
+| `Accordion`   | Expand/collapse content sections |
+| `Carousel`    | Image / content slideshow        |
+| `SpeedDial`   | Floating action menu             |
+| `ThemeToggle` | Light/dark mode toggle           |
 
 ### Miscellaneous
-| Component | Description |
-|-----------|-------------|
+
+| Component | Description                      |
+| --------- | -------------------------------- |
 | `Divider` | Horizontal or vertical separator |
-| `Panel` | Collapsible content panel |
+| `Panel`   | Collapsible content panel        |
 
 ## Variants
 
@@ -124,9 +130,7 @@ const sections = [
   },
   {
     title: "System",
-    items: [
-      { id: "settings", label: "Settings", icon: Settings, href: "/settings" },
-    ],
+    items: [{ id: "settings", label: "Settings", icon: Settings, href: "/settings" }],
   },
 ];
 
@@ -150,12 +154,7 @@ export default function Layout() {
 All components are fully typed. Import prop types:
 
 ```ts
-import type {
-  SidebarProps,
-  NavItem,
-  FooterProps,
-  PostCardProps,
-} from "@nitrobrain/ui";
+import type { SidebarProps, NavItem, FooterProps, PostCardProps } from "@nitrobrain/ui";
 ```
 
 ## License

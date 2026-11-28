@@ -21,15 +21,27 @@ export interface DatePickerProps {
 }
 
 const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 const DAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
 function sameDay(a: Date, b: Date) {
-  return a.getFullYear() === b.getFullYear() &&
+  return (
+    a.getFullYear() === b.getFullYear() &&
     a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate();
+    a.getDate() === b.getDate()
+  );
 }
 
 function isBetween(d: Date, start: Date, end: Date) {
@@ -81,9 +93,13 @@ export const DatePicker: React.FC<DatePickerProps> = ({
   const range = !isSingle ? (value as [Date | null, Date | null] | undefined) : null;
 
   const displayText = isSingle
-    ? single ? formatDate(single) : ""
+    ? single
+      ? formatDate(single)
+      : ""
     : range && (range[0] || range[1])
-      ? [range[0] && formatDate(range[0]), range[1] && formatDate(range[1])].filter(Boolean).join(" → ")
+      ? [range[0] && formatDate(range[0]), range[1] && formatDate(range[1])]
+          .filter(Boolean)
+          .join(" → ")
       : "";
 
   useEffect(() => {
@@ -97,19 +113,25 @@ export const DatePicker: React.FC<DatePickerProps> = ({
 
   useEffect(() => {
     if (!isOpen) return;
-    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") setIsOpen(false); };
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
   }, [isOpen]);
 
   const prevMonth = () => {
-    if (viewMonth === 0) { setViewMonth(11); setViewYear((y) => y - 1); }
-    else setViewMonth((m) => m - 1);
+    if (viewMonth === 0) {
+      setViewMonth(11);
+      setViewYear((y) => y - 1);
+    } else setViewMonth((m) => m - 1);
   };
 
   const nextMonth = () => {
-    if (viewMonth === 11) { setViewMonth(0); setViewYear((y) => y + 1); }
-    else setViewMonth((m) => m + 1);
+    if (viewMonth === 11) {
+      setViewMonth(0);
+      setViewYear((y) => y + 1);
+    } else setViewMonth((m) => m + 1);
   };
 
   const isOutOfRange = (d: Date) => {
@@ -128,9 +150,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         setRangeAnchor(day);
         onChange?.([day, null]);
       } else {
-        const [start, end] = day >= rangeAnchor
-          ? [rangeAnchor, day]
-          : [day, rangeAnchor];
+        const [start, end] = day >= rangeAnchor ? [rangeAnchor, day] : [day, rangeAnchor];
         onChange?.([start, end]);
         setRangeAnchor(null);
         setIsOpen(false);
@@ -155,19 +175,27 @@ export const DatePicker: React.FC<DatePickerProps> = ({
   const getDayState = (day: Date) => {
     const out = isOutOfRange(day);
     if (isSingle) {
-      return { selected: !!(single && sameDay(day, single)), inRange: false, isStart: false, isEnd: false, out };
+      return {
+        selected: !!(single && sameDay(day, single)),
+        inRange: false,
+        isStart: false,
+        isEnd: false,
+        out,
+      };
     }
     const [s, e] = range ?? [null, null];
-    const effectiveEnd = rangeAnchor && hoverDate && !e
-      ? hoverDate >= rangeAnchor ? hoverDate : rangeAnchor
-      : e;
-    const effectiveStart = rangeAnchor && hoverDate && !e
-      ? hoverDate >= rangeAnchor ? rangeAnchor : hoverDate
-      : s;
+    const effectiveEnd =
+      rangeAnchor && hoverDate && !e ? (hoverDate >= rangeAnchor ? hoverDate : rangeAnchor) : e;
+    const effectiveStart =
+      rangeAnchor && hoverDate && !e ? (hoverDate >= rangeAnchor ? rangeAnchor : hoverDate) : s;
 
     const isStart = !!(effectiveStart && sameDay(day, effectiveStart));
     const isEnd = !!(effectiveEnd && sameDay(day, effectiveEnd));
-    const inRange = !!(effectiveStart && effectiveEnd && isBetween(day, effectiveStart, effectiveEnd));
+    const inRange = !!(
+      effectiveStart &&
+      effectiveEnd &&
+      isBetween(day, effectiveStart, effectiveEnd)
+    );
     const selected = isStart || isEnd;
     return { selected, inRange, isStart, isEnd, out };
   };
@@ -218,9 +246,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
       </button>
 
       {isOpen && (
-        <div className={clsx(
-          "ui-elevated absolute z-50 mt-1.5 w-72 animate-fade-up p-3",
-        )}>
+        <div className={clsx("ui-elevated absolute z-50 mt-1.5 w-72 animate-fade-up p-3")}>
           <div className="flex items-center justify-between mb-3">
             <button
               type="button"
@@ -277,10 +303,12 @@ export const DatePicker: React.FC<DatePickerProps> = ({
                           : "text-fg-muted hover:text-fg [&>span]:hover:bg-overlay/[0.06]",
                   )}
                 >
-                  <span className={clsx(
-                    "flex h-7 w-7 items-center justify-center mx-auto rounded-lg transition-colors",
-                    isToday && !selected && "ring-1 ring-inset ring-overlay/25",
-                  )}>
+                  <span
+                    className={clsx(
+                      "flex h-7 w-7 items-center justify-center mx-auto rounded-lg transition-colors",
+                      isToday && !selected && "ring-1 ring-inset ring-overlay/25",
+                    )}
+                  >
                     {day.getDate()}
                   </span>
                 </button>
@@ -293,8 +321,14 @@ export const DatePicker: React.FC<DatePickerProps> = ({
               type="button"
               onClick={() => {
                 const t = new Date();
-                if (isSingle) { onChange?.(t); setIsOpen(false); }
-                else { onChange?.([t, t]); setRangeAnchor(null); setIsOpen(false); }
+                if (isSingle) {
+                  onChange?.(t);
+                  setIsOpen(false);
+                } else {
+                  onChange?.([t, t]);
+                  setRangeAnchor(null);
+                  setIsOpen(false);
+                }
               }}
               className="w-full rounded-lg py-1.5 text-xs text-fg-muted hover:bg-overlay/[0.04] hover:text-fg transition-colors"
             >
@@ -304,9 +338,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         </div>
       )}
 
-      {error && errorMessage && (
-        <p className="mt-1 text-xs text-danger">{errorMessage}</p>
-      )}
+      {error && errorMessage && <p className="mt-1 text-xs text-danger">{errorMessage}</p>}
     </div>
   );
 };

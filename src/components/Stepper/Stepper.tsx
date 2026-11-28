@@ -33,10 +33,22 @@ export const Stepper: React.FC<StepperProps> = ({ items, activeStep, className =
           >
             {isComplete ? <Check className="h-4 w-4" /> : index + 1}
           </div>
-          <span className={clsx("ms-2.5 whitespace-nowrap text-sm", isActive ? "text-fg" : "hidden text-fg-subtle sm:inline")}>
+          <span
+            className={clsx(
+              "ms-2.5 whitespace-nowrap text-sm",
+              isActive ? "text-fg" : "hidden text-fg-subtle sm:inline",
+            )}
+          >
             {item.label}
           </span>
-          {index < items.length - 1 && <span className={clsx("mx-3 h-px min-w-4 flex-1", isComplete ? "bg-gradient-to-r from-success/50 to-success/10" : "bg-line")} />}
+          {index < items.length - 1 && (
+            <span
+              className={clsx(
+                "mx-3 h-px min-w-4 flex-1",
+                isComplete ? "bg-gradient-to-r from-success/50 to-success/10" : "bg-line",
+              )}
+            />
+          )}
         </li>
       );
     })}

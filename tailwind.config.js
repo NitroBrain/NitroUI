@@ -45,7 +45,14 @@ module.exports = {
       },
       fontFamily: {
         sans: ['"Inter"', '"Geist"', "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
-        mono: ['"JetBrains Mono"', '"Geist Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        mono: [
+          '"JetBrains Mono"',
+          '"Geist Mono"',
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace",
+        ],
       },
       boxShadow: {
         highlight: "inset 0 1px 0 0 rgb(255 255 255 / calc(0.05 * var(--nb-hl)))",

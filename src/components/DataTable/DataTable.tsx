@@ -1,8 +1,13 @@
 import React, { useState, useMemo, useCallback } from "react";
 import clsx from "clsx";
 import {
-  ChevronUp, ChevronDown, ChevronsUpDown,
-  ChevronLeft, ChevronRight, Search, X,
+  ChevronUp,
+  ChevronDown,
+  ChevronsUpDown,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  X,
 } from "lucide-react";
 
 export type DataTableColumnDef<T> = {
@@ -78,7 +83,11 @@ export function DataTable<T extends Record<string, unknown>>({
     const q = query.toLowerCase();
     const keys = searchKeys ?? (columns.map((c) => c.key) as (keyof T)[]);
     return data.filter((row) =>
-      keys.some((k) => String(row[k] ?? "").toLowerCase().includes(q)),
+      keys.some((k) =>
+        String(row[k] ?? "")
+          .toLowerCase()
+          .includes(q),
+      ),
     );
   }, [data, query, searchKeys, columns]);
 
@@ -99,19 +108,25 @@ export function DataTable<T extends Record<string, unknown>>({
   const paginated = pagination ? sorted.slice((page - 1) * pageSize, page * pageSize) : sorted;
 
   const handleSort = (key: string) => {
-    if (sortKey !== key) { setSortKey(key); setSortDir("asc"); }
-    else if (sortDir === "asc") setSortDir("desc");
-    else { setSortKey(null); setSortDir(null); }
+    if (sortKey !== key) {
+      setSortKey(key);
+      setSortDir("asc");
+    } else if (sortDir === "asc") setSortDir("desc");
+    else {
+      setSortKey(null);
+      setSortDir(null);
+    }
     setPage(1);
   };
 
-  const handleSearch = (q: string) => { setQuery(q); setPage(1); };
+  const handleSearch = (q: string) => {
+    setQuery(q);
+    setPage(1);
+  };
 
-  const rowId = (row: T): string =>
-    rowKey ? String(row[rowKey]) : JSON.stringify(row);
+  const rowId = (row: T): string => (rowKey ? String(row[rowKey]) : JSON.stringify(row));
 
-  const isSelected = (row: T) =>
-    selected.some((r) => rowId(r) === rowId(row));
+  const isSelected = (row: T) => selected.some((r) => rowId(r) === rowId(row));
 
   const toggleRow = (row: T) => {
     const next = isSelected(row)
@@ -156,9 +171,7 @@ export function DataTable<T extends Record<string, unknown>>({
             )}
           </div>
           {selectable && selected.length > 0 && (
-            <span className="ui-meta">
-              {selected.length} selected
-            </span>
+            <span className="ui-meta">{selected.length} selected</span>
           )}
         </div>
       )}
@@ -172,7 +185,11 @@ export function DataTable<T extends Record<string, unknown>>({
                   <input
                     type="checkbox"
                     checked={paginated.length > 0 && selected.length === paginated.length}
-                    ref={(el) => { if (el) el.indeterminate = selected.length > 0 && selected.length < paginated.length; }}
+                    ref={(el) => {
+                      if (el)
+                        el.indeterminate =
+                          selected.length > 0 && selected.length < paginated.length;
+                    }}
                     onChange={toggleAll}
                     className="h-3.5 w-3.5 rounded border-line-strong accent-primary"
                   />
@@ -203,7 +220,11 @@ export function DataTable<T extends Record<string, unknown>>({
             {loading ? (
               Array.from({ length: pageSize }).map((_, i) => (
                 <tr key={i} className="border-b border-line">
-                  {selectable && <td className="px-3 py-3"><div className="h-4 w-4 rounded bg-elevated-2 animate-pulse" /></td>}
+                  {selectable && (
+                    <td className="px-3 py-3">
+                      <div className="h-4 w-4 rounded bg-elevated-2 animate-pulse" />
+                    </td>
+                  )}
                   {columns.map((col) => (
                     <td key={col.key} className="px-4 py-3">
                       <div className="h-3 rounded-full bg-elevated-2 animate-pulse" />
@@ -274,17 +295,25 @@ export function DataTable<T extends Record<string, unknown>>({
             <span>Rows per page:</span>
             <select
               value={pageSize}
-              onChange={(e) => { setPageSize(Number(e.target.value)); setPage(1); }}
+              onChange={(e) => {
+                setPageSize(Number(e.target.value));
+                setPage(1);
+              }}
               className="ui-control h-7 px-2 font-mono text-xs"
             >
               {pageSizeOptions.map((s) => (
-                <option key={s} value={s}>{s}</option>
+                <option key={s} value={s}>
+                  {s}
+                </option>
               ))}
             </select>
           </div>
           <div className="flex items-center gap-1">
             <span className="ui-meta mr-1">
-              {sorted.length === 0 ? "0" : `${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, sorted.length)}`} of {sorted.length}
+              {sorted.length === 0
+                ? "0"
+                : `${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, sorted.length)}`}{" "}
+              of {sorted.length}
             </span>
             <button
               type="button"

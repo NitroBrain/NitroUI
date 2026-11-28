@@ -5,8 +5,10 @@ type TextareaSize = "sm" | "md" | "lg";
 type TextareaVariant = "default" | "filled";
 type TextareaResize = "none" | "vertical" | "horizontal" | "both";
 
-export interface TextareaProps
-  extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "size"> {
+export interface TextareaProps extends Omit<
+  React.TextareaHTMLAttributes<HTMLTextAreaElement>,
+  "size"
+> {
   label?: string;
   description?: string;
   error?: boolean;
@@ -32,10 +34,10 @@ const sizeStyles: Record<TextareaSize, string> = {
 };
 
 const resizeStyles: Record<TextareaResize, string> = {
-  none:       "resize-none",
-  vertical:   "resize-y",
+  none: "resize-none",
+  vertical: "resize-y",
   horizontal: "resize-x",
-  both:       "resize",
+  both: "resize",
 };
 
 export const Textarea: React.FC<TextareaProps> = ({
@@ -64,9 +66,7 @@ export const Textarea: React.FC<TextareaProps> = ({
           {label}
         </label>
       )}
-      {description && (
-        <p className="text-xs text-fg-subtle">{description}</p>
-      )}
+      {description && <p className="text-xs text-fg-subtle">{description}</p>}
 
       <div className="relative">
         <textarea
@@ -90,14 +90,13 @@ export const Textarea: React.FC<TextareaProps> = ({
               maxLength && charCount >= maxLength ? "text-danger" : "text-fg-subtle",
             )}
           >
-            {charCount}{maxLength ? `/${maxLength}` : ""}
+            {charCount}
+            {maxLength ? `/${maxLength}` : ""}
           </span>
         )}
       </div>
 
-      {error && errorMessage && (
-        <p className="text-xs text-danger">{errorMessage}</p>
-      )}
+      {error && errorMessage && <p className="text-xs text-danger">{errorMessage}</p>}
     </div>
   );
 };

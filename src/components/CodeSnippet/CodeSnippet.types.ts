@@ -27,4 +27,4 @@ interface CodeSnippetProps {
 
 type TokenResult = Awaited<ReturnType<typeof codeToTokens>>;
 
-export type { CodeSnippetProps, CodeLanguage, TokenResult }
+export type { CodeSnippetProps, CodeLanguage, TokenResult };

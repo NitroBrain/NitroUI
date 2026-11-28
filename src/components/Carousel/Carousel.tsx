@@ -101,7 +101,9 @@ const Carousel: React.FC<CarouselProps> = ({
   if (!items || items.length === 0) return null;
 
   return (
-    <div className={`group/carousel relative w-full max-w-3xl mx-auto ui-surface overflow-hidden ${className}`}>
+    <div
+      className={`group/carousel relative w-full max-w-3xl mx-auto ui-surface overflow-hidden ${className}`}
+    >
       <div
         className="flex"
         style={{
@@ -144,8 +146,11 @@ const Carousel: React.FC<CarouselProps> = ({
                 type="button"
                 key={resolveNodeKey(item, "dot")}
                 onClick={() => goToIndex(index)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${currentIndex === index ? "w-5 bg-primary" : "w-1.5 bg-overlay/25 hover:bg-overlay/50"
-                  }`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  currentIndex === index
+                    ? "w-5 bg-primary"
+                    : "w-1.5 bg-overlay/25 hover:bg-overlay/50"
+                }`}
                 aria-label={`Go to slide ${index + 1}`}
               />
             ))}

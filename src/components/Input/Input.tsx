@@ -70,7 +70,9 @@ const Input: React.FC<InputProps> = ({
         </label>
       )}
       <div className="relative flex items-center">
-        {isSearch && <Search className="pointer-events-none absolute left-3 h-4 w-4 text-fg-subtle" />}
+        {isSearch && (
+          <Search className="pointer-events-none absolute left-3 h-4 w-4 text-fg-subtle" />
+        )}
 
         <input
           type={resolvedInputType}

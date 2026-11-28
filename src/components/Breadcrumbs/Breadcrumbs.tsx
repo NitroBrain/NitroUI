@@ -39,7 +39,11 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, separator, clas
       );
     }
 
-    return <span className={isLast ? "text-fg" : ""} aria-current={isLast ? "page" : undefined}>{item.label}</span>;
+    return (
+      <span className={isLast ? "text-fg" : ""} aria-current={isLast ? "page" : undefined}>
+        {item.label}
+      </span>
+    );
   };
 
   return (

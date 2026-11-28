@@ -6,8 +6,10 @@ import type { Size } from "../../type/common";
 const trackOn: Record<Variant, string> = {
   primary:
     "border-primary/50 bg-primary/30 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk)))]",
-  white: "border-overlay/30 bg-overlay/[0.18] shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.35*var(--nb-sk)))]",
-  secondary: "border-overlay/20 bg-overlay/[0.1] shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.35*var(--nb-sk)))]",
+  white:
+    "border-overlay/30 bg-overlay/[0.18] shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.35*var(--nb-sk)))]",
+  secondary:
+    "border-overlay/20 bg-overlay/[0.1] shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.35*var(--nb-sk)))]",
   success:
     "border-success/40 bg-success/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk)))]",
   info: "border-info/40 bg-info/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk)))]",

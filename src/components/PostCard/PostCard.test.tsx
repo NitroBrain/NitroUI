@@ -17,13 +17,7 @@ describe("PostCard", () => {
   });
 
   it("renders the formatted view count", () => {
-    render(
-      <PostCard
-        title="Starter"
-        views={1500}
-        date="2026-08-18T10:00:00Z"
-      />,
-    );
+    render(<PostCard title="Starter" views={1500} date="2026-08-18T10:00:00Z" />);
 
     expect(screen.getByText("1.5K Views")).toBeInTheDocument();
   });
@@ -43,13 +37,7 @@ describe("PostCard", () => {
   });
 
   it("does not render the description when it is not provided", () => {
-    render(
-      <PostCard
-        title="Starter"
-        views={10}
-        date="2026-08-18T10:00:00Z"
-      />,
-    );
+    render(<PostCard title="Starter" views={10} date="2026-08-18T10:00:00Z" />);
 
     expect(screen.queryByText("A simple card")).not.toBeInTheDocument();
   });
@@ -71,13 +59,7 @@ describe("PostCard", () => {
   });
 
   it("does not render the image when imageUrl is not provided", () => {
-    render(
-      <PostCard
-        title="Starter"
-        views={10}
-        date="2026-08-18T10:00:00Z"
-      />,
-    );
+    render(<PostCard title="Starter" views={10} date="2026-08-18T10:00:00Z" />);
 
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
@@ -89,8 +71,6 @@ describe("PostCard", () => {
       </PostCard>,
     );
 
-    expect(
-      screen.getByRole("button", { name: "Read more" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Read more" })).toBeInTheDocument();
   });
 });

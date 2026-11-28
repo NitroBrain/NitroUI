@@ -105,9 +105,7 @@ export const TagInput: React.FC<TagInputProps> = ({
           {label}
         </label>
       )}
-      {description && (
-        <p className="mb-1.5 text-xs text-fg-muted">{description}</p>
-      )}
+      {description && <p className="mb-1.5 text-xs text-fg-muted">{description}</p>}
 
       <div
         onClick={() => inputRef.current?.focus()}
@@ -132,7 +130,10 @@ export const TagInput: React.FC<TagInputProps> = ({
             {!disabled && (
               <button
                 type="button"
-                onClick={(e) => { e.stopPropagation(); removeTag(tag.id); }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  removeTag(tag.id);
+                }}
                 aria-label={`Remove ${tag.label}`}
                 className="rounded p-0.5 text-fg-subtle transition-colors hover:bg-overlay/10 hover:text-fg"
               >
@@ -163,11 +164,7 @@ export const TagInput: React.FC<TagInputProps> = ({
       </div>
 
       <div className="mt-1 flex items-center justify-between">
-        {error && errorMessage ? (
-          <p className="text-xs text-danger">{errorMessage}</p>
-        ) : (
-          <span />
-        )}
+        {error && errorMessage ? <p className="text-xs text-danger">{errorMessage}</p> : <span />}
         {maxTags && (
           <span className={clsx("ui-meta", atMax ? "text-danger" : "text-fg-subtle")}>
             {tags.length}/{maxTags}

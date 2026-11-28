@@ -42,9 +42,7 @@ export const RadioGroup: React.FC<RadioGroupProps> = ({
 }) => (
   <RadioGroupContext.Provider value={{ name, value, onChange, variant, size, disabled }}>
     <fieldset className={clsx("space-y-0", className)}>
-      {label && (
-        <legend className="mb-2.5 ui-caption">{label}</legend>
-      )}
+      {label && <legend className="mb-2.5 ui-caption">{label}</legend>}
       <div
         className={clsx(
           orientation === "horizontal" ? "flex flex-wrap gap-3" : "flex flex-col gap-2",
@@ -67,11 +65,12 @@ export interface RadioProps {
   id?: string;
 }
 
-const sizeStyles: Record<RadioSize, { circle: string; dot: string; label: string; desc: string }> = {
-  sm: { circle: "h-4 w-4", dot: "h-1.5 w-1.5", label: "text-sm", desc: "text-xs" },
-  md: { circle: "h-5 w-5", dot: "h-2 w-2",   label: "text-sm", desc: "text-xs" },
-  lg: { circle: "h-6 w-6", dot: "h-2.5 w-2.5", label: "text-base", desc: "text-sm" },
-};
+const sizeStyles: Record<RadioSize, { circle: string; dot: string; label: string; desc: string }> =
+  {
+    sm: { circle: "h-4 w-4", dot: "h-1.5 w-1.5", label: "text-sm", desc: "text-xs" },
+    md: { circle: "h-5 w-5", dot: "h-2 w-2", label: "text-sm", desc: "text-xs" },
+    lg: { circle: "h-6 w-6", dot: "h-2.5 w-2.5", label: "text-base", desc: "text-sm" },
+  };
 
 const variantStyles: Record<RadioVariant, string> = {
   primary: "bg-primary text-primary-fg",
@@ -84,9 +83,9 @@ const variantStyles: Record<RadioVariant, string> = {
 const focusRingStyles: Record<RadioVariant, string> = {
   primary: "focus-within:ring-overlay/20",
   success: "focus-within:ring-success/20",
-  info:    "focus-within:ring-info/20",
+  info: "focus-within:ring-info/20",
   warning: "focus-within:ring-warning/20",
-  danger:  "focus-within:ring-danger/20",
+  danger: "focus-within:ring-danger/20",
 };
 
 export const Radio: React.FC<RadioProps> = ({
@@ -144,11 +143,7 @@ export const Radio: React.FC<RadioProps> = ({
           onChange={handleChange}
           className="sr-only"
         />
-        {isChecked && (
-          <span
-            className={clsx("rounded-full bg-canvas", sizeStyles[size].dot)}
-          />
-        )}
+        {isChecked && <span className={clsx("rounded-full bg-canvas", sizeStyles[size].dot)} />}
       </span>
 
       {(label || description) && (

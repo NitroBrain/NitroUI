@@ -122,7 +122,9 @@ const Navbar: React.FC<NavbarProps> = ({
   const resolvedSearchQuery = searchValue ?? internalSearchQuery;
   const searchRef = useRef<HTMLInputElement>(null);
   const indicator = useSlidingIndicator<HTMLAnchorElement>(activeItemId);
-  const shortcutKey = searchShortcut ? searchShortcut[searchShortcut.length - 1]?.toLowerCase() : "";
+  const shortcutKey = searchShortcut
+    ? searchShortcut[searchShortcut.length - 1]?.toLowerCase()
+    : "";
 
   const handleSearchChange = (value: string) => {
     onSearchChange?.(value);
@@ -237,7 +239,9 @@ const Navbar: React.FC<NavbarProps> = ({
                     className={clsx(
                       "relative inline-flex items-center gap-2 border border-transparent text-[13px] transition-colors duration-300 ui-focus",
                       floating ? "h-11 rounded-xl px-4" : "h-8 rounded-lg px-3",
-                      active ? "text-fg" : "text-fg-subtle hover:bg-overlay/[0.04] hover:text-fg-soft",
+                      active
+                        ? "text-fg"
+                        : "text-fg-subtle hover:bg-overlay/[0.04] hover:text-fg-soft",
                       itemClassName,
                     )}
                   >
@@ -326,7 +330,9 @@ const Navbar: React.FC<NavbarProps> = ({
           {(userMenu || endSlot) && (
             <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-3">
               {userMenu}
-              {endSlot && <div className="flex flex-wrap items-center gap-2 sm:hidden">{endSlot}</div>}
+              {endSlot && (
+                <div className="flex flex-wrap items-center gap-2 sm:hidden">{endSlot}</div>
+              )}
             </div>
           )}
         </div>

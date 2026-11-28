@@ -22,7 +22,9 @@
   "files": [
     "dist"
   ],
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "keywords": [
     "react",
     "ui",

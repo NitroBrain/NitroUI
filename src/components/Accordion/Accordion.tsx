@@ -23,16 +23,11 @@ const Accordion: React.FC<AccordionProps> = ({
   };
 
   return (
-    <div
-      className={`ui-surface w-full divide-y divide-line overflow-hidden ${className}`}
-    >
+    <div className={`ui-surface w-full divide-y divide-line overflow-hidden ${className}`}>
       {items.map((item) => {
         const isOpen = openIds.includes(item.id);
         return (
-          <div
-            key={item.id}
-            className="relative group/item transition-colors duration-200"
-          >
+          <div key={item.id} className="relative group/item transition-colors duration-200">
             <div
               className={`absolute left-0 top-4 h-5 w-[2px] rounded-r-full z-10 pointer-events-none transition-all duration-300 ${
                 isOpen ? `${config.accentBg} ${config.iconColor}` : "bg-transparent"
@@ -64,7 +59,12 @@ const Accordion: React.FC<AccordionProps> = ({
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
               </svg>
             </button>
 

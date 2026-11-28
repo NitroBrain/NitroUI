@@ -25,15 +25,13 @@ export const Banner: React.FC<BannerProps> = ({
   action,
   className = "",
 }) => (
-  <section
-    className={clsx(
-      "ui-surface w-full rounded-xl px-4 py-3.5",
-      className,
-    )}
-  >
+  <section className={clsx("ui-surface w-full rounded-xl px-4 py-3.5", className)}>
     <div className="flex items-center justify-between gap-4">
       <div className="flex items-start gap-3">
-        <span className={clsx("flex h-5 shrink-0 items-center", variantStyles[variant])} aria-hidden="true">
+        <span
+          className={clsx("flex h-5 shrink-0 items-center", variantStyles[variant])}
+          aria-hidden="true"
+        >
           <span className="ui-dot" />
         </span>
         <div>

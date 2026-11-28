@@ -98,7 +98,9 @@ export const Combobox: React.FC<ComboboxProps> = ({
 
   useEffect(() => {
     if (!isOpen) return;
-    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
   }, [isOpen, close]);
@@ -189,9 +191,7 @@ export const Combobox: React.FC<ComboboxProps> = ({
               Object.entries(groups).map(([group, items]) => (
                 <div key={group}>
                   {group !== "__ungrouped__" && (
-                    <div className="px-2.5 pb-1 pt-2 ui-caption">
-                      {group}
-                    </div>
+                    <div className="px-2.5 pb-1 pt-2 ui-caption">{group}</div>
                   )}
                   {items.map((opt) => (
                     <button
@@ -227,9 +227,7 @@ export const Combobox: React.FC<ComboboxProps> = ({
         </div>
       )}
 
-      {error && errorMessage && (
-        <p className="mt-1 text-xs text-danger">{errorMessage}</p>
-      )}
+      {error && errorMessage && <p className="mt-1 text-xs text-danger">{errorMessage}</p>}
     </div>
   );
 };
