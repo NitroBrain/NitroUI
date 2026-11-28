@@ -366,7 +366,6 @@ export default function App() {
         <Navbar
           sticky
           surface="glass"
-          className="mx-auto max-w-[1400px]"
           logo={
             <span className="inline-flex items-center gap-2 text-sm font-medium tracking-tight text-fg">
               <Sparkles className="h-4 w-4" />
