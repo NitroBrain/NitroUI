@@ -22,7 +22,7 @@ const Footer: React.FC<FooterProps> = ({
           className={clsx(
             "grid gap-10",
             sections.length
-              ? "lg:grid-cols-[minmax(220px,1.4fr)_repeat(auto-fit,minmax(140px,1fr))]"
+              ? "sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-[minmax(240px,1.6fr)]"
               : "",
             align === "center" ? "text-center" : "text-left"
           )}
@@ -30,7 +30,7 @@ const Footer: React.FC<FooterProps> = ({
           {(brand || description || socials.length > 0) && (
             <div className="w-full">
               {brand && (
-                <div className="text-base font-semibold tracking-tight">
+                <div className="text-base font-medium tracking-tight">
                   {brand}
                 </div>
               )}
@@ -61,12 +61,12 @@ const Footer: React.FC<FooterProps> = ({
                       }
                       className="
                         inline-flex h-8 w-8 items-center justify-center
-                        rounded-full
-                        text-muted-foreground
+                        rounded-lg
+                        border border-line bg-inset
+                        text-fg-subtle shadow-highlight
                         transition-colors
-                        hover:bg-muted
-                        hover:text-foreground
-                        border
+                        hover:border-line-strong
+                        hover:text-fg
                       "
                     >
                       {social.icon ?? social.label}
@@ -79,7 +79,7 @@ const Footer: React.FC<FooterProps> = ({
 
           {sections.map((section) => (
             <nav key={section.title} aria-label={section.title}>
-              <h2 className="text-sm font-medium tracking-tight">
+              <h2 className="ui-caption">
                 {section.title}
               </h2>
 
@@ -113,7 +113,7 @@ const Footer: React.FC<FooterProps> = ({
               mt-10 flex flex-col gap-4
               border-t border-border
               pt-6
-              text-sm text-muted-foreground
+              font-mono text-xs text-fg-subtle
               md:flex-row md:items-center md:justify-between
             "
           >
