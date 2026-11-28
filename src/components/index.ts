@@ -37,6 +37,5 @@ export { StatusDot } from "./StatusDot";
 export { ThemeToggle } from "./ThemeToggle";
 export { InfoCard } from "./InfoCard";
 export { CodeSnippet } from "./CodeSnippet";
-
-export { default as PostCard } from "./PostCard/PostCard";
-export { default as Footer } from "./Footer/Footer";
+export { PostCard } from "./PostCard";
+export { Footer } from "./Footer";
