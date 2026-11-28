@@ -18,10 +18,11 @@ export const Pagination: React.FC<PaginationProps> = ({
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
   return (
-    <nav aria-label="Pagination" className={clsx("inline-flex items-center gap-1", className)}>
+    <nav aria-label="Pagination" className={clsx("inline-flex items-center gap-1 rounded-xl border border-line bg-inset p-1", className)}>
       <Button
         type="button"
         size="sm"
+        variant="text"
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
         disabled={currentPage === 1}
       >
@@ -34,10 +35,10 @@ export const Pagination: React.FC<PaginationProps> = ({
           type="button"
           onClick={() => onPageChange(page)}
           className={clsx(
-            "rounded-full h-9 min-w-9 px-2 text-sm font-medium flex items-center justify-center ui-interactive ui-hover-lift ui-press",
+            "flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 font-mono text-xs tabular-nums ui-interactive ui-press ui-focus",
             page === currentPage
-              ? "bg-slate-900 text-white shadow-xs"
-              : "border border-slate-200 text-slate-700 hover:bg-slate-50",
+              ? "ui-active"
+              : "border-transparent text-fg-subtle hover:bg-white/[0.04] hover:text-fg",
           )}
         >
           {page}
@@ -47,6 +48,7 @@ export const Pagination: React.FC<PaginationProps> = ({
       <Button
         type="button"
         size="sm"
+        variant="text"
         onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
         disabled={currentPage === totalPages}
       >

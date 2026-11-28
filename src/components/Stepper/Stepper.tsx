@@ -25,18 +25,18 @@ export const Stepper: React.FC<StepperProps> = ({ items, activeStep, className =
         >
           <div
             className={clsx(
-              "flex h-8 w-8 items-center justify-center rounded-full border text-xs font-semibold",
-              isComplete && "border-slate-900 bg-slate-900 text-white",
-              isActive && "border-slate-900 text-slate-900",
-              !isComplete && !isActive && "border-slate-300 text-slate-500",
+              "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-xs tabular-nums ui-interactive",
+              isComplete && "border-success/30 bg-success/[0.12] text-success",
+              isActive && "ui-active shadow-[0_0_20px_-6px_rgb(255_255_255/0.4)]",
+              !isComplete && !isActive && "border-line bg-inset text-fg-subtle",
             )}
           >
             {isComplete ? <Check className="h-4 w-4" /> : index + 1}
           </div>
-          <span className={clsx("ms-2 text-sm", isActive ? "text-slate-900" : "text-slate-600")}>
+          <span className={clsx("ms-2.5 whitespace-nowrap text-sm", isActive ? "text-fg" : "text-fg-subtle")}>
             {item.label}
           </span>
-          {index < items.length - 1 && <span className="mx-3 h-px flex-1 bg-slate-200" />}
+          {index < items.length - 1 && <span className={clsx("mx-3 h-px flex-1", isComplete ? "bg-gradient-to-r from-success/50 to-success/10" : "bg-line")} />}
         </li>
       );
     })}
