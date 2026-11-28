@@ -59,6 +59,7 @@ export {
 export { ToastProvider, useToast } from "./Toast";
 export { Popover } from "./Popover";
 export { Combobox } from "./Combobox";
+export { DataTable } from "./DataTable";
 export { DatePicker } from "./DatePicker";
 export { TagInput } from "./TagInput";
 export { Slider } from "./Slider";
