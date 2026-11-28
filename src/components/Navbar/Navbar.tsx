@@ -56,7 +56,7 @@ const accentStyles: Record<Variant, string> = {
 
 const dockSurfaceStyles: Record<NonNullable<NavbarProps["surface"]>, string> = {
   glass:
-    "border border-overlay/[0.08] bg-elevated/70 backdrop-blur-xl backdrop-saturate-150 shadow-float",
+    "border border-overlay/[0.08] bg-elevated/90 backdrop-blur-xl backdrop-saturate-150 shadow-float",
   solid: "ui-elevated",
   muted: "border border-line bg-inset shadow-highlight",
 };
@@ -170,13 +170,13 @@ const Navbar: React.FC<NavbarProps> = ({
     </label>
   );
 
-  return (
+  const bar = (
     <nav
       className={clsx(
         "w-full",
         floating ? dockSurfaceStyles[surface] : barSurfaceStyles[surface],
         roundedStyles[rounded ?? (floating ? "2xl" : "none")],
-        sticky && (floating ? "sticky top-3 z-40" : "sticky top-0 z-40"),
+        sticky && !floating && "sticky top-0 z-40",
         className,
       )}
     >
@@ -333,6 +333,16 @@ const Navbar: React.FC<NavbarProps> = ({
       )}
     </nav>
   );
+
+  if (sticky && floating) {
+    return (
+      <div className="pointer-events-none sticky top-0 z-40 px-4 pt-3 lg:px-6 [&>nav]:pointer-events-auto">
+        {bar}
+      </div>
+    );
+  }
+
+  return bar;
 };
 
 export default Navbar;
