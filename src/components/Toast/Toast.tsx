@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useCallback, createContext, useContext } from "react";
 import clsx from "clsx";
 import { createPortal } from "react-dom";
-import { CheckCircle2, XCircle, AlertTriangle, Info, X } from "lucide-react";
+import { X } from "lucide-react";
 
 export type ToastVariant = "success" | "error" | "warning" | "info" | "default";
 export type ToastPosition =
@@ -128,15 +128,12 @@ const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, position, onDis
   );
 };
 
-const variantConfig: Record<
-  ToastVariant,
-  { icon: React.ReactNode; accent: string }
-> = {
-  success: { icon: <CheckCircle2 className="h-4 w-4" />, accent: "text-success" },
-  error: { icon: <XCircle className="h-4 w-4" />, accent: "text-danger" },
-  warning: { icon: <AlertTriangle className="h-4 w-4" />, accent: "text-warning" },
-  info: { icon: <Info className="h-4 w-4" />, accent: "text-info" },
-  default: { icon: null, accent: "text-fg-soft" },
+const variantConfig: Record<ToastVariant, { accent: string }> = {
+  success: { accent: "text-success" },
+  error: { accent: "text-danger" },
+  warning: { accent: "text-warning" },
+  info: { accent: "text-info" },
+  default: { accent: "text-fg-subtle" },
 };
 
 interface ToastCardProps {
@@ -152,25 +149,18 @@ const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss }) => {
       role="status"
       aria-live="polite"
       className={clsx(
-        "group pointer-events-auto relative flex w-[360px] max-w-[calc(100vw-2rem)] items-start gap-3 overflow-hidden",
+        "group pointer-events-auto relative flex w-[360px] max-w-[calc(100vw-2rem)] items-start gap-3",
         "ui-elevated rounded-xl px-4 py-3.5 backdrop-blur-xl",
         "animate-fade-up",
       )}
     >
-      <span
-        aria-hidden="true"
-        className={clsx(
-          "pointer-events-none absolute inset-y-3 left-0 w-[2px] rounded-r-full bg-current shadow-[0_0_12px_currentColor]",
-          cfg.accent,
-        )}
-      />
-      {cfg.icon && (
-        <span className={clsx("mt-0.5 shrink-0 drop-shadow-[0_0_6px_currentColor]", cfg.accent)}>{cfg.icon}</span>
-      )}
+      <span aria-hidden="true" className={clsx("flex h-5 shrink-0 items-center", cfg.accent)}>
+        <span className="ui-dot" />
+      </span>
 
       <div className="flex-1 min-w-0">
         {toast.title && (
-          <p className="text-sm font-medium leading-tight text-fg">
+          <p className="text-sm font-medium leading-5 text-fg">
             {toast.title}
           </p>
         )}
@@ -184,8 +174,7 @@ const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss }) => {
             type="button"
             onClick={toast.action.onClick}
             className={clsx(
-              "mt-2.5 inline-flex h-7 items-center rounded-lg border border-line-strong bg-white/[0.04] px-2.5 text-xs font-medium hover:bg-white/[0.08]",
-              cfg.accent,
+              "mt-2.5 inline-flex h-7 items-center rounded-lg border border-line-strong bg-white/[0.04] px-2.5 text-xs font-medium text-fg-soft hover:bg-white/[0.08] hover:text-fg",
             )}
           >
             {toast.action.label}
