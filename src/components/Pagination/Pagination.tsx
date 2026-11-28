@@ -38,7 +38,7 @@ export const Pagination: React.FC<PaginationProps> = ({
             "flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 font-mono text-xs tabular-nums ui-interactive ui-press ui-focus",
             page === currentPage
               ? "ui-active"
-              : "border-transparent text-fg-subtle hover:bg-white/[0.04] hover:text-fg",
+              : "border-transparent text-fg-subtle hover:bg-overlay/[0.04] hover:text-fg",
           )}
         >
           {page}

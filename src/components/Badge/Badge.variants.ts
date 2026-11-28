@@ -3,21 +3,21 @@ import type { BadgeVariant } from "./Badge.types";
 
 export const variantStyles: Record<BadgeVariant, string> = {
   neutral:
-    "text-fg-soft border-white/[0.08] bg-white/[0.04] shadow-[inset_0_1px_0_rgb(255_255_255/0.05)]",
+    "text-fg-soft border-overlay/[0.08] bg-overlay/[0.04] shadow-[inset_0_1px_0_rgb(255_255_255/calc(0.05*var(--nb-hl)))]",
   primary:
-    "text-canvas border-white/70 bg-gradient-to-b from-white to-fg-soft shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_12px_-4px_rgb(255_255_255/0.4)]",
+    "text-primary-fg border-primary-hi/60 bg-primary bg-gradient-to-b from-primary-hi to-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_0_12px_-4px_rgb(var(--nb-primary)/calc(0.5*var(--nb-glow)))]",
   success:
-    "text-fg-soft border-success/20 bg-success/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]",
+    "text-fg-soft border-success/20 bg-success/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/calc(0.04*var(--nb-hl)))]",
   warning:
-    "text-fg-soft border-warning/20 bg-warning/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]",
+    "text-fg-soft border-warning/20 bg-warning/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/calc(0.04*var(--nb-hl)))]",
   danger:
-    "text-fg-soft border-danger/20 bg-danger/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]",
-  info: "text-fg-soft border-info/20 bg-info/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]",
+    "text-fg-soft border-danger/20 bg-danger/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/calc(0.04*var(--nb-hl)))]",
+  info: "text-fg-soft border-info/20 bg-info/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/calc(0.04*var(--nb-hl)))]",
 };
 
 export const dotStyles: Record<BadgeVariant, string> = {
   neutral: "text-fg-subtle",
-  primary: "text-canvas",
+  primary: "text-primary-fg",
   success: "text-success",
   warning: "text-warning",
   danger: "text-danger",

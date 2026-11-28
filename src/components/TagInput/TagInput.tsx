@@ -117,7 +117,7 @@ export const TagInput: React.FC<TagInputProps> = ({
           error
             ? "border-danger/40 ring-4 ring-danger/10"
             : focused
-              ? "border-line-strong bg-elevated ring-4 ring-white/[0.04]"
+              ? "border-line-strong bg-elevated ring-4 ring-overlay/[0.04]"
               : "border-line hover:border-line-strong",
           "bg-inset",
           disabled && "opacity-50 cursor-not-allowed",
@@ -134,7 +134,7 @@ export const TagInput: React.FC<TagInputProps> = ({
                 type="button"
                 onClick={(e) => { e.stopPropagation(); removeTag(tag.id); }}
                 aria-label={`Remove ${tag.label}`}
-                className="rounded p-0.5 text-fg-subtle transition-colors hover:bg-white/10 hover:text-fg"
+                className="rounded p-0.5 text-fg-subtle transition-colors hover:bg-overlay/10 hover:text-fg"
               >
                 <X className="h-3 w-3" />
               </button>

@@ -35,17 +35,23 @@ module.exports = {
         card: { DEFAULT: token("surface"), foreground: token("fg") },
         border: token("line"),
         muted: { DEFAULT: token("inset"), foreground: token("fg-muted") },
-        primary: { DEFAULT: token("fg"), foreground: token("canvas") },
+        primary: {
+          DEFAULT: token("primary"),
+          hi: token("primary-hi"),
+          fg: token("primary-fg"),
+          foreground: token("primary-fg"),
+        },
+        overlay: token("overlay"),
       },
       fontFamily: {
         sans: ['"Inter"', '"Geist"', "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
         mono: ['"JetBrains Mono"', '"Geist Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       boxShadow: {
-        highlight: "inset 0 1px 0 0 rgb(255 255 255 / 0.05)",
-        "highlight-strong": "inset 0 1px 0 0 rgb(255 255 255 / 0.1)",
+        highlight: "inset 0 1px 0 0 rgb(255 255 255 / calc(0.05 * var(--nb-hl)))",
+        "highlight-strong": "inset 0 1px 0 0 rgb(255 255 255 / calc(0.1 * var(--nb-hl)))",
         float:
-          "inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.4), 0 24px 48px -16px rgb(0 0 0 / 0.7)",
+          "inset 0 1px 0 0 rgb(255 255 255 / calc(0.06 * var(--nb-hl))), 0 0 0 1px rgb(0 0 0 / calc(var(--nb-shadow) * 0.5)), 0 24px 48px -16px rgb(0 0 0 / var(--nb-shadow))",
         glow: "0 0 12px 0 currentColor",
       },
       transitionTimingFunction: {

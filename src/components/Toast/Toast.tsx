@@ -174,7 +174,7 @@ const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss }) => {
             type="button"
             onClick={toast.action.onClick}
             className={clsx(
-              "mt-2.5 inline-flex h-7 items-center rounded-lg border border-line-strong bg-white/[0.04] px-2.5 text-xs font-medium text-fg-soft hover:bg-white/[0.08] hover:text-fg",
+              "mt-2.5 inline-flex h-7 items-center rounded-lg border border-line-strong bg-overlay/[0.04] px-2.5 text-xs font-medium text-fg-soft hover:bg-overlay/[0.08] hover:text-fg",
             )}
           >
             {toast.action.label}
@@ -186,7 +186,7 @@ const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss }) => {
         type="button"
         onClick={() => onDismiss(toast.id)}
         aria-label="Dismiss"
-        className="-mr-1 shrink-0 rounded-md p-1 text-fg-subtle opacity-60 transition hover:bg-white/[0.06] hover:text-fg group-hover:opacity-100"
+        className="-mr-1 shrink-0 rounded-md p-1 text-fg-subtle opacity-60 transition hover:bg-overlay/[0.06] hover:text-fg group-hover:opacity-100"
       >
         <X className="h-3.5 w-3.5" />
       </button>

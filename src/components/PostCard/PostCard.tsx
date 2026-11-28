@@ -42,13 +42,13 @@ const PostCard: React.FC<CardProps> = ({
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-overlay/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
 
       {imageUrl && (
         <div
           className={clsx(
-            "relative overflow-hidden rounded-xl bg-inset ring-1 ring-inset ring-white/[0.06]",
+            "relative overflow-hidden rounded-xl bg-inset ring-1 ring-inset ring-overlay/[0.06]",
             imageStyles[orientation],
           )}
         >
@@ -60,7 +60,7 @@ const PostCard: React.FC<CardProps> = ({
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-t from-black/40 via-transparent to-transparent shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)]"
+            className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-t from-black/40 via-transparent to-transparent shadow-[inset_0_0_0_1px_rgb(255_255_255/calc(0.06*var(--nb-hl)))]"
           />
         </div>
       )}
@@ -97,7 +97,7 @@ const PostCard: React.FC<CardProps> = ({
               <span
                 key={value}
                 className={clsx(
-                  "inline-flex h-5 items-center rounded-md border border-line bg-white/[0.03] px-1.5 font-mono text-fg-muted",
+                  "inline-flex h-5 items-center rounded-md border border-line bg-overlay/[0.03] px-1.5 font-mono text-fg-muted",
                   meta,
                 )}
               >

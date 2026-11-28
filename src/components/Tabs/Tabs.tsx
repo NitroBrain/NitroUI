@@ -22,7 +22,7 @@ const variants: Record<Variant, { icon: React.ElementType }> = {
 };
 
 const accentText: Record<Variant, string> = {
-  primary: "text-fg",
+  primary: "text-primary",
   white: "text-fg",
   secondary: "text-fg-soft",
   success: "text-success",
@@ -68,7 +68,7 @@ const Tabs: React.FC<TabsProps> = ({
               className={`flex items-center gap-2.5 whitespace-nowrap rounded-xl border px-3 py-2 text-sm tracking-tight ui-interactive ui-focus ${
                 activeTabId === item.id
                   ? "ui-active"
-                  : "border-transparent text-fg-muted hover:bg-white/[0.03] hover:text-fg-soft"
+                  : "border-transparent text-fg-muted hover:bg-overlay/[0.03] hover:text-fg-soft"
               }`}
               onClick={() => handleTabClick(item.id)}
               aria-selected={activeTabId === item.id}

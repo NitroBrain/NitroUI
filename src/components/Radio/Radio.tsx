@@ -74,7 +74,7 @@ const sizeStyles: Record<RadioSize, { circle: string; dot: string; label: string
 };
 
 const variantStyles: Record<RadioVariant, string> = {
-  primary: "bg-fg text-canvas shadow-[0_0_14px_-2px_rgb(255_255_255/0.45)]",
+  primary: "bg-primary text-primary-fg shadow-[0_0_14px_-2px_rgb(var(--nb-primary)/calc(0.5*var(--nb-glow)))]",
   success: "bg-success text-canvas shadow-[0_0_14px_-2px_rgb(var(--nb-success)/0.6)]",
   info: "bg-info text-canvas shadow-[0_0_14px_-2px_rgb(var(--nb-info)/0.6)]",
   warning: "bg-warning text-canvas shadow-[0_0_14px_-2px_rgb(var(--nb-warning)/0.6)]",
@@ -82,7 +82,7 @@ const variantStyles: Record<RadioVariant, string> = {
 };
 
 const focusRingStyles: Record<RadioVariant, string> = {
-  primary: "focus-within:ring-white/20",
+  primary: "focus-within:ring-overlay/20",
   success: "focus-within:ring-success/20",
   info:    "focus-within:ring-info/20",
   warning: "focus-within:ring-warning/20",
@@ -129,7 +129,7 @@ export const Radio: React.FC<RadioProps> = ({
           sizeStyles[size].circle,
           isChecked
             ? [variantStyles[variant], "border-transparent"]
-            : "border-line-strong bg-inset shadow-[inset_0_1px_2px_rgb(0_0_0/0.5)] group-hover:border-fg-faint",
+            : "border-line-strong bg-inset shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.5*var(--nb-sk)))] group-hover:border-fg-faint",
           focusRingStyles[variant],
           disabled && "pointer-events-none",
         )}

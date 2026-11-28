@@ -23,7 +23,7 @@ export interface SliderProps {
 }
 
 const trackColors: Record<SliderVariant, string> = {
-  default: "bg-fg text-fg",
+  default: "bg-primary text-primary",
   success: "bg-success text-success",
   info:    "bg-info text-info",
   warning: "bg-warning text-warning",
@@ -112,7 +112,7 @@ export const Slider: React.FC<SliderProps> = ({
           </div>
         )}
         <div className="relative flex items-center">
-          <div className={clsx("absolute w-full bg-white/[0.06] rounded-full shadow-[inset_0_1px_1px_rgb(0_0_0/0.5)]", trackSizes[size])}>
+          <div className={clsx("absolute w-full bg-overlay/[0.06] rounded-full shadow-[inset_0_1px_1px_rgb(0_0_0/calc(0.5*var(--nb-sk)))]", trackSizes[size])}>
             <div
               className={clsx("absolute rounded-full shadow-[0_0_12px_-1px_currentColor]", trackColors[variant], trackSizes[size])}
               style={{ left: `${loPercent}%`, width: `${hiPercent - loPercent}%` }}
@@ -165,7 +165,7 @@ export const Slider: React.FC<SliderProps> = ({
       )}
 
       <div className="relative flex items-center">
-        <div className={clsx("absolute w-full bg-white/[0.06] rounded-full shadow-[inset_0_1px_1px_rgb(0_0_0/0.5)]", trackSizes[size])}>
+        <div className={clsx("absolute w-full bg-overlay/[0.06] rounded-full shadow-[inset_0_1px_1px_rgb(0_0_0/calc(0.5*var(--nb-sk)))]", trackSizes[size])}>
           <div
             className={clsx("absolute left-0 rounded-full shadow-[0_0_12px_-1px_currentColor] transition-all", trackColors[variant], trackSizes[size])}
             style={{ width: `${percent}%` }}

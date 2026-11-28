@@ -65,7 +65,7 @@ const Modal: React.FC<ModalProps> = ({
             </h3>
             <button
               onClick={onClose}
-              className="flex h-7 w-7 items-center justify-center rounded-lg text-fg-subtle hover:bg-white/[0.06] hover:text-fg ui-interactive ui-press ui-focus"
+              className="flex h-7 w-7 items-center justify-center rounded-lg text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg ui-interactive ui-press ui-focus"
               aria-label="Close modal"
             >
               <X className="h-4 w-4" />

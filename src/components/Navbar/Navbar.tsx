@@ -43,7 +43,7 @@ interface NavbarProps {
 }
 
 const accentStyles: Record<Variant, string> = {
-  primary: "text-fg",
+  primary: "text-primary",
   white: "text-fg",
   secondary: "text-fg-soft",
   success: "text-success",
@@ -56,14 +56,14 @@ const accentStyles: Record<Variant, string> = {
 
 const dockSurfaceStyles: Record<NonNullable<NavbarProps["surface"]>, string> = {
   glass:
-    "border border-white/[0.08] bg-elevated/70 backdrop-blur-xl backdrop-saturate-150 shadow-float",
+    "border border-overlay/[0.08] bg-elevated/70 backdrop-blur-xl backdrop-saturate-150 shadow-float",
   solid: "ui-elevated",
   muted: "border border-line bg-inset shadow-highlight",
 };
 
 const barSurfaceStyles: Record<NonNullable<NavbarProps["surface"]>, string> = {
   glass:
-    "border border-white/[0.06] bg-surface/60 shadow-highlight backdrop-blur-xl backdrop-saturate-150",
+    "border border-overlay/[0.06] bg-surface/60 shadow-highlight backdrop-blur-xl backdrop-saturate-150",
   solid: "ui-surface",
   muted: "border border-line bg-inset",
 };
@@ -147,7 +147,7 @@ const Navbar: React.FC<NavbarProps> = ({
     <label
       className={clsx(
         "group/search relative flex items-center gap-2 rounded-xl border border-line bg-inset pl-3 pr-1.5 shadow-highlight",
-        "ui-interactive focus-within:border-line-strong focus-within:bg-elevated focus-within:ring-4 focus-within:ring-white/[0.04]",
+        "ui-interactive focus-within:border-line-strong focus-within:bg-elevated focus-within:ring-4 focus-within:ring-overlay/[0.04]",
         mobile ? "h-10 w-full" : clsx("w-[220px] lg:w-[260px]", floating ? "h-11" : "h-9"),
       )}
     >
@@ -237,7 +237,7 @@ const Navbar: React.FC<NavbarProps> = ({
                     className={clsx(
                       "relative inline-flex items-center gap-2 border border-transparent text-[13px] transition-colors duration-300 ui-focus",
                       floating ? "h-11 rounded-xl px-4" : "h-8 rounded-lg px-3",
-                      active ? "text-fg" : "text-fg-subtle hover:bg-white/[0.04] hover:text-fg-soft",
+                      active ? "text-fg" : "text-fg-subtle hover:bg-overlay/[0.04] hover:text-fg-soft",
                       itemClassName,
                     )}
                   >
@@ -304,7 +304,7 @@ const Navbar: React.FC<NavbarProps> = ({
                   "flex h-10 items-center gap-3 rounded-xl border px-3 text-sm ui-interactive",
                   active
                     ? clsx("ui-active", activeItemClassName)
-                    : "border-transparent text-fg-soft hover:bg-white/[0.03] hover:text-fg",
+                    : "border-transparent text-fg-soft hover:bg-overlay/[0.03] hover:text-fg",
                   mobileItemClassName,
                 )}
               >

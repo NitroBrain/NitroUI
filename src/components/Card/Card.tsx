@@ -20,7 +20,7 @@ interface CardProps {
 
 const variantStyles: Record<Variant, string> = {
   default: "ui-surface",
-  glass: "border-white/[0.08] bg-white/[0.03] shadow-highlight-strong backdrop-blur-xl",
+  glass: "border-overlay/[0.08] bg-overlay/[0.03] shadow-highlight-strong backdrop-blur-xl",
   gradient:
     "border-line bg-surface bg-[radial-gradient(90%_120%_at_100%_0%,rgb(var(--nb-help)/0.16),transparent_55%),radial-gradient(80%_100%_at_0%_100%,rgb(var(--nb-info)/0.12),transparent_60%)] shadow-highlight",
   minimal: "border-transparent bg-transparent",
@@ -69,7 +69,7 @@ const Card: React.FC<CardProps> = ({
         aria-hidden="true"
         className="
           pointer-events-none absolute inset-x-8 top-0 h-px
-          bg-gradient-to-r from-transparent via-white/40 to-transparent
+          bg-gradient-to-r from-transparent via-overlay/40 to-transparent
           opacity-0 transition-opacity duration-300
           group-hover:opacity-100
         "
@@ -86,7 +86,7 @@ const Card: React.FC<CardProps> = ({
           <img
             src={imageUrl}
             alt=""
-            className="h-full w-full rounded-xl object-cover ring-1 ring-white/[0.06]"
+            className="h-full w-full rounded-xl object-cover ring-1 ring-overlay/[0.06]"
           />
         </div>
       )}

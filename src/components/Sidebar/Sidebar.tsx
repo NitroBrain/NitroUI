@@ -128,7 +128,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     if (typeof badgeProp === "number" || typeof badgeProp === "string") {
       if (inCollapsed) {
         return (
-          <span className="absolute -top-1 -right-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-fg px-1 font-mono text-[8px] font-medium leading-none text-canvas ring-2 ring-surface pointer-events-none">
+          <span className="absolute -top-1 -right-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-primary px-1 font-mono text-[8px] font-medium leading-none text-primary-fg ring-2 ring-surface pointer-events-none">
             {typeof badgeProp === "number" && badgeProp > 99 ? "99+" : badgeProp}
           </span>
         );
@@ -235,7 +235,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         >
           {resolvedLogo ?? (
             <div className="flex items-center gap-2.5 shrink-0">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-b from-white to-fg-muted text-canvas font-semibold text-sm shadow-[0_0_16px_-4px_rgb(255_255_255/0.5)]">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-b from-primary-hi to-primary text-primary-fg font-semibold text-sm shadow-[0_0_16px_-4px_rgb(var(--nb-primary)/calc(0.5*var(--nb-glow)))]">
                 N
               </div>
               <span
@@ -257,7 +257,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close sidebar"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-subtle hover:bg-white/[0.06] hover:text-fg transition-colors"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
@@ -269,7 +269,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               onClick={toggleCollapse}
               aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
               title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-              className="group/toggle inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-subtle hover:bg-white/[0.06] hover:text-fg transition-all duration-200"
+              className="group/toggle inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg transition-all duration-200"
             >
               <ChevronLeft
                 className={clsx(
@@ -333,7 +333,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                         item.disabled && "opacity-40 cursor-not-allowed",
                         itemActive
                           ? clsx(theme.activeItem, activeItemClassName)
-                          : "border-transparent text-fg-soft/90 hover:bg-white/[0.03] hover:text-fg",
+                          : "border-transparent text-fg-soft/90 hover:bg-overlay/[0.03] hover:text-fg",
                         itemClassName,
                       )}
                     >
@@ -385,7 +385,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                                     child.disabled && "opacity-40 cursor-not-allowed",
                                     childActive
                                       ? clsx(theme.activeChild, childActiveItemClassName)
-                                      : "text-fg-muted hover:bg-white/[0.03] hover:text-fg",
+                                      : "text-fg-muted hover:bg-overlay/[0.03] hover:text-fg",
                                     childItemClassName,
                                   )}
                                 >
@@ -430,7 +430,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                                       "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs transition-colors text-left",
                                       childActive
                                         ? clsx(theme.activeChild, childActiveItemClassName)
-                                        : "text-fg-muted hover:bg-white/[0.04] hover:text-fg",
+                                        : "text-fg-muted hover:bg-overlay/[0.04] hover:text-fg",
                                     )}
                                   >
                                     {child.icon && (
@@ -468,7 +468,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             onClick={toggleCollapse}
             aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             className={clsx(
-              "flex h-9 items-center rounded-lg text-xs text-fg-subtle hover:bg-white/[0.04] hover:text-fg transition-colors overflow-hidden",
+              "flex h-9 items-center rounded-lg text-xs text-fg-subtle hover:bg-overlay/[0.04] hover:text-fg transition-colors overflow-hidden",
               isCollapsed ? "mx-auto w-9 justify-center" : "w-full gap-2.5 px-2.5",
             )}
           >

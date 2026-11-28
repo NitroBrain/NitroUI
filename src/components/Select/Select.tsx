@@ -10,7 +10,7 @@ type SelectOption = {
 };
 
 const accentText: Record<Variant, string> = {
-  primary: "text-fg",
+  primary: "text-primary",
   white: "text-fg",
   secondary: "text-fg-soft",
   success: "text-success",
@@ -71,7 +71,7 @@ const Select: React.FC<SelectProps> = ({
         aria-expanded={isOpen}
         className={clsx(
           "ui-control flex h-10 w-full items-center justify-between gap-2 px-3 text-left text-sm ui-interactive",
-          isOpen && "border-line-strong bg-elevated ring-4 ring-white/[0.04]",
+          isOpen && "border-line-strong bg-elevated ring-4 ring-overlay/[0.04]",
         )}
         onClick={() => setIsOpen((prev) => !prev)}
       >
@@ -98,7 +98,7 @@ const Select: React.FC<SelectProps> = ({
                 aria-selected={selected}
                 className={clsx(
                   "flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm ui-interactive",
-                  selected ? "bg-white/[0.06] text-fg" : "text-fg-muted hover:bg-white/[0.04] hover:text-fg",
+                  selected ? "bg-overlay/[0.06] text-fg" : "text-fg-muted hover:bg-overlay/[0.04] hover:text-fg",
                 )}
                 onClick={() => handleOptionClick(option.id)}
               >

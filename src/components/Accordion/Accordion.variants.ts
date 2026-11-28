@@ -9,22 +9,22 @@ export interface VariantConfig {
 
 export const variants: Record<Variant, VariantConfig> = {
   primary: {
-    accentBg: "bg-fg",
-    iconColor: "text-fg",
+    accentBg: "bg-primary",
+    iconColor: "text-primary",
     textColor: "text-fg",
-    hoverBg: "hover:bg-white/[0.02]",
+    hoverBg: "hover:bg-overlay/[0.02]",
   },
   white: {
     accentBg: "bg-line-strong",
     iconColor: "text-fg-muted",
     textColor: "text-fg",
-    hoverBg: "hover:bg-white/[0.02]",
+    hoverBg: "hover:bg-overlay/[0.02]",
   },
   secondary: {
     accentBg: "bg-fg",
     iconColor: "text-fg-muted",
     textColor: "text-fg",
-    hoverBg: "hover:bg-white/[0.02]",
+    hoverBg: "hover:bg-overlay/[0.02]",
   },
   success: {
     accentBg: "bg-success",
@@ -60,6 +60,6 @@ export const variants: Record<Variant, VariantConfig> = {
     accentBg: "bg-fg-subtle",
     iconColor: "text-fg-muted",
     textColor: "text-fg",
-    hoverBg: "hover:bg-white/[0.02]",
+    hoverBg: "hover:bg-overlay/[0.02]",
   },
 };

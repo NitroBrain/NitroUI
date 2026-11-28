@@ -47,10 +47,10 @@ describe("Kbd", () => {
     expect(screen.getByText("A")).toHaveClass("from-elevated-2");
 
     rerender(<Kbd variant="subtle">A</Kbd>);
-    expect(screen.getByText("A")).toHaveClass("bg-white/[0.06]");
+    expect(screen.getByText("A")).toHaveClass("bg-overlay/[0.06]");
 
     rerender(<Kbd variant="solid">A</Kbd>);
-    expect(screen.getByText("A")).toHaveClass("bg-fg");
+    expect(screen.getByText("A")).toHaveClass("bg-primary");
 
     rerender(<Kbd variant="ghost">A</Kbd>);
     expect(screen.getByText("A")).toHaveClass("bg-transparent");
@@ -111,8 +111,8 @@ describe("Kbd", () => {
     const second = screen.getByText("2");
 
     expect(first).toHaveClass("text-base");
-    expect(first).toHaveClass("bg-fg");
+    expect(first).toHaveClass("bg-primary");
     expect(second).toHaveClass("text-base");
-    expect(second).toHaveClass("bg-fg");
+    expect(second).toHaveClass("bg-primary");
   });
 });

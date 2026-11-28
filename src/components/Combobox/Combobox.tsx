@@ -124,7 +124,7 @@ export const Combobox: React.FC<ComboboxProps> = ({
           error
             ? "border-danger/40 ring-4 ring-danger/10"
             : isOpen
-              ? "border-line-strong bg-elevated ring-4 ring-white/[0.04]"
+              ? "border-line-strong bg-elevated ring-4 ring-overlay/[0.04]"
               : "border-line hover:border-line-strong",
           "bg-inset text-fg",
           disabled && "opacity-50 cursor-not-allowed",
@@ -204,8 +204,8 @@ export const Combobox: React.FC<ComboboxProps> = ({
                       className={clsx(
                         "w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm text-left transition-colors",
                         opt.value === value
-                          ? "bg-white/[0.06] text-fg"
-                          : "text-fg-muted hover:bg-white/[0.04] hover:text-fg",
+                          ? "bg-overlay/[0.06] text-fg"
+                          : "text-fg-muted hover:bg-overlay/[0.04] hover:text-fg",
                         opt.disabled && "opacity-40 cursor-not-allowed",
                       )}
                     >

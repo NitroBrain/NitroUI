@@ -100,7 +100,7 @@ const Input: React.FC<InputProps> = ({
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-3 rounded-md p-0.5 text-fg-subtle hover:bg-white/10 hover:text-fg ui-press"
+            className="absolute right-3 rounded-md p-0.5 text-fg-subtle hover:bg-overlay/10 hover:text-fg ui-press"
           >
             <X className="h-4 w-4" />
           </button>

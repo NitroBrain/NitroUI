@@ -34,7 +34,7 @@ export interface BottomNavbarProps {
 }
 
 const accentStyles: Record<Variant, string> = {
-  primary: "text-fg",
+  primary: "text-primary",
   white: "text-fg",
   secondary: "text-fg-soft",
   success: "text-success",
@@ -47,7 +47,7 @@ const accentStyles: Record<Variant, string> = {
 
 const surfaceStyles: Record<NonNullable<BottomNavbarProps["surface"]>, string> = {
   glass:
-    "border-white/[0.08] bg-elevated/70 backdrop-blur-xl backdrop-saturate-150 shadow-float",
+    "border-overlay/[0.08] bg-elevated/70 backdrop-blur-xl backdrop-saturate-150 shadow-float",
   solid: "ui-elevated",
   muted: "border-line bg-inset shadow-highlight",
 };
@@ -166,7 +166,7 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
               className={clsx(
                 "group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl border border-transparent px-2 transition-colors duration-300 ui-press ui-focus disabled:cursor-not-allowed disabled:opacity-40",
                 showLabels ? "h-14" : "h-11",
-                active ? "text-fg" : "text-fg-subtle hover:bg-white/[0.04] hover:text-fg-soft",
+                active ? "text-fg" : "text-fg-subtle hover:bg-overlay/[0.04] hover:text-fg-soft",
                 itemClassName,
               )}
             >
@@ -180,7 +180,7 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
               >
                 {item.icon}
                 {typeof item.badge === "number" && item.badge > 0 && (
-                  <span className="absolute -right-2.5 -top-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-fg px-1 font-mono text-[8px] font-medium leading-none text-canvas ring-2 ring-elevated">
+                  <span className="absolute -right-2.5 -top-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-primary px-1 font-mono text-[8px] font-medium leading-none text-primary-fg ring-2 ring-elevated">
                     {item.badge > 99 ? "99+" : item.badge}
                   </span>
                 )}

@@ -27,7 +27,7 @@ export const Stepper: React.FC<StepperProps> = ({ items, activeStep, className =
             className={clsx(
               "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-xs tabular-nums ui-interactive",
               isComplete && "border-success/30 bg-success/[0.12] text-success",
-              isActive && "ui-active shadow-[0_0_20px_-6px_rgb(255_255_255/0.4)]",
+              isActive && "ui-active text-primary shadow-[0_0_20px_-6px_rgb(var(--nb-primary)/calc(0.45*var(--nb-glow)))]",
               !isComplete && !isActive && "border-line bg-inset text-fg-subtle",
             )}
           >

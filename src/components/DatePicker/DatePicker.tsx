@@ -191,7 +191,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
           error
             ? "border-danger/40 ring-4 ring-danger/10"
             : isOpen
-              ? "border-line-strong bg-elevated ring-4 ring-white/[0.04]"
+              ? "border-line-strong bg-elevated ring-4 ring-overlay/[0.04]"
               : "border-line hover:border-line-strong",
           "bg-inset text-left",
           disabled && "opacity-50 cursor-not-allowed",
@@ -225,7 +225,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
             <button
               type="button"
               onClick={prevMonth}
-              className="rounded-lg p-1.5 text-fg-subtle hover:bg-white/[0.06] hover:text-fg transition-colors"
+              className="rounded-lg p-1.5 text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg transition-colors"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -235,7 +235,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
             <button
               type="button"
               onClick={nextMonth}
-              className="rounded-lg p-1.5 text-fg-subtle hover:bg-white/[0.06] hover:text-fg transition-colors"
+              className="rounded-lg p-1.5 text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg transition-colors"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -265,21 +265,21 @@ export const DatePicker: React.FC<DatePickerProps> = ({
                   onMouseLeave={() => setHoverDate(null)}
                   className={clsx(
                     "relative h-8 w-full font-mono text-xs tabular-nums transition-colors focus:outline-none",
-                    inRange && !selected && "bg-white/[0.06]",
+                    inRange && !selected && "bg-overlay/[0.06]",
                     isStart && !isEnd && "rounded-l-full",
                     isEnd && !isStart && "rounded-r-full",
                     selected
-                      ? "rounded-lg z-10 text-canvas [&>span]:bg-fg [&>span]:shadow-[0_0_14px_-2px_rgb(255_255_255/0.5)]"
+                      ? "rounded-lg z-10 text-primary-fg [&>span]:bg-primary [&>span]:shadow-[0_0_14px_-2px_rgb(var(--nb-primary)/calc(0.5*var(--nb-glow)))]"
                       : isToday && !inRange
                         ? "text-fg"
                         : out
                           ? "text-fg-faint cursor-not-allowed"
-                          : "text-fg-muted hover:text-fg [&>span]:hover:bg-white/[0.06]",
+                          : "text-fg-muted hover:text-fg [&>span]:hover:bg-overlay/[0.06]",
                   )}
                 >
                   <span className={clsx(
                     "flex h-7 w-7 items-center justify-center mx-auto rounded-lg transition-colors",
-                    isToday && !selected && "ring-1 ring-inset ring-white/25",
+                    isToday && !selected && "ring-1 ring-inset ring-overlay/25",
                   )}>
                     {day.getDate()}
                   </span>
@@ -296,7 +296,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
                 if (isSingle) { onChange?.(t); setIsOpen(false); }
                 else { onChange?.([t, t]); setRangeAnchor(null); setIsOpen(false); }
               }}
-              className="w-full rounded-lg py-1.5 text-xs text-fg-muted hover:bg-white/[0.04] hover:text-fg transition-colors"
+              className="w-full rounded-lg py-1.5 text-xs text-fg-muted hover:bg-overlay/[0.04] hover:text-fg transition-colors"
             >
               Today
             </button>

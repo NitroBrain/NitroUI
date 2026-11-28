@@ -5,24 +5,23 @@ import type { Size } from "../../type/common";
 
 const trackOn: Record<Variant, string> = {
   primary:
-    "border-white/30 bg-white/[0.18] shadow-[inset_0_1px_2px_rgb(0_0_0/0.35),0_0_18px_-6px_rgb(255_255_255/0.55)]",
-  white:
-    "border-white/30 bg-white/[0.18] shadow-[inset_0_1px_2px_rgb(0_0_0/0.35),0_0_18px_-6px_rgb(255_255_255/0.55)]",
-  secondary: "border-white/20 bg-white/[0.1] shadow-[inset_0_1px_2px_rgb(0_0_0/0.35)]",
+    "border-primary/50 bg-primary/30 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk))),0_0_18px_-6px_rgb(var(--nb-primary)/calc(0.7*var(--nb-glow)))]",
+  white: "border-overlay/30 bg-overlay/[0.18] shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.35*var(--nb-sk)))]",
+  secondary: "border-overlay/20 bg-overlay/[0.1] shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.35*var(--nb-sk)))]",
   success:
-    "border-success/40 bg-success/25 shadow-[inset_0_1px_2px_rgb(0_0_0/0.3),0_0_18px_-6px_rgb(var(--nb-success)/0.7)]",
-  info: "border-info/40 bg-info/25 shadow-[inset_0_1px_2px_rgb(0_0_0/0.3),0_0_18px_-6px_rgb(var(--nb-info)/0.7)]",
+    "border-success/40 bg-success/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk))),0_0_18px_-6px_rgb(var(--nb-success)/0.7)]",
+  info: "border-info/40 bg-info/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk))),0_0_18px_-6px_rgb(var(--nb-info)/0.7)]",
   warning:
-    "border-warning/40 bg-warning/25 shadow-[inset_0_1px_2px_rgb(0_0_0/0.3),0_0_18px_-6px_rgb(var(--nb-warning)/0.7)]",
-  help: "border-help/40 bg-help/25 shadow-[inset_0_1px_2px_rgb(0_0_0/0.3),0_0_18px_-6px_rgb(var(--nb-help)/0.7)]",
+    "border-warning/40 bg-warning/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk))),0_0_18px_-6px_rgb(var(--nb-warning)/0.7)]",
+  help: "border-help/40 bg-help/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk))),0_0_18px_-6px_rgb(var(--nb-help)/0.7)]",
   danger:
-    "border-danger/40 bg-danger/25 shadow-[inset_0_1px_2px_rgb(0_0_0/0.3),0_0_18px_-6px_rgb(var(--nb-danger)/0.7)]",
-  text: "border-white/20 bg-white/[0.1] shadow-[inset_0_1px_2px_rgb(0_0_0/0.35)]",
+    "border-danger/40 bg-danger/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk))),0_0_18px_-6px_rgb(var(--nb-danger)/0.7)]",
+  text: "border-overlay/20 bg-overlay/[0.1] shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.35*var(--nb-sk)))]",
 };
 
 const knobOn: Record<Variant, string> = {
-  primary: "bg-white",
-  white: "bg-white",
+  primary: "bg-primary-hi",
+  white: "bg-fg",
   secondary: "bg-fg-soft",
   success: "bg-success",
   info: "bg-info",
@@ -102,7 +101,7 @@ const Switch: React.FC<SwitchProps> = ({
           "transition-[background-color,border-color,box-shadow] duration-300 ease-out ui-focus",
           checked
             ? trackOn[variant]
-            : "border-line bg-inset shadow-[inset_0_1px_2px_rgb(0_0_0/0.5)] hover:border-line-strong",
+            : "border-line bg-inset shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.5*var(--nb-sk)))] hover:border-line-strong",
           disabled ? "cursor-not-allowed" : "cursor-pointer",
           className,
         )}
@@ -122,9 +121,9 @@ const Switch: React.FC<SwitchProps> = ({
             checked
               ? clsx(
                   knobOn[variant],
-                  "shadow-[0_1px_3px_rgb(0_0_0/0.45),inset_0_1px_0_rgb(255_255_255/0.6),inset_0_-1px_0_rgb(0_0_0/0.12)]",
+                  "shadow-[0_1px_3px_rgb(0_0_0/calc(0.45*var(--nb-sk))),inset_0_1px_0_rgb(255_255_255/0.6),inset_0_-1px_0_rgb(0_0_0/calc(0.12*var(--nb-sk)))]",
                 )
-              : "bg-fg-subtle shadow-[0_1px_2px_rgb(0_0_0/0.5),inset_0_1px_0_rgb(255_255_255/0.25)] group-hover:bg-fg-muted",
+              : "bg-fg-subtle shadow-[0_1px_2px_rgb(0_0_0/calc(0.5*var(--nb-sk))),inset_0_1px_0_rgb(255_255_255/0.25)] group-hover:bg-fg-muted",
           )}
         />
       </button>

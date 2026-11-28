@@ -174,7 +174,7 @@ export function DataTable<T extends Record<string, unknown>>({
                     checked={paginated.length > 0 && selected.length === paginated.length}
                     ref={(el) => { if (el) el.indeterminate = selected.length > 0 && selected.length < paginated.length; }}
                     onChange={toggleAll}
-                    className="h-3.5 w-3.5 rounded border-line-strong accent-white"
+                    className="h-3.5 w-3.5 rounded border-line-strong accent-primary"
                   />
                 </th>
               )}
@@ -229,11 +229,11 @@ export function DataTable<T extends Record<string, unknown>>({
                     "border-b border-line last:border-b-0 transition-colors",
                     selectable && "cursor-pointer",
                     isSelected(row)
-                      ? "bg-white/[0.04] shadow-[inset_2px_0_0_rgb(var(--nb-fg))]"
+                      ? "bg-overlay/[0.04] shadow-[inset_2px_0_0_rgb(var(--nb-primary))]"
                       : striped && i % 2 === 1
-                        ? "bg-white/[0.015]"
+                        ? "bg-overlay/[0.015]"
                         : "",
-                    !isSelected(row) && "hover:bg-white/[0.025]",
+                    !isSelected(row) && "hover:bg-overlay/[0.025]",
                   )}
                 >
                   {selectable && (
@@ -242,7 +242,7 @@ export function DataTable<T extends Record<string, unknown>>({
                         type="checkbox"
                         checked={isSelected(row)}
                         onChange={() => toggleRow(row)}
-                        className="h-3.5 w-3.5 rounded border-line-strong accent-white"
+                        className="h-3.5 w-3.5 rounded border-line-strong accent-primary"
                       />
                     </td>
                   )}

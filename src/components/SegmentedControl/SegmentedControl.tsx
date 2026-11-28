@@ -19,7 +19,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
   onChange,
   className = "",
 }) => (
-  <div className={clsx("inline-flex gap-0.5 rounded-xl border border-line bg-inset p-1 shadow-[inset_0_1px_2px_rgb(0_0_0/0.4)]", className)} role="tablist">
+  <div className={clsx("inline-flex gap-0.5 rounded-xl border border-line bg-inset p-1 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.4*var(--nb-sk)))]", className)} role="tablist">
     {items.map((item) => {
       const active = item.id === value;
       return (
