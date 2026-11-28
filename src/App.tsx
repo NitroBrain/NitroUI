@@ -1114,6 +1114,7 @@ export default function App() {
                 icon: <Twitter className="h-4 w-4" />,
               },
             ]}
+            status={{ label: "All systems normal" }}
             copyright="© 2026 NitroUI. All rights reserved."
             bottomLinks={[
               { label: "Terms", href: "/terms" },
