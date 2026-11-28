@@ -1,8 +1,72 @@
 /** @type {import('tailwindcss').Config} */
+const token = (name) => `rgb(var(--nb-${name}) / <alpha-value>)`;
+
 module.exports = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        canvas: token("canvas"),
+        surface: token("surface"),
+        inset: token("inset"),
+        elevated: {
+          DEFAULT: token("elevated"),
+          2: token("elevated-2"),
+        },
+        line: {
+          DEFAULT: token("line"),
+          strong: token("line-strong"),
+        },
+        fg: {
+          DEFAULT: token("fg"),
+          soft: token("fg-soft"),
+          muted: token("fg-muted"),
+          subtle: token("fg-subtle"),
+          faint: token("fg-faint"),
+        },
+        success: token("success"),
+        info: token("info"),
+        warning: token("warning"),
+        help: token("help"),
+        danger: token("danger"),
+        pink: token("pink"),
+        // Back-compat aliases (shadcn-style names used by older components)
+        background: token("canvas"),
+        foreground: token("fg"),
+        card: { DEFAULT: token("surface"), foreground: token("fg") },
+        border: token("line"),
+        muted: { DEFAULT: token("inset"), foreground: token("fg-muted") },
+        primary: { DEFAULT: token("fg"), foreground: token("canvas") },
+      },
+      fontFamily: {
+        sans: ['"Inter"', '"Geist"', "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
+        mono: ['"JetBrains Mono"', '"Geist Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
+      boxShadow: {
+        highlight: "inset 0 1px 0 0 rgb(255 255 255 / 0.05)",
+        "highlight-strong": "inset 0 1px 0 0 rgb(255 255 255 / 0.1)",
+        float:
+          "inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.4), 0 24px 48px -16px rgb(0 0 0 / 0.7)",
+        glow: "0 0 12px 0 currentColor",
+      },
+      transitionTimingFunction: {
+        glide: "cubic-bezier(0.65, 0, 0.35, 1)",
+      },
+      keyframes: {
+        "nb-fade-up": {
+          from: { opacity: "0", transform: "translateY(6px) scale(0.98)" },
+          to: { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+        "nb-shimmer": {
+          from: { backgroundPosition: "200% 0" },
+          to: { backgroundPosition: "-200% 0" },
+        },
+      },
+      animation: {
+        "fade-up": "nb-fade-up 180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        shimmer: "nb-shimmer 2.2s linear infinite",
+      },
+    },
   },
   plugins: [],
 };
