@@ -54,6 +54,7 @@ import {
   DatePicker,
   TagInput,
   Slider,
+  ThemeToggle,
 } from "./components";
 import {
   ArrowRight,
@@ -285,7 +286,7 @@ export default function App() {
 
   return (
     <ToastProvider>
-    <div className="min-h-screen bg-canvas bg-[radial-gradient(60%_40%_at_20%_0%,rgb(var(--nb-help)/0.08),transparent),radial-gradient(50%_35%_at_85%_0%,rgb(var(--nb-info)/0.07),transparent)] text-fg">
+    <div className="min-h-screen bg-canvas bg-[radial-gradient(60%_40%_at_20%_0%,rgb(var(--nb-help)/calc(0.08*var(--nb-glow))),transparent),radial-gradient(50%_35%_at_85%_0%,rgb(var(--nb-info)/calc(0.07*var(--nb-glow))),transparent)] text-fg">
       <Navbar
         sticky
         surface="glass"
@@ -311,6 +312,7 @@ export default function App() {
         }
         endSlot={
           <div className="flex items-center gap-2">
+            <ThemeToggle size="md" />
             <Button size="sm" appearance="outlined" variant="primary">
               View docs
             </Button>
@@ -324,7 +326,7 @@ export default function App() {
           : "lg:grid-cols-[272px_minmax(0,1fr)]"
           } lg:px-6`}
       >
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+        <aside className="lg:sticky lg:top-[84px] lg:h-[calc(100vh-100px)] lg:self-start">
           <Sidebar
             sections={sidebarSections}
             sticky
@@ -334,7 +336,7 @@ export default function App() {
             onItemSelect={setSelectedSidebarItem}
             logo={
               <div className="flex items-center gap-2.5 whitespace-nowrap">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-b from-white to-fg-muted text-canvas shadow-[0_0_16px_-4px_rgb(255_255_255/0.5)]">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-b from-primary-hi to-primary text-primary-fg shadow-[0_0_16px_-4px_rgb(var(--nb-primary)/calc(0.5*var(--nb-glow)))]">
                   <Rocket className="h-4 w-4" />
                 </div>
                 <span className="text-[17px] font-medium tracking-tight text-fg">Ember</span>
@@ -351,7 +353,7 @@ export default function App() {
           >
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-center">
               <div className="space-y-5">
-                <div className="ui-caption inline-flex items-center gap-2 rounded-full border border-line-strong bg-white/[0.03] px-3 py-1 text-fg-muted">
+                <div className="ui-caption inline-flex items-center gap-2 rounded-full border border-line-strong bg-overlay/[0.03] px-3 py-1 text-fg-muted">
                   <Zap className="h-3.5 w-3.5" />
                   Complete component showcase
                 </div>
@@ -1196,7 +1198,7 @@ const carouselSlides = [
         Carousels are useful when the content is visual or sequential.
       </p>
     </div>
-    <div className="rounded-xl border border-white/10 bg-white/5 p-5 backdrop-blur">
+    <div className="rounded-xl border border-overlay/10 bg-overlay/5 p-5 backdrop-blur">
       <StatusDot variant="online" label="Live slide" />
       <ProgressBar value={68} variant="success" className="mt-4" />
     </div>
