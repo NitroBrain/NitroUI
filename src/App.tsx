@@ -321,7 +321,7 @@ export default function App() {
         />
 
         <main
-          className={`mx-auto grid grid-cols-[minmax(0,1fr)] px-4 py-6 pb-28 gap-6 transition-[grid-template-columns] duration-300 ${
+          className={`mx-auto grid grid-cols-[minmax(0,1fr)] px-4 py-6 pb-28 gap-6 transition-[grid-template-columns] duration-[350ms] ease-smooth ${
             sidebarCollapsed
               ? "lg:grid-cols-[68px_minmax(0,1fr)]"
               : "lg:grid-cols-[272px_minmax(0,1fr)]"

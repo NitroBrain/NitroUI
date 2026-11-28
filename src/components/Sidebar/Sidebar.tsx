@@ -207,7 +207,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   return (
     <aside
       className={clsx(
-        "relative flex flex-col transition-[width] duration-300 ease-in-out select-none overflow-hidden",
+        "relative flex flex-col transition-[width,min-width] duration-[350ms] ease-smooth select-none overflow-hidden",
         "h-full max-h-screen text-fg",
         surfaceStyles[surface],
         sticky && "sticky top-0 z-30",
@@ -221,20 +221,19 @@ const Sidebar: React.FC<SidebarProps> = ({
     >
       <div
         className={clsx(
-          "flex h-16 w-full items-center shrink-0 gap-2 overflow-hidden transition-[padding] duration-300",
-          isCollapsed ? "justify-center px-0" : "justify-between px-4",
+          "flex h-16 w-full items-center shrink-0 overflow-hidden px-[17px]",
           headerClassName,
         )}
       >
         <div
           className={clsx(
-            "flex items-center gap-2.5 overflow-hidden min-w-0",
-            isCollapsed ? "w-7 flex-none" : "flex-1",
+            "flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden transition-[opacity,max-width] duration-[350ms] ease-smooth",
             isCollapsed &&
               collapsible &&
               showCollapseButton &&
-              collapseButtonPosition === "header" &&
-              "hidden",
+              collapseButtonPosition === "header"
+              ? "pointer-events-none max-w-0 opacity-0"
+              : "max-w-full",
           )}
         >
           {resolvedLogo ?? (
@@ -244,7 +243,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               </div>
               <span
                 className={clsx(
-                  "font-medium text-[17px] tracking-tight text-fg whitespace-nowrap overflow-hidden transition-[opacity,max-width] duration-300",
+                  "font-medium text-[17px] tracking-tight text-fg whitespace-nowrap overflow-hidden transition-[opacity,max-width] duration-[350ms] ease-smooth",
                   isCollapsed ? "opacity-0 max-w-0" : "opacity-100 max-w-xs",
                 )}
               >
@@ -277,7 +276,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             >
               <ChevronLeft
                 className={clsx(
-                  "h-4 w-4 transition-transform duration-300 ease-out",
+                  "h-4 w-4 transition-transform duration-[350ms] ease-smooth",
                   isCollapsed ? "rotate-180" : "rotate-0",
                 )}
               />
@@ -335,10 +334,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                       onClick={() => handleItemClick(item, hasChildren)}
                       aria-expanded={hasChildren ? !isCollapsed && isSubOpen : undefined}
                       className={clsx(
-                        "group relative flex h-10 items-center rounded-xl border text-[14px] transition-colors duration-200 text-left overflow-hidden ui-focus",
-                        isCollapsed
-                          ? "mx-auto w-10 justify-center gap-0 px-0"
-                          : "w-full gap-3 px-2.5",
+                        "group relative flex h-10 w-full items-center rounded-xl border pl-[11px] pr-2.5 text-[14px] transition-colors duration-200 text-left overflow-hidden ui-focus",
                         item.disabled && "opacity-40 cursor-not-allowed",
                         itemActive
                           ? clsx(theme.activeItem, activeItemClassName)
@@ -348,37 +344,46 @@ const Sidebar: React.FC<SidebarProps> = ({
                     >
                       <div className="relative shrink-0 flex items-center justify-center h-5 w-5">
                         {renderIcon(item.icon, Boolean(itemActive))}
-                        {isCollapsed && renderBadge(item.badge, true)}
+                        <span
+                          aria-hidden={!isCollapsed}
+                          className={clsx("transition-opacity duration-[350ms] ease-smooth", isCollapsed ? "opacity-100" : "opacity-0")}
+                        >
+                          {renderBadge(item.badge, true)}
+                        </span>
                       </div>
 
                       <span
                         className={clsx(
-                          "truncate tracking-tight whitespace-nowrap overflow-hidden transition-[opacity,max-width] duration-300",
-                          isCollapsed
-                            ? "w-0 flex-none opacity-0 max-w-0"
-                            : "flex-1 opacity-100 max-w-full",
+                          "ml-3 flex-1 truncate tracking-tight whitespace-nowrap transition-opacity duration-[350ms] ease-smooth",
+                          isCollapsed ? "opacity-0" : "opacity-100",
                         )}
                       >
                         {item.label}
                       </span>
 
-                      {!isCollapsed && renderBadge(item.badge, false)}
-
-                      {!isCollapsed && hasChildren && (
-                        <ChevronDown
-                          className={clsx(
-                            "h-3.5 w-3.5 shrink-0 text-fg-faint transition-transform duration-200",
-                            isSubOpen && "rotate-180",
-                          )}
-                        />
-                      )}
+                      <span
+                        className={clsx(
+                          "ml-2 flex shrink-0 items-center gap-2 transition-opacity duration-[350ms] ease-smooth",
+                          isCollapsed ? "opacity-0" : "opacity-100",
+                        )}
+                      >
+                        {renderBadge(item.badge, false)}
+                        {hasChildren && (
+                          <ChevronDown
+                            className={clsx(
+                              "h-3.5 w-3.5 shrink-0 text-fg-faint transition-transform duration-200",
+                              isSubOpen && "rotate-180",
+                            )}
+                          />
+                        )}
+                      </span>
                     </button>
 
-                    {hasChildren && !isCollapsed && (
+                    {hasChildren && (
                       <div
                         className={clsx(
-                          "w-full grid transition-[grid-template-rows] duration-200 ease-out",
-                          isSubOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                          "w-full grid transition-[grid-template-rows,opacity] duration-[350ms] ease-smooth",
+                          isSubOpen && !isCollapsed ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
                         )}
                       >
                         <div className="overflow-hidden">
@@ -478,8 +483,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       {collapsible && showCollapseButton && collapseButtonPosition === "bottom" && (
         <div
           className={clsx(
-            "border-t border-line w-full overflow-hidden py-3",
-            isCollapsed ? "px-0" : "px-3",
+            "border-t border-line w-full overflow-hidden px-3 py-3",
           )}
         >
           <button
@@ -487,17 +491,16 @@ const Sidebar: React.FC<SidebarProps> = ({
             onClick={toggleCollapse}
             aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             className={clsx(
-              "flex h-9 items-center rounded-lg text-xs text-fg-subtle hover:bg-overlay/[0.04] hover:text-fg transition-colors overflow-hidden",
-              isCollapsed ? "mx-auto w-9 justify-center" : "w-full gap-2.5 px-2.5",
+              "flex h-9 w-full items-center rounded-lg px-[14px] text-xs text-fg-subtle hover:bg-overlay/[0.04] hover:text-fg transition-colors overflow-hidden",
             )}
           >
             <ChevronLeft
-              className={clsx("h-4 w-4 shrink-0 transition-transform", isCollapsed && "rotate-180")}
+              className={clsx("h-4 w-4 shrink-0 transition-transform duration-[350ms] ease-smooth", isCollapsed && "rotate-180")}
             />
             <span
               className={clsx(
-                "whitespace-nowrap overflow-hidden transition-[opacity,max-width] duration-300",
-                isCollapsed ? "opacity-0 max-w-0" : "opacity-100 max-w-xs",
+                "ml-2.5 whitespace-nowrap transition-opacity duration-[350ms] ease-smooth",
+                isCollapsed ? "opacity-0" : "opacity-100",
               )}
             >
               Collapse Sidebar
@@ -508,16 +511,14 @@ const Sidebar: React.FC<SidebarProps> = ({
 
       <div
         className={clsx(
-          "border-t border-line py-3 shrink-0 bg-transparent overflow-hidden w-full",
-          isCollapsed ? "px-0" : "px-3",
+          "border-t border-line px-[17px] py-3 shrink-0 bg-transparent overflow-hidden w-full",
           footerClassName,
         )}
       >
         {resolvedFooter ?? (
           <div
             className={clsx(
-              "flex items-center gap-2 w-full overflow-hidden",
-              isCollapsed && "justify-center",
+              "flex items-center gap-2 w-full",
             )}
           >
             {activeSocials.map((social, idx) => (
@@ -530,16 +531,22 @@ const Sidebar: React.FC<SidebarProps> = ({
                 rel="noopener noreferrer"
                 className={clsx(
                   "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-inset text-fg-subtle shadow-highlight hover:border-line-strong hover:text-fg transition-colors",
-                  isCollapsed && idx > 0 ? "hidden" : "inline-flex",
+                  "transition-opacity duration-[350ms] ease-smooth",
+                  isCollapsed && idx > 0 ? "pointer-events-none opacity-0" : "opacity-100",
                 )}
               >
                 {renderIcon(social.icon, false)}
               </a>
             ))}
 
-            {!isCollapsed && (
-              <span className="ml-auto ui-caption whitespace-nowrap overflow-hidden">NitroUI</span>
-            )}
+            <span
+              className={clsx(
+                "ml-auto ui-caption whitespace-nowrap transition-opacity duration-[350ms] ease-smooth",
+                isCollapsed ? "opacity-0" : "opacity-100",
+              )}
+            >
+              NitroUI
+            </span>
           </div>
         )}
         {footerSlot}

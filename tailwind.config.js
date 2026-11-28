@@ -62,6 +62,7 @@ module.exports = {
       },
       transitionTimingFunction: {
         glide: "cubic-bezier(0.65, 0, 0.35, 1)",
+        smooth: "cubic-bezier(0.32, 0.72, 0, 1)",
       },
       keyframes: {
         "nb-fade-up": {
