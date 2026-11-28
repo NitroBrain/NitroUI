@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import clsx from "clsx";
 import { type Variant } from "../theme";
+import { useSlidingIndicator } from "../../utils/useSlidingIndicator";
 
 export interface BottomNavbarItem {
   id: string;
@@ -20,6 +21,8 @@ export interface BottomNavbarProps {
   variant?: Variant;
   surface?: "glass" | "solid" | "muted";
   fixed?: boolean;
+  /** Render as a floating dock (default) instead of a full-width bar */
+  floating?: boolean;
   safeAreaInset?: boolean;
   showLabels?: boolean;
   className?: string;
@@ -31,35 +34,24 @@ export interface BottomNavbarProps {
   ariaLabel?: string;
 }
 
-const activeStyles: Record<Variant, string> = {
-  primary: "text-slate-900",
-  white: "text-slate-900",
-  secondary: "text-slate-800",
-  success: "text-emerald-700",
-  info: "text-sky-700",
-  warning: "text-amber-700",
-  help: "text-violet-700",
-  danger: "text-rose-700",
-  text: "text-slate-900",
-};
-
-const indicatorStyles: Record<Variant, string> = {
-  primary: "bg-slate-900",
-  white: "bg-slate-700",
-  secondary: "bg-slate-700",
-  success: "bg-emerald-600",
-  info: "bg-sky-600",
-  warning: "bg-amber-500",
-  help: "bg-violet-600",
-  danger: "bg-rose-600",
-  text: "bg-slate-700",
+/** Active icon colour and glow indicator colour. */
+const accentStyles: Record<Variant, string> = {
+  primary: "text-fg",
+  white: "text-fg",
+  secondary: "text-fg-soft",
+  success: "text-success",
+  info: "text-info",
+  warning: "text-warning",
+  help: "text-help",
+  danger: "text-danger",
+  text: "text-fg",
 };
 
 const surfaceStyles: Record<NonNullable<BottomNavbarProps["surface"]>, string> = {
   glass:
-    "border-t border-slate-200/70 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75",
-  solid: "border-t border-slate-200/70 bg-white",
-  muted: "border-t border-slate-200/60 bg-slate-50/95",
+    "border-white/[0.08] bg-elevated/70 backdrop-blur-xl backdrop-saturate-150 shadow-float",
+  solid: "ui-elevated",
+  muted: "border-line bg-inset shadow-highlight",
 };
 
 export const BottomNavbar: React.FC<BottomNavbarProps> = ({
@@ -71,6 +63,7 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
   variant = "primary",
   surface = "glass",
   fixed = true,
+  floating = true,
   safeAreaInset = true,
   showLabels = true,
   className = "",
@@ -84,6 +77,7 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
   const [internalValue, setInternalValue] = useState<string>(defaultValue ?? items[0]?.id ?? "");
 
   const activeItemId = value ?? internalValue;
+  const indicator = useSlidingIndicator<HTMLButtonElement>(activeItemId);
 
   const handleItemClick = (item: BottomNavbarItem) => {
     if (item.disabled) return;
@@ -106,52 +100,90 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
     <nav
       aria-label={ariaLabel}
       className={clsx(
-        "w-full z-40",
-        fixed && "fixed bottom-0 left-0 right-0",
-        safeAreaInset && "pb-[max(env(safe-area-inset-bottom),0px)]",
-        surfaceStyles[surface],
+        "z-40",
+        floating
+          ? clsx(
+              fixed ? "fixed inset-x-0 bottom-0 flex justify-center px-4" : "flex w-full justify-center",
+              fixed && (safeAreaInset ? "pb-[max(env(safe-area-inset-bottom),1rem)]" : "pb-4"),
+            )
+          : clsx(
+              "w-full border-t",
+              surfaceStyles[surface],
+              "rounded-none",
+              fixed && "fixed bottom-0 left-0 right-0",
+              safeAreaInset && "pb-[max(env(safe-area-inset-bottom),0px)]",
+            ),
         className,
       )}
     >
       <div
+        ref={indicator.containerRef}
         className={clsx(
-          "mx-auto flex w-full max-w-3xl items-stretch px-2 py-1.5",
+          "relative flex items-stretch gap-1 p-1.5",
+          floating
+            ? clsx("w-full max-w-md rounded-2xl border", surfaceStyles[surface])
+            : "mx-auto w-full max-w-3xl",
           containerClassName,
         )}
       >
+        <span
+          aria-hidden="true"
+          className={clsx(
+            "pointer-events-none absolute left-0 top-0 rounded-xl ui-active",
+            indicator.animate &&
+              "transition-[transform,width,height,opacity] duration-500 ease-glide",
+            indicator.rect ? "opacity-100" : "opacity-0",
+            activeItemClassName,
+          )}
+          style={
+            indicator.rect
+              ? {
+                  transform: `translate(${indicator.rect.left}px, ${indicator.rect.top}px)`,
+                  width: indicator.rect.width,
+                  height: indicator.rect.height,
+                }
+              : undefined
+          }
+        >
+          <span
+            className={clsx(
+              "absolute -bottom-[7px] left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-current shadow-[0_0_10px_1px_currentColor]",
+              accentStyles[variant],
+            )}
+          />
+        </span>
+
         {items.map((item) => {
           const active = item.id === activeItemId;
 
           return (
             <button
               key={item.id}
+              ref={indicator.register(item.id)}
               type="button"
               disabled={item.disabled}
               onClick={() => handleItemClick(item)}
               aria-current={active ? "page" : undefined}
               aria-label={item.label}
               className={clsx(
-                "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 text-slate-500 transition-colors ui-interactive ui-press disabled:cursor-not-allowed disabled:opacity-40",
-                "hover:text-slate-900",
+                "group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl border border-transparent px-2 transition-colors duration-300 ui-press ui-focus disabled:cursor-not-allowed disabled:opacity-40",
+                showLabels ? "h-14" : "h-11",
+                active ? "text-fg" : "text-fg-subtle hover:bg-white/[0.04] hover:text-fg-soft",
                 itemClassName,
-                active && clsx(activeStyles[variant], activeItemClassName),
               )}
             >
               <span
                 className={clsx(
-                  "absolute left-1/2 top-0 h-0.5 w-8 -translate-x-1/2 rounded-full opacity-0 transition-opacity",
-                  active && clsx("opacity-100", indicatorStyles[variant]),
+                  "relative inline-flex items-center justify-center [&_svg]:h-[18px] [&_svg]:w-[18px] transition-[color,transform] duration-300",
+                  active && "-translate-y-px",
+                  active && accentStyles[variant],
+                  iconClassName,
                 )}
-                aria-hidden="true"
-              />
-
-              <span
-                className={clsx("relative inline-flex items-center justify-center", iconClassName)}
               >
                 {item.icon}
                 {typeof item.badge === "number" && item.badge > 0 && (
-                  <span className="absolute -right-2 -top-1 min-w-4 rounded-full bg-slate-900 px-1.5 py-0.5 text-[10px] font-medium leading-none text-white">
-                    {item.badge}
+                  <span className="absolute -right-2.5 -top-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-fg px-1 font-mono text-[8px] font-medium leading-none text-canvas ring-2 ring-elevated">
+                    {item.badge > 99 ? "99+" : item.badge}
                   </span>
                 )}
               </span>
@@ -159,13 +191,15 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
               {showLabels && (
                 <span
                   className={clsx(
-                    "max-w-full truncate text-[11px] font-medium tracking-tight",
+                    "max-w-full truncate text-[11px] tracking-tight",
+                    active ? "text-fg" : "",
                     labelClassName,
                   )}
                 >
                   {item.label}
                 </span>
               )}
+
             </button>
           );
         })}
