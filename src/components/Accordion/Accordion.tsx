@@ -24,7 +24,7 @@ const Accordion: React.FC<AccordionProps> = ({
 
   return (
     <div
-      className={`w-full divide-y divide-slate-100 rounded-3xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/5 overflow-hidden ${className}`}
+      className={`ui-surface w-full divide-y divide-line overflow-hidden ${className}`}
     >
       {items.map((item) => {
         const isOpen = openIds.includes(item.id);
@@ -34,14 +34,14 @@ const Accordion: React.FC<AccordionProps> = ({
             className="relative group/item transition-colors duration-200"
           >
             <div
-              className={`absolute left-0 top-0 bottom-0 w-1 z-10 pointer-events-none transition-all duration-300 ${
-                isOpen ? config.accentBg : "bg-transparent"
+              className={`absolute left-0 top-4 h-5 w-[2px] rounded-r-full z-10 pointer-events-none transition-all duration-300 ${
+                isOpen ? `${config.accentBg} shadow-[0_0_10px_currentColor] ${config.iconColor}` : "bg-transparent"
               }`}
             />
 
             <button
               className={`flex items-center justify-between w-full px-5 py-4 text-left transition-colors ${
-                isOpen ? "bg-slate-50/40" : config.hoverBg
+                isOpen ? "" : config.hoverBg
               }`}
               onClick={() => toggleItem(item.id)}
               aria-expanded={isOpen}
@@ -50,15 +50,15 @@ const Accordion: React.FC<AccordionProps> = ({
               <div className="flex items-center flex-1 min-w-0 pl-1">
                 <span
                   className={`text-sm tracking-tight truncate transition-colors duration-200 ${
-                    isOpen ? config.textColor : "text-slate-700 font-medium"
+                    isOpen ? config.textColor : "text-fg-soft"
                   }`}
                 >
                   {item.header}
                 </span>
               </div>
               <svg
-                className={`w-4 h-4 text-slate-400 transition-transform duration-300 ease-out flex-shrink-0 ${
-                  isOpen ? "rotate-180 text-slate-900" : "group-hover/item:text-slate-600"
+                className={`w-4 h-4 text-fg-subtle transition-transform duration-300 ease-out flex-shrink-0 ${
+                  isOpen ? "rotate-180 text-fg-soft" : "group-hover/item:text-fg-muted"
                 }`}
                 fill="none"
                 stroke="currentColor"
@@ -75,7 +75,7 @@ const Accordion: React.FC<AccordionProps> = ({
               }`}
             >
               <div className="overflow-hidden">
-                <div className="px-5 pb-5 bg-white text-slate-600 text-[13px] leading-relaxed tracking-tight">
+                <div className="px-6 pb-5 text-fg-muted text-[13px] leading-relaxed">
                   {item.content}
                 </div>
               </div>

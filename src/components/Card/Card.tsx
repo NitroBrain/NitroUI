@@ -19,11 +19,12 @@ interface CardProps {
 }
 
 const variantStyles: Record<Variant, string> = {
-  default: "bg-card text-card-foreground border-border",
-  glass: "bg-card/70 text-card-foreground border-border/70 backdrop-blur-xl",
-  gradient: "bg-card text-card-foreground border-border",
-  minimal: "bg-transparent text-foreground border-transparent",
-  outlined: "bg-transparent text-foreground border-border",
+  default: "ui-surface",
+  glass: "border-white/[0.08] bg-white/[0.03] shadow-highlight-strong backdrop-blur-xl",
+  gradient:
+    "border-line bg-surface bg-[radial-gradient(90%_120%_at_100%_0%,rgb(var(--nb-help)/0.16),transparent_55%),radial-gradient(80%_100%_at_0%_100%,rgb(var(--nb-info)/0.12),transparent_60%)] shadow-highlight",
+  minimal: "border-transparent bg-transparent",
+  outlined: "border-line-strong border-dashed bg-transparent",
 };
 
 const sizeStyles: Record<Size, string> = {
@@ -55,9 +56,9 @@ const Card: React.FC<CardProps> = ({
     <article
       className={`
         group relative w-full overflow-hidden
-        rounded-3xl border
-        transition-[border-color,background-color]
-        duration-200
+        rounded-2xl border text-fg
+        transition-[border-color,background-color,transform]
+        duration-300 hover:border-line-strong
         ${variantStyles[variant]}
         ${sizeStyles[size]}
         ${orientationStyles[orientation]}
@@ -67,11 +68,9 @@ const Card: React.FC<CardProps> = ({
       <span
         aria-hidden="true"
         className="
-          absolute left-0 top-5 bottom-5
-          w-0.5 rounded-full
-          bg-primary
-          opacity-40
-          transition-opacity duration-200
+          pointer-events-none absolute inset-x-8 top-0 h-px
+          bg-gradient-to-r from-transparent via-white/40 to-transparent
+          opacity-0 transition-opacity duration-300
           group-hover:opacity-100
         "
       />
@@ -87,7 +86,7 @@ const Card: React.FC<CardProps> = ({
           <img
             src={imageUrl}
             alt=""
-            className="h-full w-full rounded-2xl object-cover"
+            className="h-full w-full rounded-xl object-cover ring-1 ring-white/[0.06]"
           />
         </div>
       )}
@@ -100,11 +99,11 @@ const Card: React.FC<CardProps> = ({
       >
         <div className="flex items-start gap-4">
           <div className="min-w-0 flex-1">
-            <h3 className="text-base font-semibold tracking-tight text-foreground">
+            <h3 className="text-base font-medium tracking-tight text-fg">
               {title}
             </h3>
 
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+            <p className="mt-1.5 max-w-2xl text-sm leading-6 text-fg-muted">
               {description}
             </p>
           </div>
@@ -114,7 +113,7 @@ const Card: React.FC<CardProps> = ({
               aria-hidden="true"
               className="
                 h-4 w-4 shrink-0
-                text-muted-foreground
+                text-fg-subtle
                 transition-transform duration-200
                 group-hover:-translate-y-0.5
                 group-hover:translate-x-0.5
@@ -129,6 +128,8 @@ const Card: React.FC<CardProps> = ({
           <div className="mt-5">
             <Button
               type="button"
+              size="sm"
+              variant="white"
               onClick={onButtonClick}
             >
               {buttonLabel}

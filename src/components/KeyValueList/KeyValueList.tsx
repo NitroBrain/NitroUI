@@ -14,14 +14,14 @@ export interface KeyValueListProps {
 export const KeyValueList: React.FC<KeyValueListProps> = ({ items, className = "" }) => (
   <dl
     className={clsx(
-      "w-full divide-y divide-slate-100 rounded-2xl border border-slate-200/80 bg-white overflow-hidden shadow-sm shadow-slate-900/5",
+      "ui-surface w-full divide-y divide-line overflow-hidden",
       className,
     )}
   >
     {items.map((item) => (
       <div key={item.key} className="grid grid-cols-2 gap-3 px-4 py-3 text-sm">
-        <dt className="font-medium text-slate-600">{item.key}</dt>
-        <dd className="text-right text-slate-900">{item.value}</dd>
+        <dt className="text-fg-muted">{item.key}</dt>
+        <dd className="text-right font-mono text-[13px] tabular-nums text-fg-soft">{item.value}</dd>
       </div>
     ))}
   </dl>

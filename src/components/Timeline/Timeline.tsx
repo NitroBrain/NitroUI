@@ -14,13 +14,15 @@ export interface TimelineProps {
 }
 
 export const Timeline: React.FC<TimelineProps> = ({ items, className = "" }) => (
-  <ol className={clsx("relative border-s border-slate-200", className)}>
+  <ol className={clsx("relative ms-1 border-s border-dashed border-line-strong", className)}>
     {items.map((item) => (
       <li key={item.id} className="ms-5 pb-6 last:pb-0">
-        <span className="absolute -start-1.5 mt-1.5 h-3 w-3 rounded-full bg-slate-900" />
-        <h4 className="text-sm font-semibold text-slate-900">{item.title}</h4>
-        {item.timestamp && <p className="text-xs text-slate-500">{item.timestamp}</p>}
-        {item.description && <p className="mt-1 text-sm text-slate-600">{item.description}</p>}
+        <span className="absolute -start-[5px] mt-1.5 h-2.5 w-2.5 rounded-full bg-fg ring-4 ring-canvas shadow-[0_0_10px_rgb(255_255_255/0.5)]" />
+        <div className="flex items-baseline justify-between gap-3">
+          <h4 className="text-sm font-medium text-fg">{item.title}</h4>
+          {item.timestamp && <p className="ui-meta shrink-0">{item.timestamp}</p>}
+        </div>
+        {item.description && <p className="mt-1 text-sm text-fg-muted">{item.description}</p>}
       </li>
     ))}
   </ol>

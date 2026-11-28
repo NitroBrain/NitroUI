@@ -18,12 +18,12 @@ export const Panel: React.FC<PanelProps> = ({
 }) => (
   <section className={clsx("ui-surface", className)}>
     {(title || description || actions) && (
-      <header className="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-3">
+      <header className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
         <div>
           {title && (
-            <h3 className="text-sm font-semibold text-slate-900 tracking-tight">{title}</h3>
+            <h3 className="text-sm font-medium text-fg tracking-tight">{title}</h3>
           )}
-          {description && <p className="mt-1 text-xs text-slate-500">{description}</p>}
+          {description && <p className="mt-1 text-xs text-fg-muted">{description}</p>}
         </div>
         {actions && <div>{actions}</div>}
       </header>
