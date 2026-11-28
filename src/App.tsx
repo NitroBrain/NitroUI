@@ -336,7 +336,7 @@ export default function App() {
             onItemSelect={setSelectedSidebarItem}
             logo={
               <div className="flex items-center gap-2.5 whitespace-nowrap">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-b from-primary-hi to-primary text-primary-fg shadow-[0_0_16px_-4px_rgb(var(--nb-primary)/calc(0.5*var(--nb-glow)))]">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-b from-primary-hi to-primary text-primary-fg">
                   <Rocket className="h-4 w-4" />
                 </div>
                 <span className="text-[17px] font-medium tracking-tight text-fg">Ember</span>

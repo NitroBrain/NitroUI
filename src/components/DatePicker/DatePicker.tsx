@@ -269,7 +269,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
                     isStart && !isEnd && "rounded-l-full",
                     isEnd && !isStart && "rounded-r-full",
                     selected
-                      ? "rounded-lg z-10 text-primary-fg [&>span]:bg-primary [&>span]:shadow-[0_0_14px_-2px_rgb(var(--nb-primary)/calc(0.5*var(--nb-glow)))]"
+                      ? "rounded-lg z-10 text-primary-fg [&>span]:bg-primary"
                       : isToday && !inRange
                         ? "text-fg"
                         : out

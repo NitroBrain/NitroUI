@@ -52,7 +52,6 @@ module.exports = {
         "highlight-strong": "inset 0 1px 0 0 rgb(255 255 255 / calc(0.1 * var(--nb-hl)))",
         float:
           "inset 0 1px 0 0 rgb(255 255 255 / calc(0.06 * var(--nb-hl))), 0 0 0 1px rgb(0 0 0 / calc(var(--nb-shadow) * 0.5)), 0 24px 48px -16px rgb(0 0 0 / var(--nb-shadow))",
-        glow: "0 0 12px 0 currentColor",
       },
       transitionTimingFunction: {
         glide: "cubic-bezier(0.65, 0, 0.35, 1)",

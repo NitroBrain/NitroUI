@@ -235,7 +235,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         >
           {resolvedLogo ?? (
             <div className="flex items-center gap-2.5 shrink-0">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-b from-primary-hi to-primary text-primary-fg font-semibold text-sm shadow-[0_0_16px_-4px_rgb(var(--nb-primary)/calc(0.5*var(--nb-glow)))]">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-b from-primary-hi to-primary text-primary-fg font-semibold text-sm">
                 N
               </div>
               <span

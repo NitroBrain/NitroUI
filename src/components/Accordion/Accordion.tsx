@@ -35,7 +35,7 @@ const Accordion: React.FC<AccordionProps> = ({
           >
             <div
               className={`absolute left-0 top-4 h-5 w-[2px] rounded-r-full z-10 pointer-events-none transition-all duration-300 ${
-                isOpen ? `${config.accentBg} shadow-[0_0_10px_currentColor] ${config.iconColor}` : "bg-transparent"
+                isOpen ? `${config.accentBg} ${config.iconColor}` : "bg-transparent"
               }`}
             />
 

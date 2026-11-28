@@ -184,8 +184,7 @@
   .ui-dot {
     @apply inline-block h-2 w-2 shrink-0 rounded-full bg-current;
     box-shadow:
-      0 0 0 3px rgb(var(--nb-overlay) / 0.03),
-      0 0 10px 0 currentColor;
+      0 0 0 3px rgb(var(--nb-overlay) / 0.05);
   }
 
   .ui-grid-bg {
@@ -255,7 +254,7 @@ input[type="search"]::-webkit-search-results-decoration {
   .range-thumb:focus-visible::-webkit-slider-thumb {
     box-shadow:
       0 0 0 6px rgb(var(--nb-overlay) / 0.1),
-      0 0 16px rgb(var(--nb-primary) / calc(0.45 * var(--nb-glow)));
+      0 2px 6px rgb(0 0 0 / calc(0.6 * var(--nb-sk)));
   }
   .range-thumb:active::-webkit-slider-thumb {
     cursor: grabbing;

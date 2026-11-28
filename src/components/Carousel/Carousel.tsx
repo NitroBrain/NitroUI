@@ -144,7 +144,7 @@ const Carousel: React.FC<CarouselProps> = ({
                 type="button"
                 key={resolveNodeKey(item, "dot")}
                 onClick={() => goToIndex(index)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${currentIndex === index ? "w-5 bg-primary shadow-[0_0_8px_rgb(var(--nb-primary)/calc(0.6*var(--nb-glow)))]" : "w-1.5 bg-overlay/25 hover:bg-overlay/50"
+                className={`h-1.5 rounded-full transition-all duration-300 ${currentIndex === index ? "w-5 bg-primary" : "w-1.5 bg-overlay/25 hover:bg-overlay/50"
                   }`}
                 aria-label={`Go to slide ${index + 1}`}
               />

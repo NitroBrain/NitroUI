@@ -45,7 +45,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       >
         <div
           className={clsx(
-            "h-full rounded-full bg-current shadow-[0_0_12px_0_currentColor] transition-[width] duration-500 ease-out",
+            "h-full rounded-full bg-current transition-[width] duration-500 ease-out",
             variantStyles[variant],
           )}
           style={{ width: `${percent}%` }}

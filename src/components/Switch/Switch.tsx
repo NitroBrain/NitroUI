@@ -5,17 +5,17 @@ import type { Size } from "../../type/common";
 
 const trackOn: Record<Variant, string> = {
   primary:
-    "border-primary/50 bg-primary/30 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk))),0_0_18px_-6px_rgb(var(--nb-primary)/calc(0.7*var(--nb-glow)))]",
+    "border-primary/50 bg-primary/30 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk)))]",
   white: "border-overlay/30 bg-overlay/[0.18] shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.35*var(--nb-sk)))]",
   secondary: "border-overlay/20 bg-overlay/[0.1] shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.35*var(--nb-sk)))]",
   success:
-    "border-success/40 bg-success/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk))),0_0_18px_-6px_rgb(var(--nb-success)/0.7)]",
-  info: "border-info/40 bg-info/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk))),0_0_18px_-6px_rgb(var(--nb-info)/0.7)]",
+    "border-success/40 bg-success/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk)))]",
+  info: "border-info/40 bg-info/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk)))]",
   warning:
-    "border-warning/40 bg-warning/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk))),0_0_18px_-6px_rgb(var(--nb-warning)/0.7)]",
-  help: "border-help/40 bg-help/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk))),0_0_18px_-6px_rgb(var(--nb-help)/0.7)]",
+    "border-warning/40 bg-warning/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk)))]",
+  help: "border-help/40 bg-help/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk)))]",
   danger:
-    "border-danger/40 bg-danger/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk))),0_0_18px_-6px_rgb(var(--nb-danger)/0.7)]",
+    "border-danger/40 bg-danger/25 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.3*var(--nb-sk)))]",
   text: "border-overlay/20 bg-overlay/[0.1] shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.35*var(--nb-sk)))]",
 };
 
