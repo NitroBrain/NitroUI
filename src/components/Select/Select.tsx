@@ -64,7 +64,7 @@ const Select: React.FC<SelectProps> = ({
   const SelectedIcon = selectedOption?.icon;
 
   return (
-    <div ref={rootRef} className={clsx("relative w-full max-w-xs", className)}>
+    <div ref={rootRef} className={clsx("relative h-fit w-full max-w-xs self-start", className)}>
       <button
         type="button"
         aria-haspopup="listbox"
@@ -85,7 +85,7 @@ const Select: React.FC<SelectProps> = ({
       {isOpen && (
         <div
           role="listbox"
-          className="ui-elevated absolute left-0 right-0 top-full z-30 mt-1.5 max-h-72 origin-top animate-fade-up overflow-auto p-1"
+          className="ui-elevated absolute left-0 right-0 z-30 mt-1.5 max-h-72 origin-top animate-fade-up overflow-auto p-1"
         >
           {options.map((option) => {
             const selected = selectedOptionId === option.id;
