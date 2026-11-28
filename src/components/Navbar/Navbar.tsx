@@ -183,12 +183,12 @@ const Navbar: React.FC<NavbarProps> = ({
       <div
         className={clsx(
           "flex items-center gap-3",
-          floating ? "h-14 pl-4 pr-1.5 sm:pl-5" : "h-14 px-3 sm:px-4",
+          floating ? "h-14 pl-4 pr-2 sm:pl-5 md:pr-1.5" : "h-14 px-3 sm:px-4",
           containerClassName,
         )}
       >
         {logo && (
-          <div className="flex min-w-0 shrink-0 items-center pr-1">
+          <div className="flex min-w-0 shrink items-center pr-1">
             <span className="truncate text-[15px] font-medium tracking-tight text-fg">{logo}</span>
           </div>
         )}
@@ -261,15 +261,16 @@ const Navbar: React.FC<NavbarProps> = ({
             <div className={clsx("hidden md:block", searchClassName)}>{renderSearch(false)}</div>
           )}
           {userMenu && <div className="hidden md:block">{userMenu}</div>}
-          {endSlot}
+          {endSlot && <div className="hidden items-center gap-2 sm:flex">{endSlot}</div>}
 
           {showMobileToggle && (
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
               className={clsx(
-                "inline-flex items-center justify-center rounded-xl border border-line bg-inset text-fg-muted shadow-highlight hover:border-line-strong hover:text-fg ui-interactive ui-press ui-focus md:hidden",
-                floating ? "h-11 w-11" : "h-9 w-9",
+                "inline-flex shrink-0 items-center justify-center rounded-[10px] text-fg-muted hover:bg-overlay/[0.06] hover:text-fg ui-interactive ui-press ui-focus md:hidden",
+                isOpen && "bg-overlay/[0.06] text-fg",
+                floating ? "h-10 w-10" : "h-9 w-9",
               )}
               aria-label={isOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={isOpen}
@@ -322,7 +323,12 @@ const Navbar: React.FC<NavbarProps> = ({
               </a>
             );
           })}
-          {userMenu && <div className="mt-2 border-t border-line pt-3">{userMenu}</div>}
+          {(userMenu || endSlot) && (
+            <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-3">
+              {userMenu}
+              {endSlot && <div className="flex flex-wrap items-center gap-2 sm:hidden">{endSlot}</div>}
+            </div>
+          )}
         </div>
       )}
     </nav>

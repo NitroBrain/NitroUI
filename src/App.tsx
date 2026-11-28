@@ -321,7 +321,7 @@ export default function App() {
       />
 
       <main
-        className={`mx-auto grid px-4 py-6 pb-28 gap-6 transition-[grid-template-columns] duration-300 ${sidebarCollapsed
+        className={`mx-auto grid grid-cols-[minmax(0,1fr)] px-4 py-6 pb-28 gap-6 transition-[grid-template-columns] duration-300 ${sidebarCollapsed
           ? "lg:grid-cols-[68px_minmax(0,1fr)]"
           : "lg:grid-cols-[272px_minmax(0,1fr)]"
           } lg:px-6`}
@@ -351,7 +351,7 @@ export default function App() {
             id="overview"
             className="ui-surface overflow-hidden p-6 xl:p-8"
           >
-            <div className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-center">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-center">
               <div className="space-y-5">
                 <div className="ui-caption inline-flex items-center gap-2 rounded-full border border-line-strong bg-overlay/[0.03] px-3 py-1 text-fg-muted">
                   <Zap className="h-3.5 w-3.5" />
@@ -373,7 +373,7 @@ export default function App() {
                   <Badge variant="warning">Interactive</Badge>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-3">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-3">
                   <NumberTicker value={18240} label="UI calls" prefix="+" />
                   <NumberTicker value={96} label="Variants explored" suffix="%" />
                   <NumberTicker value={24} label="Component groups" />
@@ -403,7 +403,7 @@ export default function App() {
             </div>
           </section>
 
-          <section id="layout" className="grid gap-6 xl:grid-cols-2">
+          <section id="layout" className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
             <Panel
               title="Navigation systems"
               description="Navbar, breadcrumbs, sidebar, bottom bar, tabs, and segmented controls."
@@ -501,7 +501,7 @@ export default function App() {
 
                 <Divider label="Content cards" />
 
-                <div className="grid gap-4 md:grid-cols-2">{cards.map((card) => card)}</div>
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">{cards.map((card) => card)}</div>
 
                 <Banner
                   title="Banner message"
@@ -515,7 +515,7 @@ export default function App() {
 
           <section
             id="inputs"
-            className="grid gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]"
+            className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]"
           >
             <Panel
               title="Inputs and controls"
@@ -558,7 +558,7 @@ export default function App() {
                   </Button>
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-3">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-3">
                   <Input
                     label="Search"
                     type="search"
@@ -583,7 +583,7 @@ export default function App() {
                   />
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
                   <Select
                     options={[
                       { id: "starter", label: "Starter" },
@@ -603,7 +603,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-center">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[1fr_auto] md:items-center">
                   <Pagination
                     currentPage={currentPage}
                     totalPages={5}
@@ -652,7 +652,7 @@ export default function App() {
               title="New v1 primitives"
               description="Form, data, feedback, and selection components wired as real controlled examples."
             >
-              <div className="grid gap-6 xl:grid-cols-2">
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
                 <Form className="space-y-4">
                   <FormGroup>
                     <FormLabel required>Workspace settings</FormLabel>
@@ -711,7 +711,7 @@ export default function App() {
                     value={comboValue}
                     onChange={setComboValue}
                   />
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
                     <DatePicker label="Launch date" value={dateValue} onChange={(value) => setDateValue(value as Date | null)} />
                     <DatePicker
                       label="Review window"
@@ -749,7 +749,7 @@ export default function App() {
             </Panel>
           </section>
 
-          <section id="feedback" className="grid gap-6 xl:grid-cols-2">
+          <section id="feedback" className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
             <Panel
               title="Feedback and content"
               description="Alerts, banners, empty states, cards, table, list groups, stepper, accordion, carousel, drawer, speed dial, and modal."
@@ -769,7 +769,7 @@ export default function App() {
                   action={<Button>Reset filters</Button>}
                 />
 
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
                   <Panel
                     title="List group"
                     description="Interactive rows with an active selection."
@@ -936,7 +936,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="grid gap-6 md:grid-cols-3">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-3">
                   <div className="rounded-2xl border border-line bg-surface p-4 space-y-3">
                     <span className="ui-caption">
                       Style Variants
@@ -1028,7 +1028,7 @@ export default function App() {
             </Panel>
           </section>
 
-          <section className="grid gap-6 lg:grid-cols-2">
+          <section className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
             <Panel title="Accordion" description="Expandable content for dense information.">
               <Accordion
                 items={[
@@ -1069,7 +1069,7 @@ export default function App() {
 
                 <Divider />
 
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
                   <KeyValueList
                     items={[
                       { key: "Owner", value: "Design system" },
@@ -1190,7 +1190,7 @@ const timelineItems = [
 const carouselSlides = [
   <div
     key="slide-1"
-    className="grid gap-4 bg-surface bg-[radial-gradient(80%_120%_at_100%_0%,rgb(var(--nb-help)/0.18),transparent_60%),radial-gradient(70%_100%_at_0%_100%,rgb(var(--nb-success)/0.10),transparent_60%)] p-6 text-fg sm:grid-cols-[1.1fr_0.9fr] h-full"
+    className="grid grid-cols-[minmax(0,1fr)] gap-4 bg-surface bg-[radial-gradient(80%_120%_at_100%_0%,rgb(var(--nb-help)/0.18),transparent_60%),radial-gradient(70%_100%_at_0%_100%,rgb(var(--nb-success)/0.10),transparent_60%)] p-6 text-fg sm:grid-cols-[1.1fr_0.9fr] h-full"
   >
     <div>
       <p className="ui-caption">Slide 01</p>
@@ -1204,7 +1204,7 @@ const carouselSlides = [
       <ProgressBar value={68} variant="success" className="mt-4" />
     </div>
   </div>,
-  <div key="slide-2" className="grid gap-4 bg-surface p-6 sm:grid-cols-[0.9fr_1.1fr] h-full">
+  <div key="slide-2" className="grid grid-cols-[minmax(0,1fr)] gap-4 bg-surface p-6 sm:grid-cols-[0.9fr_1.1fr] h-full">
     <Panel title="Carousel slide" description="The slide content can be any JSX.">
       <p className="text-sm text-fg-muted">
         This is intentionally simple so the motion stays the focus.
@@ -1214,7 +1214,7 @@ const carouselSlides = [
       Keep the child content short and scannable.
     </Alert>
   </div>,
-  <div key="slide-3" className="grid gap-4 bg-inset p-6 sm:grid-cols-[1fr_1fr]">
+  <div key="slide-3" className="grid grid-cols-[minmax(0,1fr)] gap-4 bg-inset p-6 sm:grid-cols-[1fr_1fr]">
     <EmptyState
       title="No results"
       description="You can also place empty states inside a carousel item if the flow needs it."

@@ -16,7 +16,7 @@ export const Panel: React.FC<PanelProps> = ({
   children,
   className = "",
 }) => (
-  <section className={clsx("ui-surface", className)}>
+  <section className={clsx("ui-surface min-w-0", className)}>
     {(title || description || actions) && (
       <header className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
         <div>

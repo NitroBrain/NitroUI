@@ -164,7 +164,7 @@ export function DataTable<T extends Record<string, unknown>>({
       )}
 
       <div className="ui-surface w-full overflow-x-auto">
-        <table className="w-full border-collapse text-sm">
+        <table className="w-full min-w-[640px] border-collapse text-sm">
           <thead>
             <tr className="border-b border-line">
               {selectable && (
