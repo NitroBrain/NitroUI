@@ -79,14 +79,14 @@
   [data-theme="nitro"] {
     color-scheme: dark;
 
-    --nb-canvas: 6 10 7;
-    --nb-surface: 12 17 13;
-    --nb-inset: 16 21 17;
-    --nb-elevated: 21 28 23;
-    --nb-elevated-2: 29 38 31;
+    --nb-canvas: 5 22 9;
+    --nb-surface: 7 30 12;
+    --nb-inset: 8 33 14;
+    --nb-elevated: 10 40 17;
+    --nb-elevated-2: 12 48 20;
 
-    --nb-line: 30 40 33;
-    --nb-line-strong: 44 58 48;
+    --nb-line: 13 53 22;
+    --nb-line-strong: 17 70 29;
 
     --nb-fg: 236 244 238;
     --nb-fg-soft: 204 216 208;
