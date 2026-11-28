@@ -5,7 +5,7 @@ export const variantStyles: Record<BadgeVariant, string> = {
   neutral:
     "text-fg-soft border-overlay/[0.08] bg-overlay/[0.04] shadow-[inset_0_1px_0_rgb(255_255_255/calc(0.05*var(--nb-hl)))]",
   primary:
-    "text-primary-fg border-primary-hi/60 bg-primary bg-gradient-to-b from-primary-hi to-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.3)]",
+    "text-primary-fg border-primary bg-primary",
   success:
     "text-fg-soft border-success/20 bg-success/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/calc(0.04*var(--nb-hl)))]",
   warning:
