@@ -39,3 +39,5 @@ export { InfoCard } from "./InfoCard";
 export { CodeSnippet } from "./CodeSnippet";
 export { PostCard } from "./PostCard";
 export { Footer } from "./Footer";
+export { Kbd, KbdGroup, KbdRoot } from "./Kbd";
+export type { KbdProps, KbdGroupProps, KbdKey, KbdSize, KbdVariant } from "./Kbd";
