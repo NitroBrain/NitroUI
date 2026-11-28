@@ -2,7 +2,8 @@ import type { Variant } from "../theme";
 import type { SidebarSurface } from "./Sidebar.types";
 
 export const surfaceStyles: Record<SidebarSurface, string> = {
-  glass: "bg-surface/70 backdrop-blur-xl border-r border-overlay/[0.06]",
+  glass:
+    "bg-surface border-r border-line shadow-highlight bg-[linear-gradient(180deg,rgb(255_255_255/calc(0.025*var(--nb-hl))),transparent_48px)]",
   solid: "bg-surface border-r border-line",
   muted: "bg-canvas border-r border-line",
   bordered: "bg-surface border border-line rounded-2xl shadow-highlight",
