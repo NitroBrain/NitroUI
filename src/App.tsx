@@ -272,6 +272,8 @@ const cards = [
   <Card
     key="card-1"
     title="Launch checklist"
+    eyebrow="Release · 4 tasks"
+    icon={<Rocket />}
     description="Everything you need to prepare your next release."
     buttonLabel="Open checklist"
     imageUrl="/user.jpg"
@@ -280,6 +282,8 @@ const cards = [
   <Card
     key="card-2"
     title="Glass workspace"
+    eyebrow="Surface"
+    icon={<Layers />}
     description="A translucent surface with subtle depth and backdrop blur."
     variant="glass"
     buttonLabel="Explore"
@@ -288,6 +292,8 @@ const cards = [
   <Card
     key="card-3"
     title="Release notes"
+    eyebrow="v1.0 · Changelog"
+    icon={<ScrollText />}
     description="Review the latest changes, improvements, and fixes."
     variant="outlined"
     orientation="horizontal"
@@ -297,6 +303,8 @@ const cards = [
   <Card
     key="card-4"
     title="Minimal documentation"
+    eyebrow="Docs"
+    icon={<FileText />}
     description="A quiet card style designed for content-heavy interfaces."
     variant="minimal"
     buttonLabel="View docs"
@@ -305,6 +313,8 @@ const cards = [
   <Card
     key="card-5"
     title="Dark workspace"
+    eyebrow="Workspace"
+    icon={<Gauge />}
     description="A high-contrast surface for focused actions and important content."
     variant="gradient"
     buttonLabel="Open workspace"
