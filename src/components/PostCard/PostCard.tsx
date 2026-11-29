@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import clsx from "clsx";
-import { ArrowUpRight, Eye } from "lucide-react";
+import { ArrowUpRight, Eye, ImageOff } from "lucide-react";
 import formatRelativeTime from "../../utils/date/formatRelativeTime";
 import type { CardProps } from "./Post.types";
 import {
@@ -26,9 +26,11 @@ const PostCard: React.FC<CardProps> = ({
   className = "",
   children,
 }) => {
+  const [failedImage, setFailedImage] = useState<string | null>(null);
   const parsedDate = date ? new Date(date) : null;
   const hasDate = parsedDate !== null && !Number.isNaN(parsedDate.getTime());
   const meta = textSizeVariant[textSize];
+  const showImage = failedImage !== imageUrl;
 
   return (
     <article
@@ -48,70 +50,85 @@ const PostCard: React.FC<CardProps> = ({
       {imageUrl && (
         <div
           className={clsx(
-            "relative overflow-hidden rounded-xl bg-inset ring-1 ring-inset ring-overlay/[0.06]",
+            "relative overflow-hidden rounded-xl border border-line bg-inset shadow-highlight",
             imageStyles[orientation],
           )}
         >
-          <img
-            src={imageUrl}
-            alt={title}
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-t from-black/40 via-transparent to-transparent shadow-[inset_0_0_0_1px_rgb(255_255_255/calc(0.06*var(--nb-hl)))]"
-          />
+          {showImage ? (
+            <img
+              src={imageUrl}
+              alt={title}
+              loading="lazy"
+              onError={() => setFailedImage(imageUrl ?? null)}
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="ui-grid-bg absolute inset-0" aria-hidden="true" />
+              <ImageOff className="relative h-5 w-5 text-fg-faint" aria-hidden="true" />
+            </div>
+          )}
         </div>
       )}
 
-      <div className="flex min-w-0 flex-1 flex-col px-3 pb-2.5 pt-3">
-        {hasDate && (
-          <p className={clsx("ui-meta flex items-center gap-2", meta)}>
-            <span className="ui-dot !h-1.5 !w-1.5 text-success" aria-hidden="true" />
-            <span>Updated {formatRelativeTime(parsedDate)}</span>
-          </p>
+      <div className="flex min-w-0 flex-1 flex-col px-3 pb-3 pt-3">
+        {(hasDate || views > 0) && (
+          <div className={clsx("ui-meta flex items-center justify-between gap-3", meta)}>
+            {hasDate ? (
+              <time
+                dateTime={parsedDate.toISOString()}
+                title={parsedDate.toLocaleDateString(undefined, {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                })}
+              >
+                {formatRelativeTime(parsedDate)}
+              </time>
+            ) : (
+              <span />
+            )}
+            <span className="inline-flex shrink-0 items-center gap-1.5">
+              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{formatNumber(views)} Views</span>
+            </span>
+          </div>
         )}
 
-        <div className="mt-2 flex items-start justify-between gap-3">
-          <h3 className="text-[15px] font-medium leading-snug tracking-tight text-fg">{title}</h3>
-          <ArrowUpRight
-            aria-hidden="true"
-            className="mt-0.5 h-4 w-4 shrink-0 text-fg-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
-          />
-        </div>
+        <h3 className="mt-2 text-[15px] font-medium leading-snug tracking-tight text-fg">
+          {title}
+        </h3>
 
         {description && (
-          <p className="mt-1.5 line-clamp-3 whitespace-pre-wrap break-words text-[13px] leading-5 text-fg-muted">
+          <p className="mt-1 line-clamp-2 whitespace-pre-wrap break-words text-[13px] leading-5 text-fg-muted">
             {description}
           </p>
         )}
 
         {children && <div className="mt-3">{children}</div>}
 
-        <div className="min-h-3.5 flex-1" aria-hidden="true" />
+        <div className="min-h-3 flex-1" aria-hidden="true" />
 
-        <div className="flex items-center justify-between gap-3 border-t border-line pt-2.5">
-          <div className="flex min-w-0 flex-wrap gap-1">
+        <div className="flex items-end justify-between gap-3">
+          <div className="flex min-w-0 flex-wrap gap-1.5">
             {tags?.map((value) => (
               <span
                 key={value}
                 className={clsx(
-                  "inline-flex h-5 items-center rounded-md border border-line bg-overlay/[0.03] px-1.5 font-mono text-fg-muted",
+                  "inline-flex h-6 items-center rounded-md border border-line bg-inset px-2 font-medium text-fg-soft shadow-highlight",
                   meta,
                 )}
               >
-                <span className="text-fg-faint" aria-hidden="true">
-                  #
-                </span>
-                <span>{value}</span>
+                {value}
               </span>
             ))}
           </div>
-          <p className={clsx("ui-meta flex shrink-0 items-center gap-1.5", meta)}>
-            <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{formatNumber(views)} Views</span>
-          </p>
+          <span
+            aria-hidden="true"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-inset text-fg-subtle shadow-highlight transition-[color,background-color,border-color,box-shadow] duration-300 group-hover:ui-active"
+          >
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px" />
+          </span>
         </div>
       </div>
     </article>

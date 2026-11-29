@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import PostCard from "./PostCard";
 
 describe("PostCard", () => {
@@ -72,5 +72,12 @@ describe("PostCard", () => {
     );
 
     expect(screen.getByRole("button", { name: "Read more" })).toBeInTheDocument();
+  });
+  it("shows a placeholder when the image fails to load", () => {
+    render(<PostCard title="Starter" imageUrl="https://example.com/broken.jpg" />);
+
+    fireEvent.error(screen.getByRole("img", { name: "Starter" }));
+
+    expect(screen.queryByRole("img", { name: "Starter" })).not.toBeInTheDocument();
   });
 });
