@@ -200,7 +200,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     }
   };
 
-  const handleChildClick = (child: NavItem, _parent: NavItem) => {
+  const handleChildClick = (child: NavItem) => {
     if (child.disabled) return;
     onItemSelect?.(child.id, child);
     if (drawerMode) closeDrawer();
@@ -280,7 +280,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const renderIcon = (icon: React.ElementType | React.ReactNode, active: boolean) => {
     if (!icon) return null;
-    if (typeof icon === "function" || (typeof icon === "object" && "render" in (icon as any))) {
+    if (typeof icon === "function" || (typeof icon === "object" && "render" in (icon as object))) {
       const IconComponent = icon as React.ElementType;
       return (
         <IconComponent
@@ -525,7 +525,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                                   key={child.id}
                                   type="button"
                                   disabled={child.disabled}
-                                  onClick={() => handleChildClick(child, item)}
+                                  onClick={() => handleChildClick(child)}
                                   className={clsx(
                                     "group/child flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] transition-all duration-150 text-left",
                                     child.disabled && "opacity-40 cursor-not-allowed",
@@ -576,7 +576,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                                     <button
                                       key={child.id}
                                       type="button"
-                                      onClick={() => handleChildClick(child, item)}
+                                      onClick={() => handleChildClick(child)}
                                       className={clsx(
                                         "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs transition-colors text-left",
                                         childActive

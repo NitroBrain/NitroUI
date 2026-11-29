@@ -1,38 +1,14 @@
-import React, { useEffect, useRef, useCallback, useState, createContext, useContext } from "react";
+import React, { useEffect, useRef, useCallback, useState } from "react";
 import clsx from "clsx";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
-export type ToastVariant = "success" | "error" | "warning" | "info" | "default";
-export type ToastPosition =
-  "top-right" | "top-left" | "top-center" | "bottom-right" | "bottom-left" | "bottom-center";
+import { ToastContext } from "./ToastContext";
+import type { ToastItem, ToastPosition, ToastVariant } from "./Toast.types";
 
-export interface ToastItem {
-  id: string;
-  title?: string;
-  description?: string;
-  variant?: ToastVariant;
-  duration?: number;
-  action?: { label: string; onClick: () => void };
-  leaving?: boolean;
-}
+export type { ToastItem, ToastPosition, ToastVariant } from "./Toast.types";
 
 const EXIT_MS = 320;
-
-interface ToastContextValue {
-  toasts: ToastItem[];
-  toast: (item: Omit<ToastItem, "id">) => string;
-  dismiss: (id: string) => void;
-  dismissAll: () => void;
-}
-
-const ToastContext = createContext<ToastContextValue | null>(null);
-
-export const useToast = (): ToastContextValue => {
-  const ctx = useContext(ToastContext);
-  if (!ctx) throw new Error("useToast must be used inside <ToastProvider>");
-  return ctx;
-};
 
 export interface ToastProviderProps {
   children: React.ReactNode;
@@ -84,8 +60,9 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({
   }, []);
 
   useEffect(() => {
+    const pending = timers.current;
     return () => {
-      timers.current.forEach((t) => clearTimeout(t));
+      pending.forEach((t) => clearTimeout(t));
     };
   }, []);
 

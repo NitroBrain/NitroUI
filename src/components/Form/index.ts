@@ -8,8 +8,8 @@ export {
   FormSection,
   FormRow,
   FormActions,
-  useFormContext,
 } from "./Form";
+export { useFormContext } from "./FormContext";
 export type {
   FormProps,
   FormGroupProps,

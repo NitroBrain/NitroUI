@@ -1,22 +1,6 @@
-import React, { createContext, useContext } from "react";
+import React from "react";
 import clsx from "clsx";
-
-type FormVariant = "default" | "filled";
-type FormSize = "sm" | "md" | "lg";
-
-interface FormContextValue {
-  variant: FormVariant;
-  size: FormSize;
-  disabled: boolean;
-}
-
-const FormContext = createContext<FormContextValue>({
-  variant: "default",
-  size: "md",
-  disabled: false,
-});
-
-export const useFormContext = () => useContext(FormContext);
+import { FormContext, type FormSize, type FormVariant } from "./FormContext";
 
 export interface FormProps extends React.FormHTMLAttributes<HTMLFormElement> {
   variant?: FormVariant;
