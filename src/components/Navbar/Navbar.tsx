@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { Menu, X, Search } from "lucide-react";
 import clsx from "clsx";
 import { Kbd } from "../Kbd";
@@ -122,6 +122,9 @@ const Navbar: React.FC<NavbarProps> = ({
   const [internalSearchQuery, setInternalSearchQuery] = useState("");
   const resolvedSearchQuery = searchValue ?? internalSearchQuery;
   const searchRef = useRef<HTMLInputElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const menuId = useId();
   const indicator = useSlidingIndicator<HTMLAnchorElement>(activeItemId);
   const shortcutKey = searchShortcut
     ? searchShortcut[searchShortcut.length - 1]?.toLowerCase()
@@ -133,6 +136,26 @@ const Navbar: React.FC<NavbarProps> = ({
       setInternalSearchQuery(value);
     }
   };
+
+  useEffect(() => {
+    if (menuRef.current) menuRef.current.inert = !isOpen;
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen || typeof document === "undefined") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setIsOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!search || !shortcutKey || typeof document === "undefined") return;
@@ -175,8 +198,9 @@ const Navbar: React.FC<NavbarProps> = ({
 
   const bar = (
     <nav
+      ref={navRef}
       className={clsx(
-        "w-full",
+        "relative w-full",
         floating ? dockSurfaceStyles[surface] : barSurfaceStyles[surface],
         roundedStyles[rounded ?? (floating ? "2xl" : "none")],
         sticky && !floating && "sticky top-0 z-40",
@@ -279,63 +303,96 @@ const Navbar: React.FC<NavbarProps> = ({
               )}
               aria-label={isOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={isOpen}
+              aria-controls={menuId}
             >
-              {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              <span className="relative h-4 w-4" aria-hidden="true">
+                <Menu
+                  className={clsx(
+                    "absolute inset-0 h-4 w-4 transition-[transform,opacity] duration-[350ms] ease-smooth",
+                    isOpen ? "rotate-90 scale-75 opacity-0" : "rotate-0 scale-100 opacity-100",
+                  )}
+                />
+                <X
+                  className={clsx(
+                    "absolute inset-0 h-4 w-4 transition-[transform,opacity] duration-[350ms] ease-smooth",
+                    isOpen ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-75 opacity-0",
+                  )}
+                />
+              </span>
             </button>
           )}
         </div>
       </div>
 
-      {isOpen && showMobileToggle && (
+      {showMobileToggle && (
         <div
+          ref={menuRef}
+          id={menuId}
+          aria-hidden={!isOpen}
           className={clsx(
-            "animate-fade-up space-y-1 border-t border-line p-3 md:hidden",
-            mobileMenuClassName,
+            "absolute inset-x-0 top-full z-50 origin-top md:hidden",
+            floating && "pt-2",
+            "transition-[transform,opacity] duration-300 ease-smooth motion-reduce:transition-none",
+            isOpen
+              ? "translate-y-0 scale-100 opacity-100"
+              : "pointer-events-none -translate-y-2 scale-[0.98] opacity-0",
           )}
         >
-          {search && <div className="pb-2">{renderSearch(true)}</div>}
-          {items && items.length > 0 && <p className="ui-caption px-3 pb-1 pt-1">Navigation</p>}
-          {items?.map((item) => {
-            const active = activeItemId === item.id;
-            return (
-              <a
-                key={item.id}
-                href={safeHref(item.href)}
-                onClick={() => {
-                  onItemClick?.(item);
-                  setIsOpen(false);
-                }}
-                aria-current={active ? "page" : undefined}
-                className={clsx(
-                  "flex h-10 items-center gap-3 rounded-xl border px-3 text-sm ui-interactive",
-                  active
-                    ? clsx("ui-active", activeItemClassName)
-                    : "border-transparent text-fg-soft hover:bg-overlay/[0.03] hover:text-fg",
-                  mobileItemClassName,
-                )}
-              >
-                {renderIcon(
-                  item.icon,
-                  clsx("h-4 w-4 shrink-0", active ? accentStyles[variant] : "text-fg-subtle"),
-                )}
-                <span className="flex-1">{item.label}</span>
-                {active && (
-                  <span
-                    className={clsx("ui-dot !h-1.5 !w-1.5", accentStyles[variant])}
-                    aria-hidden="true"
-                  />
-                )}
-              </a>
-            );
-          })}
-          {(userMenu || endSlot) && (
-            <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-3">
-              {userMenu}
-              {endSlot && (
-                <div className="flex flex-wrap items-center gap-2 sm:hidden">{endSlot}</div>
+          <div>
+            <div
+              className={clsx(
+                "max-h-[calc(100dvh-6rem)] space-y-1 overflow-y-auto overscroll-contain p-3",
+                floating
+                  ? "rounded-2xl border border-overlay/[0.08] bg-elevated shadow-float"
+                  : "border-b border-line bg-surface shadow-float",
+                mobileMenuClassName,
+              )}
+            >
+              {search && <div className="pb-2">{renderSearch(true)}</div>}
+              {items && items.length > 0 && <p className="ui-caption px-3 pb-1 pt-1">Navigation</p>}
+              {items?.map((item) => {
+                const active = activeItemId === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={safeHref(item.href)}
+                    onClick={() => {
+                      onItemClick?.(item);
+                      setIsOpen(false);
+                    }}
+                    aria-current={active ? "page" : undefined}
+                    className={clsx(
+                      "flex h-10 items-center gap-3 rounded-xl border px-3 text-sm ui-interactive",
+                      active
+                        ? clsx("ui-active", activeItemClassName)
+                        : "border-transparent text-fg-soft hover:bg-overlay/[0.03] hover:text-fg",
+                      mobileItemClassName,
+                    )}
+                  >
+                    {renderIcon(
+                      item.icon,
+                      clsx("h-4 w-4 shrink-0", active ? accentStyles[variant] : "text-fg-subtle"),
+                    )}
+                    <span className="flex-1">{item.label}</span>
+                    {active && (
+                      <span
+                        className={clsx("ui-dot !h-1.5 !w-1.5", accentStyles[variant])}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </a>
+                );
+              })}
+              {(userMenu || endSlot) && (
+                <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-3">
+                  {userMenu}
+                  {endSlot && (
+                    <div className="flex flex-wrap items-center gap-2 sm:hidden">{endSlot}</div>
+                  )}
+                </div>
               )}
             </div>
-          )}
+          </div>
         </div>
       )}
     </nav>
