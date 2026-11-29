@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown, ChevronLeft, X, Github, Twitter, Globe } from "lucide-react";
+import { ChevronDown, ChevronLeft, X, Github, Twitter, Globe, PanelLeft } from "lucide-react";
 import clsx from "clsx";
 import type { NavItem, SidebarProps, NavItemBadgeProp, SidebarSocialLink } from "./Sidebar.types";
 import { surfaceStyles, variantThemes } from "./Sidebar.variants";
@@ -11,6 +11,26 @@ const defaultSocialsList: SidebarSocialLink[] = [
   { label: "Twitter", href: "https://twitter.com", icon: Twitter },
   { label: "Website", href: "https://nitrobrain.dev", icon: Globe },
 ];
+
+const BREAKPOINTS = { sm: 640, md: 768, lg: 1024, xl: 1280 } as const;
+
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia(query).matches,
+  );
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const media = window.matchMedia(query);
+    const update = () => setMatches(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, [query]);
+  return matches;
+}
 
 const Sidebar: React.FC<SidebarProps> = ({
   sections,
@@ -23,6 +43,14 @@ const Sidebar: React.FC<SidebarProps> = ({
   showCollapseButton = true,
   collapseButtonPosition = "header",
   sticky = false,
+  mobileLayout = "drawer",
+  mobileOpen: controlledMobileOpen,
+  defaultMobileOpen = false,
+  mobileBar = true,
+  mobileBarClassName = "",
+  navHeader,
+  onMobileOpenChange,
+  mobileBreakpoint = "lg",
   activeItemId,
   onItemSelect,
   expandedWidthPx = 272,
@@ -47,7 +75,43 @@ const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const isControlled = controlledCollapsed !== undefined;
   const [internalCollapsed, setInternalCollapsed] = useState(defaultCollapsed);
-  const isCollapsed = isControlled ? controlledCollapsed : internalCollapsed;
+  const belowBreakpoint = useMediaQuery(`(max-width: ${BREAKPOINTS[mobileBreakpoint] - 0.02}px)`);
+  const drawerMode = mobileLayout === "drawer" && belowBreakpoint;
+  const [internalMobileOpen, setInternalMobileOpen] = useState(defaultMobileOpen);
+  const mobileOpen = controlledMobileOpen ?? internalMobileOpen;
+  const setMobileOpen = useCallback(
+    (open: boolean) => {
+      if (controlledMobileOpen === undefined) setInternalMobileOpen(open);
+      onMobileOpenChange?.(open);
+    },
+    [controlledMobileOpen, onMobileOpenChange],
+  );
+  const isCollapsed = drawerMode ? false : isControlled ? controlledCollapsed : internalCollapsed;
+  const canCollapse = collapsible && !drawerMode;
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  const closeDrawer = useCallback(() => setMobileOpen(false), [setMobileOpen]);
+
+  useEffect(() => {
+    if (!drawerMode) return;
+    if (drawerRef.current) drawerRef.current.inert = !mobileOpen;
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    const previousRootOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    closeButtonRef.current?.focus({ preventScroll: true });
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeDrawer();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousRootOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [drawerMode, mobileOpen, closeDrawer]);
 
   const [openSubmenus, setOpenSubmenus] = useState<Set<string>>(() => {
     const initial = new Set<string>();
@@ -125,6 +189,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     }
 
     onItemSelect?.(item.id, item);
+    if (drawerMode) closeDrawer();
     const href = safeHref(item.href);
     if (href && typeof window !== "undefined") {
       if (item.target === "_blank") {
@@ -138,6 +203,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   const handleChildClick = (child: NavItem, _parent: NavItem) => {
     if (child.disabled) return;
     onItemSelect?.(child.id, child);
+    if (drawerMode) closeDrawer();
     setHoveredItemId(null);
     const href = safeHref(child.href);
     if (href && typeof window !== "undefined") {
@@ -231,18 +297,30 @@ const Sidebar: React.FC<SidebarProps> = ({
   const resolvedLogo = typeof logo === "function" ? logo(isCollapsed) : logo;
   const resolvedFooter = typeof footer === "function" ? footer(isCollapsed) : footer;
 
-  return (
+  const drawerWidth = `min(${expandedWidthPx}px, calc(100vw - 24px))`;
+
+  const panel = (
     <aside
       className={clsx(
         "relative flex flex-col transition-[width,min-width] duration-[350ms] ease-smooth select-none overflow-hidden",
-        "h-full max-h-screen text-fg",
+        "h-full text-fg",
+        !drawerMode && "max-h-screen",
         surfaceStyles[surface],
-        sticky && "sticky top-0 z-30",
+        sticky && !drawerMode && "sticky top-0 z-30",
         className,
+        drawerMode && "rounded-2xl border border-line shadow-float",
       )}
       style={{
-        width: isCollapsed ? `${collapsedWidthPx}px` : `${expandedWidthPx}px`,
-        minWidth: isCollapsed ? `${collapsedWidthPx}px` : `${expandedWidthPx}px`,
+        width: drawerMode
+          ? drawerWidth
+          : isCollapsed
+            ? `${collapsedWidthPx}px`
+            : `${expandedWidthPx}px`,
+        minWidth: drawerMode
+          ? drawerWidth
+          : isCollapsed
+            ? `${collapsedWidthPx}px`
+            : `${expandedWidthPx}px`,
       }}
       aria-expanded={!isCollapsed}
     >
@@ -255,10 +333,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         <div
           className={clsx(
             "flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden transition-[opacity,max-width] duration-[350ms] ease-smooth",
-            isCollapsed &&
-              collapsible &&
-              showCollapseButton &&
-              collapseButtonPosition === "header"
+            isCollapsed && canCollapse && showCollapseButton && collapseButtonPosition === "header"
               ? "pointer-events-none max-w-0 opacity-0"
               : "max-w-full",
           )}
@@ -282,10 +357,14 @@ const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         <div className="flex items-center gap-1 shrink-0">
-          {onClose && (
+          {(onClose || drawerMode) && (
             <button
+              ref={closeButtonRef}
               type="button"
-              onClick={onClose}
+              onClick={() => {
+                onClose?.();
+                if (drawerMode) closeDrawer();
+              }}
               aria-label="Close sidebar"
               className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg transition-colors"
             >
@@ -293,7 +372,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             </button>
           )}
 
-          {collapsible && showCollapseButton && collapseButtonPosition === "header" && (
+          {canCollapse && showCollapseButton && collapseButtonPosition === "header" && (
             <button
               type="button"
               onClick={toggleCollapse}
@@ -311,6 +390,22 @@ const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
       </div>
+
+      {navHeader && (
+        <div
+          className={clsx(
+            "grid shrink-0 transition-[grid-template-rows,opacity] duration-[350ms] ease-smooth",
+            isCollapsed
+              ? "pointer-events-none grid-rows-[0fr] opacity-0"
+              : "grid-rows-[1fr] opacity-100",
+          )}
+          aria-hidden={isCollapsed || undefined}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <div className="px-3 pb-2">{navHeader}</div>
+          </div>
+        </div>
+      )}
 
       <nav
         ref={navRef}
@@ -376,7 +471,10 @@ const Sidebar: React.FC<SidebarProps> = ({
                         {renderIcon(item.icon, Boolean(itemActive))}
                         <span
                           aria-hidden={!isCollapsed}
-                          className={clsx("transition-opacity duration-[350ms] ease-smooth", isCollapsed ? "opacity-100" : "opacity-0")}
+                          className={clsx(
+                            "transition-opacity duration-[350ms] ease-smooth",
+                            isCollapsed ? "opacity-100" : "opacity-0",
+                          )}
                         >
                           {renderBadge(item.badge, true)}
                         </span>
@@ -413,7 +511,9 @@ const Sidebar: React.FC<SidebarProps> = ({
                       <div
                         className={clsx(
                           "w-full grid transition-[grid-template-rows,opacity] duration-[350ms] ease-smooth",
-                          isSubOpen && !isCollapsed ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                          isSubOpen && !isCollapsed
+                            ? "grid-rows-[1fr] opacity-100"
+                            : "grid-rows-[0fr] opacity-0",
                         )}
                       >
                         <div className="overflow-hidden">
@@ -510,12 +610,8 @@ const Sidebar: React.FC<SidebarProps> = ({
         ))}
       </nav>
 
-      {collapsible && showCollapseButton && collapseButtonPosition === "bottom" && (
-        <div
-          className={clsx(
-            "border-t border-line w-full overflow-hidden px-3 py-3",
-          )}
-        >
+      {canCollapse && showCollapseButton && collapseButtonPosition === "bottom" && (
+        <div className={clsx("border-t border-line w-full overflow-hidden px-3 py-3")}>
           <button
             type="button"
             onClick={toggleCollapse}
@@ -525,7 +621,10 @@ const Sidebar: React.FC<SidebarProps> = ({
             )}
           >
             <ChevronLeft
-              className={clsx("h-4 w-4 shrink-0 transition-transform duration-[350ms] ease-smooth", isCollapsed && "rotate-180")}
+              className={clsx(
+                "h-4 w-4 shrink-0 transition-transform duration-[350ms] ease-smooth",
+                isCollapsed && "rotate-180",
+              )}
             />
             <span
               className={clsx(
@@ -546,11 +645,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         )}
       >
         {resolvedFooter ?? (
-          <div
-            className={clsx(
-              "flex items-center gap-2 w-full",
-            )}
-          >
+          <div className={clsx("flex items-center gap-2 w-full")}>
             {activeSocials.map((social, idx) => (
               <a
                 key={social.label}
@@ -582,6 +677,70 @@ const Sidebar: React.FC<SidebarProps> = ({
         {footerSlot}
       </div>
     </aside>
+  );
+
+  if (!drawerMode) return panel;
+
+  const bar = mobileBar ? (
+    <div
+      className={clsx(
+        "fixed inset-x-3 top-3 z-40 flex h-14 items-center gap-2 rounded-2xl pl-2 pr-4 text-fg",
+        "border border-overlay/[0.08] bg-elevated/90 shadow-float backdrop-blur-xl backdrop-saturate-150",
+        mobileBarClassName,
+      )}
+    >
+      <button
+        type="button"
+        onClick={() => setMobileOpen(true)}
+        aria-label="Open sidebar"
+        aria-expanded={mobileOpen}
+        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] text-fg-muted transition-colors hover:bg-overlay/[0.06] hover:text-fg ui-focus"
+      >
+        <PanelLeft className="h-4 w-4" />
+      </button>
+      <div className="flex min-w-0 flex-1 items-center overflow-hidden">
+        {resolvedLogo ?? (
+          <span className="text-[15px] font-medium tracking-tight text-fg">NitroUI</span>
+        )}
+      </div>
+    </div>
+  ) : null;
+
+  const spacer = mobileBar ? <div aria-hidden="true" className="h-14 shrink-0" /> : null;
+
+  if (typeof document === "undefined") return spacer;
+
+  return (
+    <>
+      {spacer}
+      {createPortal(
+        <>
+          {bar}
+          <div ref={drawerRef} aria-hidden={!mobileOpen}>
+            <div
+              aria-hidden="true"
+              onClick={closeDrawer}
+              className={clsx(
+                "fixed inset-0 z-[60] bg-black/50 backdrop-blur-[2px] transition-opacity duration-300 ease-smooth motion-reduce:transition-none",
+                mobileOpen ? "opacity-100" : "pointer-events-none opacity-0",
+              )}
+            />
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigation"
+              className={clsx(
+                "fixed inset-y-3 left-3 z-[61] transition-transform duration-300 ease-smooth motion-reduce:transition-none",
+                mobileOpen ? "translate-x-0" : "-translate-x-[calc(100%+24px)]",
+              )}
+            >
+              {panel}
+            </div>
+          </div>
+        </>,
+        document.body,
+      )}
+    </>
   );
 };
 

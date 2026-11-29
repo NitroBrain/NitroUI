@@ -60,6 +60,15 @@ export interface SidebarProps {
   socials?: SidebarSocialLink[];
   onClose?: () => void;
 
+  mobileLayout?: "drawer" | "inline";
+  mobileOpen?: boolean;
+  defaultMobileOpen?: boolean;
+  onMobileOpenChange?: (open: boolean) => void;
+  mobileBreakpoint?: "sm" | "md" | "lg" | "xl";
+  mobileBar?: boolean;
+  mobileBarClassName?: string;
+  navHeader?: React.ReactNode;
+
   showTooltips?: boolean;
 
   className?: string;

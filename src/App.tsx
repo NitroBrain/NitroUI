@@ -107,6 +107,7 @@ import {
   Lock,
   SlidersHorizontal,
   CircleHelp,
+  PanelLeft,
 } from "lucide-react";
 import PostCard from "./components/PostCard/PostCard";
 
@@ -350,6 +351,7 @@ export default function App() {
   const [activeStep, setActiveStep] = useState(1);
   const [activeListItem, setActiveListItem] = useState("alpha");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedSidebarItem, setSelectedSidebarItem] = useState("overview");
   const [selectedBottomItem, setSelectedBottomItem] = useState("overview");
   const [modalOpen, setModalOpen] = useState(false);
@@ -376,6 +378,16 @@ export default function App() {
         <Navbar
           sticky
           surface="glass"
+          startSlot={
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open sidebar"
+              className="-ml-2 order-first inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] text-fg-muted transition-colors hover:bg-overlay/[0.06] hover:text-fg lg:hidden"
+            >
+              <PanelLeft className="h-4 w-4" />
+            </button>
+          }
           logo={
             <span className="inline-flex items-center gap-2 text-sm font-medium tracking-tight text-fg">
               <Sparkles className="h-4 w-4" />
@@ -411,12 +423,15 @@ export default function App() {
             : "lg:grid-cols-[272px_minmax(0,1fr)]"
             } lg:px-6`}
         >
-          <aside className="lg:sticky lg:top-[84px] lg:h-[calc(100vh-100px)] lg:self-start">
+          <aside className="hidden lg:sticky lg:top-[84px] lg:block lg:h-[calc(100vh-100px)] lg:self-start">
             <Sidebar
               sections={sidebarSections}
               sticky
               collapsed={sidebarCollapsed}
               onCollapseChange={setSidebarCollapsed}
+              mobileOpen={sidebarOpen}
+              onMobileOpenChange={setSidebarOpen}
+              mobileBar={false}
               activeItemId={selectedSidebarItem}
               onItemSelect={setSelectedSidebarItem}
               logo={
