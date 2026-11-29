@@ -3,6 +3,7 @@ import { Menu, X, Search } from "lucide-react";
 import clsx from "clsx";
 import { Kbd } from "../Kbd";
 import { useSlidingIndicator } from "../../utils/useSlidingIndicator";
+import { safeHref } from "../../utils/safeHref";
 import { type Variant } from "../theme";
 import type { BorderRadius } from "../../type/common";
 
@@ -233,7 +234,7 @@ const Navbar: React.FC<NavbarProps> = ({
                   <a
                     key={item.id}
                     ref={indicator.register(item.id)}
-                    href={item.href}
+                    href={safeHref(item.href)}
                     onClick={() => onItemClick?.(item)}
                     aria-current={active ? "page" : undefined}
                     className={clsx(
@@ -299,7 +300,7 @@ const Navbar: React.FC<NavbarProps> = ({
             return (
               <a
                 key={item.id}
-                href={item.href}
+                href={safeHref(item.href)}
                 onClick={() => {
                   onItemClick?.(item);
                   setIsOpen(false);

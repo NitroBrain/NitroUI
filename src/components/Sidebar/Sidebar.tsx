@@ -4,6 +4,7 @@ import { ChevronDown, ChevronLeft, X, Github, Twitter, Globe } from "lucide-reac
 import clsx from "clsx";
 import type { NavItem, SidebarProps, NavItemBadgeProp, SidebarSocialLink } from "./Sidebar.types";
 import { surfaceStyles, variantThemes } from "./Sidebar.variants";
+import { safeHref } from "../../utils/safeHref";
 
 const defaultSocialsList: SidebarSocialLink[] = [
   { label: "GitHub", href: "https://github.com", icon: Github },
@@ -124,11 +125,12 @@ const Sidebar: React.FC<SidebarProps> = ({
     }
 
     onItemSelect?.(item.id, item);
-    if (item.href && typeof window !== "undefined") {
+    const href = safeHref(item.href);
+    if (href && typeof window !== "undefined") {
       if (item.target === "_blank") {
-        window.open(item.href, "_blank", "noopener,noreferrer");
+        window.open(href, "_blank", "noopener,noreferrer");
       } else {
-        window.location.assign(item.href);
+        window.location.assign(href);
       }
     }
   };
@@ -137,11 +139,12 @@ const Sidebar: React.FC<SidebarProps> = ({
     if (child.disabled) return;
     onItemSelect?.(child.id, child);
     setHoveredItemId(null);
-    if (child.href && typeof window !== "undefined") {
+    const href = safeHref(child.href);
+    if (href && typeof window !== "undefined") {
       if (child.target === "_blank") {
-        window.open(child.href, "_blank", "noopener,noreferrer");
+        window.open(href, "_blank", "noopener,noreferrer");
       } else {
-        window.location.assign(child.href);
+        window.location.assign(href);
       }
     }
   };
@@ -551,7 +554,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             {activeSocials.map((social, idx) => (
               <a
                 key={social.label}
-                href={social.href}
+                href={safeHref(social.href)}
                 aria-label={social.label}
                 title={social.label}
                 target={social.target ?? "_blank"}

@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { type Variant } from "../theme";
+import { safeHref } from "../../utils/safeHref";
 
 export interface BottomNavbarItem {
   id: string;
@@ -163,14 +164,15 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
       setInternalValue(item.id);
     }
 
-    if (!item.href || typeof window === "undefined") return;
-    const target = item.href.startsWith("#") ? document.getElementById(item.href.slice(1)) : null;
+    const href = safeHref(item.href);
+    if (!href || typeof window === "undefined") return;
+    const target = href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
     if (target) {
       const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
       target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-      history.replaceState(null, "", item.href);
+      history.replaceState(null, "", href);
     } else {
-      globalThis.location.assign(item.href);
+      globalThis.location.assign(href);
     }
   };
 

@@ -1,4 +1,5 @@
 import React from "react";
+import { safeHref } from "../../utils/safeHref";
 import clsx from "clsx";
 
 export interface BreadcrumbItem {
@@ -18,7 +19,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, separator, clas
     if (item.href && !isLast) {
       return (
         <a
-          href={item.href}
+          href={safeHref(item.href)}
           onClick={item.onClick}
           className="hover:text-fg ui-interactive ui-press transition-colors"
         >

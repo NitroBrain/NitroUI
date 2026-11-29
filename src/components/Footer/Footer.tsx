@@ -3,9 +3,10 @@ import clsx from "clsx";
 import { ArrowUpRight } from "lucide-react";
 import type { FooterLink, FooterProps } from "./Footer.types";
 import { statusStyles, variantStyles } from "./Footer.variants";
+import { safeHref } from "../../utils/safeHref";
 
 const linkProps = (link: FooterLink) => ({
-  href: link.href,
+  href: safeHref(link.href),
   target: link.external ? "_blank" : undefined,
   rel: link.external ? "noopener noreferrer" : undefined,
 });
@@ -54,7 +55,7 @@ const Footer: React.FC<FooterProps> = ({
 
               {status && (
                 <StatusTag
-                  {...(status.href ? { href: status.href } : {})}
+                  {...(status.href ? { href: safeHref(status.href) } : {})}
                   className={clsx(
                     "inline-flex h-7 w-fit items-center gap-2 rounded-full border border-line bg-inset px-3 text-xs text-fg-soft shadow-highlight",
                     status.href && "ui-interactive hover:border-line-strong hover:text-fg",
@@ -73,7 +74,7 @@ const Footer: React.FC<FooterProps> = ({
                   {socials.map((social) => (
                     <a
                       key={social.href}
-                      href={social.href}
+                      href={safeHref(social.href)}
                       aria-label={social.label}
                       title={social.label}
                       target={social.href.startsWith("http") ? "_blank" : undefined}
