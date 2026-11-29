@@ -40,6 +40,8 @@
     "preview": "vite preview",
     "test": "vitest",
     "prepare": "npm run build",
+    "audit": "npm audit --audit-level=moderate",
+    "audit:prod": "npm audit --omit=dev --audit-level=low",
     "prepublishonly": "npm run build && npm run test && npm run lint",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
