@@ -1,5 +1,3 @@
-import type { codeToTokens } from "shiki";
-
 type CodeLanguage =
   | "tsx"
   | "typescript"
@@ -25,6 +23,14 @@ interface CodeSnippetProps {
   className?: string;
 }
 
-type TokenResult = Awaited<ReturnType<typeof codeToTokens>>;
+interface ThemedToken {
+  content: string;
+  htmlStyle?: Record<string, string>;
+  fontStyle?: number;
+}
 
-export type { CodeSnippetProps, CodeLanguage, TokenResult };
+interface TokenResult {
+  tokens: ThemedToken[][];
+}
+
+export type { CodeSnippetProps, CodeLanguage, ThemedToken, TokenResult };

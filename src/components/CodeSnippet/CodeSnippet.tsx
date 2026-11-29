@@ -1,8 +1,7 @@
 import { Check, Copy } from "lucide-react";
-import { codeToTokens } from "shiki";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { IconButton } from "../IconButton";
-import type { CodeSnippetProps, TokenResult } from "./CodeSnippet.types";
+import type { CodeSnippetProps, ThemedToken, TokenResult } from "./CodeSnippet.types";
 
 const CodeSnippet: React.FC<CodeSnippetProps> = ({
   code,
@@ -19,15 +18,20 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
 
     setTokens(null);
 
-    codeToTokens(code, {
-      lang: language,
-      themes: { light: "github-light", dark: "vesper" },
-      defaultColor: false,
-    }).then((result) => {
-      if (!cancelled) {
-        setTokens(result);
-      }
-    });
+    import("shiki")
+      .then(({ codeToTokens }) =>
+        codeToTokens(code, {
+          lang: language,
+          themes: { light: "github-light", dark: "vesper" },
+          defaultColor: false,
+        }),
+      )
+      .then((result) => {
+        if (!cancelled) {
+          setTokens(result);
+        }
+      })
+      .catch(() => undefined);
 
     return () => {
       cancelled = true;
@@ -43,6 +47,12 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
       setCopied(false);
     }, 1500);
   };
+
+  const plainLines = useMemo<ThemedToken[][]>(
+    () => code.split("\n").map((content) => [{ content }]),
+    [code],
+  );
+  const lines = tokens?.tokens ?? plainLines;
 
   const icon = copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />;
 
@@ -70,7 +80,7 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
 
       <pre className="nb-code min-w-0 overflow-x-auto p-4 [contain:inline-size] font-mono text-[13px] leading-6 text-fg-soft">
         <code>
-          {tokens?.tokens.map((line, lineIndex) => (
+          {lines.map((line, lineIndex) => (
             <span key={lineIndex} className="flex min-w-max">
               {showLineNumbers && (
                 <span

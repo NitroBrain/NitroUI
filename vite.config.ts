@@ -5,6 +5,7 @@ import { resolve } from "path";
 
 export default defineConfig(({ mode }) => ({
   plugins: [react()],
+  publicDir: mode === "demo" || mode === "development" ? "public" : false,
   build:
     mode === "demo"
       ? { outDir: "dist-demo" }
@@ -16,7 +17,7 @@ export default defineConfig(({ mode }) => ({
             fileName: (format) => `index.${format === "es" ? "mjs" : "cjs"}`,
           },
           rollupOptions: {
-            external: ["react", "react-dom"],
+            external: [/^react($|\/)/, /^react-dom($|\/)/, "clsx", /^lucide-react($|\/)/, /^shiki($|\/)/],
             output: {
               globals: {
                 react: "React",
