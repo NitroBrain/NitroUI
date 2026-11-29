@@ -102,7 +102,7 @@ const Carousel: React.FC<CarouselProps> = ({
 
   return (
     <div
-      className={`group/carousel relative w-full max-w-3xl mx-auto ui-surface overflow-hidden ${className}`}
+      className={`group/carousel relative w-full min-w-0 max-w-3xl mx-auto ui-surface overflow-hidden [contain:inline-size] ${className}`}
     >
       <div
         className="flex"

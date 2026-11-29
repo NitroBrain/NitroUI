@@ -176,7 +176,7 @@ export function DataTable<T extends Record<string, unknown>>({
         </div>
       )}
 
-      <div className="ui-surface w-full overflow-x-auto">
+      <div className="ui-surface w-full min-w-0 overflow-x-auto [contain:inline-size]">
         <table className="w-full min-w-[640px] border-collapse text-sm">
           <thead>
             <tr className="border-b border-line">

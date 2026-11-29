@@ -68,7 +68,7 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
         )}
       </header>
 
-      <pre className="nb-code overflow-x-auto p-4 font-mono text-[13px] leading-6 text-fg-soft">
+      <pre className="nb-code min-w-0 overflow-x-auto p-4 [contain:inline-size] font-mono text-[13px] leading-6 text-fg-soft">
         <code>
           {tokens?.tokens.map((line, lineIndex) => (
             <span key={lineIndex} className="flex min-w-max">

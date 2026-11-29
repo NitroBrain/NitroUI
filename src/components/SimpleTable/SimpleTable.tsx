@@ -17,7 +17,7 @@ export const SimpleTable = <T extends Record<string, React.ReactNode>>({
   rows,
   className = "",
 }: SimpleTableProps<T>) => (
-  <div className={clsx("ui-surface overflow-x-auto", className)}>
+  <div className={clsx("ui-surface min-w-0 overflow-x-auto [contain:inline-size]", className)}>
     <table className="w-full min-w-[560px] text-left text-sm">
       <thead className="text-fg-subtle">
         <tr>
