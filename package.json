@@ -9,6 +9,13 @@
     "type": "git",
     "url": "https://github.com/NitroBrain/NitroUI"
   },
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "design-system",
+    "tailwind"
+  ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -17,7 +24,15 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./tailwind": {
+      "types": "./dist/tailwind-preset.d.ts",
+      "import": "./dist/tailwind-preset.mjs",
+      "require": "./dist/tailwind-preset.cjs"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"
@@ -25,16 +40,9 @@
   "sideEffects": [
     "*.css"
   ],
-  "keywords": [
-    "react",
-    "ui",
-    "components",
-    "design-system",
-    "tailwind"
-  ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build && tsc -p tsconfig.lib.json --emitDeclarationOnly",
+    "build": "vite build && tsc -p tsconfig.lib.json --emitDeclarationOnly && node scripts/build-css.mjs",
     "build:demo": "vite build --mode demo",
     "lint": "eslint .",
     "preview": "vite preview",
