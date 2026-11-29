@@ -5,9 +5,13 @@
   "description": "Modern minimal React UI component library",
   "license": "MIT",
   "author": "NitroBrain",
+  "homepage": "https://ui.nitrobrain.dev",
   "repository": {
     "type": "git",
     "url": "https://github.com/NitroBrain/NitroUI"
+  },
+  "bugs": {
+    "url": "https://github.com/NitroBrain/NitroUI/issues"
   },
   "keywords": [
     "react",
@@ -40,6 +44,9 @@
   "sideEffects": [
     "*.css"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build && tsc -p tsconfig.lib.json --emitDeclarationOnly && node scripts/build-css.mjs",
@@ -61,20 +68,14 @@
   "peerDependencies": {
     "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
     "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
-    "tailwindcss": "^3.0.0 || ^4.0.0",
-    "shiki": "^4.4.3"
+    "shiki": "^4.4.3",
+    "tailwindcss": "^3.4.0"
   },
   "peerDependenciesMeta": {
-    "react": {
-      "optional": false
-    },
-    "react-dom": {
-      "optional": false
-    },
-    "tailwindcss": {
+    "shiki": {
       "optional": true
     },
-    "shiki": {
+    "tailwindcss": {
       "optional": true
     }
   },
