@@ -61,7 +61,11 @@ export const Combobox: React.FC<ComboboxProps> = ({
 
   const groups = filtered.reduce<Record<string, ComboboxOption[]>>((acc, opt) => {
     const key = opt.group ?? "__ungrouped__";
-    if (!acc[key]) acc[key] = [];
+
+    if (!acc[key]) {
+      acc[key] = [];
+    }
+
     acc[key].push(opt);
     return acc;
   }, {});
@@ -77,7 +81,10 @@ export const Combobox: React.FC<ComboboxProps> = ({
   }, []);
 
   const handleSelect = (opt: ComboboxOption) => {
-    if (opt.disabled) return;
+    if (opt.disabled) {
+      return;
+    }
+
     onChange?.(opt.value === value ? null : opt.value);
     close();
   };
@@ -88,19 +95,31 @@ export const Combobox: React.FC<ComboboxProps> = ({
   };
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      return;
+    }
+
     const handler = (e: MouseEvent) => {
-      if (!containerRef.current?.contains(e.target as Node)) close();
+      if (!containerRef.current?.contains(e.target as Node)) {
+        close();
+      }
     };
+
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, [isOpen, close]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      return;
+    }
+
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
+      if (e.key === "Escape") {
+        close();
+      }
     };
+
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
   }, [isOpen, close]);

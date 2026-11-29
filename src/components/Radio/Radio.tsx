@@ -109,7 +109,9 @@ export const Radio: React.FC<RadioProps> = ({
   const disabled = propDisabled ?? ctx?.disabled ?? false;
 
   const handleChange = () => {
-    if (!disabled) ctx?.onChange(value);
+    if (!disabled) {
+      ctx?.onChange(value);
+    }
   };
 
   return (

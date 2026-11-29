@@ -53,18 +53,29 @@ export const TagInput: React.FC<TagInputProps> = ({
   const separators = Array.isArray(separator) ? separator : [separator];
 
   const setTags = (next: TagInputTag[]) => {
-    if (!isControlled) setInternalTags(next);
+    if (!isControlled) {
+      setInternalTags(next);
+    }
+
     onChange?.(next);
   };
 
   const addTag = (raw: string) => {
     const label = raw.trim();
-    if (!label) return;
-    if (maxTags && tags.length >= maxTags) return;
+
+    if (!label) {
+      return;
+    }
+
+    if (maxTags && tags.length >= maxTags) {
+      return;
+    }
+
     if (!allowDuplicates && tags.some((t) => t.label.toLowerCase() === label.toLowerCase())) {
       setInputValue("");
       return;
     }
+
     setTags([...tags, { id: Math.random().toString(36).slice(2), label }]);
     setInputValue("");
   };
@@ -79,6 +90,7 @@ export const TagInput: React.FC<TagInputProps> = ({
       addTag(inputValue);
       return;
     }
+
     if (e.key === "Backspace" && !inputValue && tags.length > 0) {
       removeTag(tags[tags.length - 1].id);
     }
@@ -87,12 +99,14 @@ export const TagInput: React.FC<TagInputProps> = ({
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
     const commaSeps = separators.filter((s) => s !== "Enter");
+
     for (const sep of commaSeps) {
       if (val.endsWith(sep)) {
         addTag(val.slice(0, -sep.length));
         return;
       }
     }
+
     setInputValue(val);
   };
 

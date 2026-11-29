@@ -66,12 +66,15 @@ const Drawer: React.FC<DrawerProps> = ({
         setIsOpen(false);
       }
     };
+
     if (typeof document === "undefined") {
       return;
     }
+
     if (isOpen) {
       document.addEventListener("mousedown", handleClickOutside);
     }
+
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isOpen]);
 

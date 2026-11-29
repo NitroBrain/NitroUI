@@ -86,7 +86,9 @@ export const Checkbox: React.FC<CheckboxProps> = ({
           onChange={(e) => onChange?.(e.target.checked)}
           className="sr-only"
           ref={(el) => {
-            if (el) el.indeterminate = indeterminate;
+            if (el) {
+              el.indeterminate = indeterminate;
+            }
           }}
         />
         {indeterminate ? (

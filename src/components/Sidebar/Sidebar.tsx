@@ -22,7 +22,10 @@ function useMediaQuery(query: string) {
       window.matchMedia(query).matches,
   );
   useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return;
+    }
+
     const media = window.matchMedia(query);
     const update = () => setMatches(media.matches);
     update();
@@ -81,7 +84,10 @@ const Sidebar: React.FC<SidebarProps> = ({
   const mobileOpen = controlledMobileOpen ?? internalMobileOpen;
   const setMobileOpen = useCallback(
     (open: boolean) => {
-      if (controlledMobileOpen === undefined) setInternalMobileOpen(open);
+      if (controlledMobileOpen === undefined) {
+        setInternalMobileOpen(open);
+      }
+
       onMobileOpenChange?.(open);
     },
     [controlledMobileOpen, onMobileOpenChange],
@@ -94,18 +100,32 @@ const Sidebar: React.FC<SidebarProps> = ({
   const closeDrawer = useCallback(() => setMobileOpen(false), [setMobileOpen]);
 
   useEffect(() => {
-    if (!drawerMode) return;
-    if (drawerRef.current) drawerRef.current.inert = !mobileOpen;
-    if (!mobileOpen) return;
+    if (!drawerMode) {
+      return;
+    }
+
+    if (drawerRef.current) {
+      drawerRef.current.inert = !mobileOpen;
+    }
+
+    if (!mobileOpen) {
+      return;
+    }
+
     const previousOverflow = document.body.style.overflow;
     const previousRootOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
     closeButtonRef.current?.focus({ preventScroll: true });
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeDrawer();
+      if (e.key === "Escape") {
+        closeDrawer();
+      }
     };
+
     document.addEventListener("keydown", onKeyDown);
+
     return () => {
       document.body.style.overflow = previousOverflow;
       document.documentElement.style.overflow = previousRootOverflow;
@@ -115,6 +135,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const [openSubmenus, setOpenSubmenus] = useState<Set<string>>(() => {
     const initial = new Set<string>();
+
     if (activeItemId) {
       sections.forEach((sec) => {
         sec.items.forEach((item) => {
@@ -124,6 +145,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         });
       });
     }
+
     return initial;
   });
 
@@ -135,7 +157,11 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const updateFade = useCallback(() => {
     const el = navRef.current;
-    if (!el) return;
+
+    if (!el) {
+      return;
+    }
+
     const top = el.scrollTop > 1;
     const bottom = el.scrollTop + el.clientHeight < el.scrollHeight - 1;
     setFade((prev) => (prev.top === top && prev.bottom === bottom ? prev : { top, bottom }));
@@ -143,9 +169,17 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   useEffect(() => {
     const el = navRef.current;
-    if (!el) return;
+
+    if (!el) {
+      return;
+    }
+
     updateFade();
-    if (typeof ResizeObserver === "undefined") return;
+
+    if (typeof ResizeObserver === "undefined") {
+      return;
+    }
+
     const observer = new ResizeObserver(updateFade);
     observer.observe(el);
     Array.from(el.children).forEach((child) => observer.observe(child));
@@ -158,19 +192,29 @@ const Sidebar: React.FC<SidebarProps> = ({
   const activeSocials = socials ?? defaultSocialsList;
 
   const toggleCollapse = () => {
-    if (!collapsible) return;
+    if (!collapsible) {
+      return;
+    }
+
     const next = !isCollapsed;
+
     if (!isControlled) {
       setInternalCollapsed(next);
     }
+
     onCollapseChange?.(next);
   };
 
   const toggleSubmenu = (id: string) => {
     setOpenSubmenus((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
+
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+
       return next;
     });
   };
@@ -178,19 +222,28 @@ const Sidebar: React.FC<SidebarProps> = ({
   const isActive = (id?: string) => Boolean(id && id === activeItemId);
 
   const handleItemClick = (item: NavItem, hasChildren: boolean) => {
-    if (item.disabled) return;
+    if (item.disabled) {
+      return;
+    }
+
     if (hasChildren) {
       if (isCollapsed) {
         setHoveredItemId(item.id);
       } else {
         toggleSubmenu(item.id);
       }
+
       return;
     }
 
     onItemSelect?.(item.id, item);
-    if (drawerMode) closeDrawer();
+
+    if (drawerMode) {
+      closeDrawer();
+    }
+
     const href = safeHref(item.href);
+
     if (href && typeof window !== "undefined") {
       if (item.target === "_blank") {
         window.open(href, "_blank", "noopener,noreferrer");
@@ -201,11 +254,19 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const handleChildClick = (child: NavItem) => {
-    if (child.disabled) return;
+    if (child.disabled) {
+      return;
+    }
+
     onItemSelect?.(child.id, child);
-    if (drawerMode) closeDrawer();
+
+    if (drawerMode) {
+      closeDrawer();
+    }
+
     setHoveredItemId(null);
     const href = safeHref(child.href);
+
     if (href && typeof window !== "undefined") {
       if (child.target === "_blank") {
         window.open(href, "_blank", "noopener,noreferrer");
@@ -216,7 +277,9 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const renderBadge = (badgeProp?: NavItemBadgeProp, inCollapsed = false) => {
-    if (badgeProp === undefined || badgeProp === null) return null;
+    if (badgeProp === undefined || badgeProp === null) {
+      return null;
+    }
 
     if (typeof badgeProp === "number" || typeof badgeProp === "string") {
       if (inCollapsed) {
@@ -226,6 +289,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           </span>
         );
       }
+
       return (
         <span
           className={clsx(
@@ -263,6 +327,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           </span>
         );
       }
+
       return (
         <span
           className={clsx(
@@ -279,7 +344,10 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const renderIcon = (icon: React.ElementType | React.ReactNode, active: boolean) => {
-    if (!icon) return null;
+    if (!icon) {
+      return null;
+    }
+
     if (typeof icon === "function" || (typeof icon === "object" && "render" in (icon as object))) {
       const IconComponent = icon as React.ElementType;
       return (
@@ -291,6 +359,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         />
       );
     }
+
     return <span className="h-4 w-4 shrink-0 flex items-center justify-center">{icon}</span>;
   };
 
@@ -363,7 +432,10 @@ const Sidebar: React.FC<SidebarProps> = ({
               type="button"
               onClick={() => {
                 onClose?.();
-                if (drawerMode) closeDrawer();
+
+                if (drawerMode) {
+                  closeDrawer();
+                }
               }}
               aria-label="Close sidebar"
               className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg transition-colors"
@@ -446,7 +518,10 @@ const Sidebar: React.FC<SidebarProps> = ({
                     key={item.id}
                     className="relative w-full"
                     onMouseEnter={(e) => {
-                      if (!isCollapsed) return;
+                      if (!isCollapsed) {
+                        return;
+                      }
+
                       const rect = e.currentTarget.getBoundingClientRect();
                       setFlyoutPos({ top: rect.top, left: rect.right });
                       setHoveredItemId(item.id);
@@ -679,7 +754,9 @@ const Sidebar: React.FC<SidebarProps> = ({
     </aside>
   );
 
-  if (!drawerMode) return panel;
+  if (!drawerMode) {
+    return panel;
+  }
 
   const bar = mobileBar ? (
     <div
@@ -708,7 +785,9 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const spacer = mobileBar ? <div aria-hidden="true" className="h-14 shrink-0" /> : null;
 
-  if (typeof document === "undefined") return spacer;
+  if (typeof document === "undefined") {
+    return spacer;
+  }
 
   return (
     <>

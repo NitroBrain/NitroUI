@@ -79,7 +79,10 @@ const roundedStyles: Record<BorderRadius, string> = {
 };
 
 const renderIcon = (icon: NavItem["icon"], className: string) => {
-  if (!icon) return null;
+  if (!icon) {
+    return null;
+  }
+
   if (
     typeof icon === "function" ||
     (typeof icon === "object" && icon !== null && "render" in icon)
@@ -87,6 +90,7 @@ const renderIcon = (icon: NavItem["icon"], className: string) => {
     const Icon = icon as React.ElementType;
     return <Icon className={className} aria-hidden="true" />;
   }
+
   return <span className={clsx("inline-flex", className)}>{icon as React.ReactNode}</span>;
 };
 
@@ -132,25 +136,38 @@ const Navbar: React.FC<NavbarProps> = ({
 
   const handleSearchChange = (value: string) => {
     onSearchChange?.(value);
+
     if (searchValue === undefined) {
       setInternalSearchQuery(value);
     }
   };
 
   useEffect(() => {
-    if (menuRef.current) menuRef.current.inert = !isOpen;
+    if (menuRef.current) {
+      menuRef.current.inert = !isOpen;
+    }
   }, [isOpen]);
 
   useEffect(() => {
-    if (!isOpen || typeof document === "undefined") return;
+    if (!isOpen || typeof document === "undefined") {
+      return;
+    }
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
     };
+
     const onPointerDown = (e: PointerEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) setIsOpen(false);
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
     };
+
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
+
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
@@ -158,13 +175,17 @@ const Navbar: React.FC<NavbarProps> = ({
   }, [isOpen]);
 
   useEffect(() => {
-    if (!search || !shortcutKey || typeof document === "undefined") return;
+    if (!search || !shortcutKey || typeof document === "undefined") {
+      return;
+    }
+
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === shortcutKey) {
         e.preventDefault();
         searchRef.current?.focus();
       }
     };
+
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [search, shortcutKey]);

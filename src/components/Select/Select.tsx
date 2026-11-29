@@ -41,13 +41,20 @@ const Select: React.FC<SelectProps> = ({
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      return;
+    }
+
     const onPointerDown = (e: MouseEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setIsOpen(false);
+      if (!rootRef.current?.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
     };
+
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKey);
+
     return () => {
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKey);

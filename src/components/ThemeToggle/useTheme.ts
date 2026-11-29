@@ -19,20 +19,34 @@ const persist = (theme: Theme) => {
 };
 
 export function getTheme(): Theme {
-  if (typeof document === "undefined") return "dark";
+  if (typeof document === "undefined") {
+    return "dark";
+  }
+
   const current = document.documentElement.dataset.theme;
-  if (isTheme(current)) return current;
+
+  if (isTheme(current)) {
+    return current;
+  }
+
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (isTheme(stored)) return stored;
+
+    if (isTheme(stored)) {
+      return stored;
+    }
   } catch {
     return "dark";
   }
+
   return "dark";
 }
 
 export function setTheme(theme: Theme) {
-  if (typeof document === "undefined") return;
+  if (typeof document === "undefined") {
+    return;
+  }
+
   document.documentElement.dataset.theme = theme;
   persist(theme);
   window.dispatchEvent(new CustomEvent<Theme>(EVENT, { detail: theme }));

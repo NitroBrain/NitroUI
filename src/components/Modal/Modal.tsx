@@ -34,18 +34,23 @@ const Modal: React.FC<ModalProps> = ({
         onClose();
       }
     };
+
     if (typeof document === "undefined") {
       return;
     }
+
     if (isOpen) {
       document.addEventListener("keydown", handleEsc);
     }
+
     return () => {
       document.removeEventListener("keydown", handleEsc);
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen) {
+    return null;
+  }
 
   const modalContent = (
     <div

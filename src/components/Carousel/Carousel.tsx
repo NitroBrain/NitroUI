@@ -34,7 +34,10 @@ const Carousel: React.FC<CarouselProps> = ({
   const currentIndex = count ? position % count : 0;
 
   useEffect(() => {
-    if (!loops || position !== count) return;
+    if (!loops || position !== count) {
+      return;
+    }
+
     const t = setTimeout(() => {
       setAnimated(false);
       setPosition(0);
@@ -53,6 +56,7 @@ const Carousel: React.FC<CarouselProps> = ({
       setPosition(position - 1);
       return;
     }
+
     setAnimated(false);
     setPosition(count);
     requestAnimationFrame(() =>
@@ -69,7 +73,10 @@ const Carousel: React.FC<CarouselProps> = ({
   };
 
   useEffect(() => {
-    if (!autoSlide || !loops) return;
+    if (!autoSlide || !loops) {
+      return;
+    }
+
     const interval = setInterval(goToNext, autoSlideInterval);
     return () => clearInterval(interval);
   }, [autoSlide, autoSlideInterval, loops, goToNext]);
@@ -98,7 +105,9 @@ const Carousel: React.FC<CarouselProps> = ({
     return `${prefix}-node`;
   };
 
-  if (!items || items.length === 0) return null;
+  if (!items || items.length === 0) {
+    return null;
+  }
 
   return (
     <div

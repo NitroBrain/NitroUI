@@ -52,7 +52,10 @@ export const Popover: React.FC<PopoverProps> & {
 
   const setOpen = useCallback(
     (val: boolean) => {
-      if (!isControlled) setUncontrolledOpen(val);
+      if (!isControlled) {
+        setUncontrolledOpen(val);
+      }
+
       onOpenChange?.(val);
     },
     [isControlled, onOpenChange],
@@ -63,22 +66,33 @@ export const Popover: React.FC<PopoverProps> & {
   const toggle = useCallback(() => setOpen(!isOpen), [setOpen, isOpen]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      return;
+    }
+
     const handler = (e: MouseEvent) => {
       const target = e.target as Node;
+
       if (!triggerRef.current?.contains(target) && !contentRef.current?.contains(target)) {
         close();
       }
     };
+
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, [isOpen, close]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      return;
+    }
+
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
+      if (e.key === "Escape") {
+        close();
+      }
     };
+
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
   }, [isOpen, close]);
@@ -103,7 +117,11 @@ export interface PopoverTriggerProps {
 
 const PopoverTriggerComponent: React.FC<PopoverTriggerProps> = ({ children }) => {
   const ctx = useContext(PopoverContext);
-  if (!ctx) throw new Error("<Popover.Trigger> must be inside <Popover>");
+
+  if (!ctx) {
+    throw new Error("<Popover.Trigger> must be inside <Popover>");
+  }
+
   const trigger = children as React.ReactElement<{
     onClick?: (event: React.MouseEvent) => void;
   }>;
@@ -147,8 +165,14 @@ const PopoverContent: React.FC<PopoverContentProps> = ({
   className = "",
 }) => {
   const ctx = useContext(PopoverContext);
-  if (!ctx) throw new Error("<Popover.Content> must be inside <Popover>");
-  if (!ctx.isOpen) return null;
+
+  if (!ctx) {
+    throw new Error("<Popover.Content> must be inside <Popover>");
+  }
+
+  if (!ctx.isOpen) {
+    return null;
+  }
 
   const content = (
     <div

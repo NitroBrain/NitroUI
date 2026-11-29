@@ -103,19 +103,31 @@ export const DatePicker: React.FC<DatePickerProps> = ({
       : "";
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      return;
+    }
+
     const handler = (e: MouseEvent) => {
-      if (!containerRef.current?.contains(e.target as Node)) setIsOpen(false);
+      if (!containerRef.current?.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
     };
+
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, [isOpen]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      return;
+    }
+
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
     };
+
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
   }, [isOpen]);
@@ -124,24 +136,37 @@ export const DatePicker: React.FC<DatePickerProps> = ({
     if (viewMonth === 0) {
       setViewMonth(11);
       setViewYear((y) => y - 1);
-    } else setViewMonth((m) => m - 1);
+    } else {
+      setViewMonth((m) => m - 1);
+    }
   };
 
   const nextMonth = () => {
     if (viewMonth === 11) {
       setViewMonth(0);
       setViewYear((y) => y + 1);
-    } else setViewMonth((m) => m + 1);
+    } else {
+      setViewMonth((m) => m + 1);
+    }
   };
 
   const isOutOfRange = (d: Date) => {
-    if (minDate && d < minDate) return true;
-    if (maxDate && d > maxDate) return true;
+    if (minDate && d < minDate) {
+      return true;
+    }
+
+    if (maxDate && d > maxDate) {
+      return true;
+    }
+
     return false;
   };
 
   const handleDayClick = (day: Date) => {
-    if (isOutOfRange(day)) return;
+    if (isOutOfRange(day)) {
+      return;
+    }
+
     if (isSingle) {
       onChange?.(day);
       setIsOpen(false);
@@ -170,10 +195,14 @@ export const DatePicker: React.FC<DatePickerProps> = ({
     ...Array(firstDow).fill(null),
     ...Array.from({ length: daysInMonth }, (_, i) => new Date(viewYear, viewMonth, i + 1)),
   ];
-  while (cells.length % 7 !== 0) cells.push(null);
+
+  while (cells.length % 7 !== 0) {
+    cells.push(null);
+  }
 
   const getDayState = (day: Date) => {
     const out = isOutOfRange(day);
+
     if (isSingle) {
       return {
         selected: !!(single && sameDay(day, single)),
@@ -183,6 +212,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         out,
       };
     }
+
     const [s, e] = range ?? [null, null];
     const effectiveEnd =
       rangeAnchor && hoverDate && !e ? (hoverDate >= rangeAnchor ? hoverDate : rangeAnchor) : e;
@@ -277,7 +307,10 @@ export const DatePicker: React.FC<DatePickerProps> = ({
 
           <div className="grid grid-cols-7 gap-y-0.5">
             {cells.map((day, i) => {
-              if (!day) return <div key={i} />;
+              if (!day) {
+                return <div key={i} />;
+              }
+
               const isToday = sameDay(day, today);
               const { selected, inRange, isStart, isEnd, out } = getDayState(day);
 
@@ -321,6 +354,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
               type="button"
               onClick={() => {
                 const t = new Date();
+
                 if (isSingle) {
                   onChange?.(t);
                   setIsOpen(false);

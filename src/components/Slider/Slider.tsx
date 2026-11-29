@@ -73,7 +73,10 @@ export const Slider: React.FC<SliderProps> = ({
 
   const setValue = useCallback(
     (v: number | [number, number]) => {
-      if (!isControlled) setInternalValue(v);
+      if (!isControlled) {
+        setInternalValue(v);
+      }
+
       onChange?.(v);
     },
     [isControlled, onChange],
@@ -93,6 +96,7 @@ export const Slider: React.FC<SliderProps> = ({
       const v = clamp(snapToStep(Number(e.target.value), min, step), min, hi);
       setValue([v, hi]);
     };
+
     const handleHi = (e: React.ChangeEvent<HTMLInputElement>) => {
       const v = clamp(snapToStep(Number(e.target.value), min, step), lo, max);
       setValue([lo, v]);

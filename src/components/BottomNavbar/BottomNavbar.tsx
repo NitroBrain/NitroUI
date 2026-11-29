@@ -55,8 +55,7 @@ const accentStyles: Record<Variant, string> = {
 };
 
 const surfaceStyles: Record<NonNullable<BottomNavbarProps["surface"]>, string> = {
-  glass:
-    "border-overlay/[0.08] bg-elevated/80 backdrop-blur-xl backdrop-saturate-150 shadow-float",
+  glass: "border-overlay/[0.08] bg-elevated/80 backdrop-blur-xl backdrop-saturate-150 shadow-float",
   solid: "ui-elevated",
   muted: "border-line bg-inset shadow-highlight",
 };
@@ -66,7 +65,10 @@ const SLIDE_MS = 420;
 
 const layoutTrack = (track: HTMLElement, activeId: string): Rect | null => {
   const buttons = Array.from(track.querySelectorAll<HTMLElement>("[data-nav-item]"));
-  if (buttons.length === 0 || buttons.some((button) => button.offsetWidth === 0)) return null;
+
+  if (buttons.length === 0 || buttons.some((button) => button.offsetWidth === 0)) {
+    return null;
+  }
 
   const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
   const parts = buttons.map((button) => {
@@ -84,16 +86,21 @@ const layoutTrack = (track: HTMLElement, activeId: string): Rect | null => {
   track.style.minWidth = `${bases + gaps + Math.max(0, ...parts.map((part) => part.label))}px`;
 
   const content = parts.map((part) => part.base + (part.active ? part.label : 0));
-  const share = Math.max(0, track.clientWidth - content.reduce((a, b) => a + b, 0) - gaps) / parts.length;
+  const share =
+    Math.max(0, track.clientWidth - content.reduce((a, b) => a + b, 0) - gaps) / parts.length;
 
   let left = 0;
+
   for (let i = 0; i < parts.length; i++) {
     const width = content[i] + share;
+
     if (parts[i].active) {
       return { left, top: parts[i].button.offsetTop, width, height: parts[i].button.offsetHeight };
     }
+
     left += width + gap;
   }
+
   return null;
 };
 
@@ -127,14 +134,19 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
   useIsoLayoutEffect(() => {
     const track = trackRef.current;
     const pill = pillRef.current;
-    if (!track || !pill) return;
+
+    if (!track || !pill) {
+      return;
+    }
 
     const place = () => {
       const rect = layoutTrack(track, activeItemId);
+
       if (!rect) {
         pill.style.opacity = "0";
         return;
       }
+
       pill.style.opacity = "1";
       pill.style.transform = `translate(${rect.left}px, ${rect.top}px)`;
       pill.style.width = `${rect.width}px`;
@@ -142,20 +154,29 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
     };
 
     place();
-    if (typeof ResizeObserver === "undefined") return;
+
+    if (typeof ResizeObserver === "undefined") {
+      return;
+    }
+
     const observer = new ResizeObserver(place);
     observer.observe(track);
     return () => observer.disconnect();
   }, [activeItemId, items, showLabels]);
 
   useEffect(() => {
-    if (animate || typeof requestAnimationFrame === "undefined") return;
+    if (animate || typeof requestAnimationFrame === "undefined") {
+      return;
+    }
+
     const frame = requestAnimationFrame(() => setAnimate(true));
     return () => cancelAnimationFrame(frame);
   }, [animate]);
 
   const handleItemClick = (item: BottomNavbarItem) => {
-    if (item.disabled) return;
+    if (item.disabled) {
+      return;
+    }
 
     onItemClick?.(item);
     onValueChange?.(item.id);
@@ -165,8 +186,13 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
     }
 
     const href = safeHref(item.href);
-    if (!href || typeof window === "undefined") return;
+
+    if (!href || typeof window === "undefined") {
+      return;
+    }
+
     const target = href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
+
     if (target) {
       const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
       target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
@@ -176,7 +202,9 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
     }
   };
 
-  if (items.length === 0) return null;
+  if (items.length === 0) {
+    return null;
+  }
 
   return (
     <nav
@@ -201,10 +229,7 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
       <div
         className={clsx(
           floating
-            ? clsx(
-                "max-w-full rounded-[22px] border p-1.5",
-                surfaceStyles[surface],
-              )
+            ? clsx("max-w-full rounded-[22px] border p-1.5", surfaceStyles[surface])
             : "flex justify-center px-2 py-1.5",
           containerClassName,
         )}

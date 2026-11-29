@@ -17,18 +17,23 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLElement>(activeK
 
   const register = useCallback(
     (key: string) => (el: T | null) => {
-      if (el) itemRefs.current.set(key, el);
-      else itemRefs.current.delete(key);
+      if (el) {
+        itemRefs.current.set(key, el);
+      } else {
+        itemRefs.current.delete(key);
+      }
     },
     [],
   );
 
   const measure = useCallback(() => {
     const el = activeKey ? itemRefs.current.get(activeKey) : undefined;
+
     if (!el || el.offsetWidth === 0) {
       setRect(null);
       return;
     }
+
     const next = {
       left: el.offsetLeft,
       top: el.offsetTop,
@@ -51,14 +56,21 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLElement>(activeK
   }, [measure]);
 
   useEffect(() => {
-    if (!rect || animate || typeof requestAnimationFrame === "undefined") return;
+    if (!rect || animate || typeof requestAnimationFrame === "undefined") {
+      return;
+    }
+
     const id = requestAnimationFrame(() => setAnimate(true));
     return () => cancelAnimationFrame(id);
   }, [rect, animate]);
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || typeof ResizeObserver === "undefined") return;
+
+    if (!container || typeof ResizeObserver === "undefined") {
+      return;
+    }
+
     const observer = new ResizeObserver(() => measure());
     observer.observe(container);
     itemRefs.current.forEach((el) => observer.observe(el));

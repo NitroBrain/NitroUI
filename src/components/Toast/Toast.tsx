@@ -26,10 +26,12 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({
 
   const dismiss = useCallback((id: string) => {
     const timer = timers.current.get(id);
+
     if (timer) {
       clearTimeout(timer);
       timers.current.delete(id);
     }
+
     setToasts((prev) => prev.map((t) => (t.id === id ? { ...t, leaving: true } : t)));
     setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), EXIT_MS);
   }, []);
@@ -48,6 +50,7 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({
         const timer = setTimeout(() => dismiss(id), duration);
         timers.current.set(id, timer);
       }
+
       return id;
     },
     [dismiss, maxToasts],
@@ -61,6 +64,7 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({
 
   useEffect(() => {
     const pending = timers.current;
+
     return () => {
       pending.forEach((t) => clearTimeout(t));
     };
@@ -90,7 +94,10 @@ interface ToastContainerProps {
 }
 
 const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, position, onDismiss }) => {
-  if (typeof document === "undefined") return null;
+  if (typeof document === "undefined") {
+    return null;
+  }
+
   return createPortal(
     <div
       aria-live="polite"
@@ -133,6 +140,7 @@ const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss, fromTop }) => {
     const outer = requestAnimationFrame(() => {
       inner = requestAnimationFrame(() => setEntered(true));
     });
+
     return () => {
       cancelAnimationFrame(outer);
       cancelAnimationFrame(inner);

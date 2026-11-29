@@ -23,12 +23,14 @@ const isSymbolGlyph = (value: string) =>
 
 function resolveKey(key: KbdKey): { display: string; title?: string } {
   const normalized = key.toLowerCase();
+
   if (normalized in KBD_KEY_MAP) {
     return {
       display: KBD_KEY_MAP[normalized].symbol,
       title: KBD_KEY_MAP[normalized].title,
     };
   }
+
   return {
     display: key.length === 1 ? key.toUpperCase() : key,
   };

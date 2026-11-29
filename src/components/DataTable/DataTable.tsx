@@ -72,14 +72,20 @@ export function DataTable<T extends Record<string, unknown>>({
 
   const setSelected = useCallback(
     (rows: T[]) => {
-      if (!isControlled) setInternalSelected(rows);
+      if (!isControlled) {
+        setInternalSelected(rows);
+      }
+
       onSelectionChange?.(rows);
     },
     [isControlled, onSelectionChange],
   );
 
   const searched = useMemo(() => {
-    if (!query) return data;
+    if (!query) {
+      return data;
+    }
+
     const q = query.toLowerCase();
     const keys = searchKeys ?? (columns.map((c) => c.key) as (keyof T)[]);
     return data.filter((row) =>
@@ -92,7 +98,10 @@ export function DataTable<T extends Record<string, unknown>>({
   }, [data, query, searchKeys, columns]);
 
   const sorted = useMemo(() => {
-    if (!sortKey || !sortDir) return searched;
+    if (!sortKey || !sortDir) {
+      return searched;
+    }
+
     return [...searched].sort((a, b) => {
       const aVal = a[sortKey as keyof T];
       const bVal = b[sortKey as keyof T];
@@ -111,11 +120,13 @@ export function DataTable<T extends Record<string, unknown>>({
     if (sortKey !== key) {
       setSortKey(key);
       setSortDir("asc");
-    } else if (sortDir === "asc") setSortDir("desc");
-    else {
+    } else if (sortDir === "asc") {
+      setSortDir("desc");
+    } else {
       setSortKey(null);
       setSortDir(null);
     }
+
     setPage(1);
   };
 
@@ -136,14 +147,26 @@ export function DataTable<T extends Record<string, unknown>>({
   };
 
   const toggleAll = () => {
-    if (selected.length === paginated.length) setSelected([]);
-    else setSelected([...paginated]);
+    if (selected.length === paginated.length) {
+      setSelected([]);
+    } else {
+      setSelected([...paginated]);
+    }
   };
 
   const SortIcon = ({ col }: { col: DataTableColumnDef<T> }) => {
-    if (!col.sortable) return null;
-    if (sortKey !== col.key) return <ChevronsUpDown className="h-3.5 w-3.5 text-fg-faint" />;
-    if (sortDir === "asc") return <ChevronUp className="h-3.5 w-3.5 text-fg-soft" />;
+    if (!col.sortable) {
+      return null;
+    }
+
+    if (sortKey !== col.key) {
+      return <ChevronsUpDown className="h-3.5 w-3.5 text-fg-faint" />;
+    }
+
+    if (sortDir === "asc") {
+      return <ChevronUp className="h-3.5 w-3.5 text-fg-soft" />;
+    }
+
     return <ChevronDown className="h-3.5 w-3.5 text-fg-soft" />;
   };
 
@@ -186,9 +209,10 @@ export function DataTable<T extends Record<string, unknown>>({
                     type="checkbox"
                     checked={paginated.length > 0 && selected.length === paginated.length}
                     ref={(el) => {
-                      if (el)
+                      if (el) {
                         el.indeterminate =
                           selected.length > 0 && selected.length < paginated.length;
+                      }
                     }}
                     onChange={toggleAll}
                     className="h-3.5 w-3.5 rounded border-line-strong accent-primary"

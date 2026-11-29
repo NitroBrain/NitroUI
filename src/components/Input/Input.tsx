@@ -52,6 +52,7 @@ const Input: React.FC<InputProps> = ({
   const isPassword = type === "password";
   const isSearch = type === "search";
   let resolvedInputType = type;
+
   if (isPassword) {
     resolvedInputType = showPassword ? "text" : "password";
   }
