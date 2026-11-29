@@ -28,12 +28,13 @@ import { BottomNavbar } from "@nitrobrain/ui";
 - `value`: current active item id
 - `onValueChange`: callback for controlled navigation
 - `fixed`: pins the bar to the viewport bottom
-- `showLabels`: keeps labels visible with icons
+- `showLabels`: shows the active item's label next to its icon (default `true`); inactive items show icons only
 - `surface`: glass, solid, or muted treatment
 
 ## Behavior
 
-- the active item is visually emphasized
+- the active item expands into a raised pill that slides between items
+- links to `#section` anchors scroll smoothly instead of jumping
 - badges can be used for unread counts or alerts
 - safe area inset support keeps the control away from notches and home indicators
 

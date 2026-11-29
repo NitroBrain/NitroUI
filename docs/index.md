@@ -17,6 +17,7 @@ These pages describe the public component library only. They are not part of the
 - [Card](./card.md)
 - [Carousel](./carousel.md)
 - [Chip](./chip.md)
+- [CodeSnippet](./codesnippet.md)
 - [Divider](./divider.md)
 - [Drawer](./drawer.md)
 - [EmptyState](./emptystate.md)
@@ -40,6 +41,7 @@ These pages describe the public component library only. They are not part of the
 - [Stepper](./stepper.md)
 - [Switch](./switch.md)
 - [Tabs](./tabs.md)
+- [ThemeToggle](./themetoggle.md)
 - [Timeline](./timeline.md)
 - [Tooltip](./tooltip.md)
 

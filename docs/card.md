@@ -26,6 +26,8 @@ import { Card } from "@nitrobrain/ui";
 
 - `title`: card heading
 - `description`: short supporting copy
+- `eyebrow`: small monospace caption above the title
+- `icon`: icon shown in a raised tile in the top corner
 - `variant`: default, glass, gradient, minimal, or outlined
 - `size`: compact, medium, or large padding and width presets
 - `orientation`: vertical or horizontal layout
@@ -35,7 +37,8 @@ import { Card } from "@nitrobrain/ui";
 
 - the card can stack content vertically or position media beside content
 - image support is optional and can be omitted without changing the layout structure
-- the action button appears when a label is provided
+- the action button sits in a footer row with an arrow affordance
+- `buttonLabel` defaults to "Learn More"; pass an empty string to show only the arrow
 
 ## Accessibility
 

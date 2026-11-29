@@ -17,8 +17,44 @@ pnpm add @nitrobrain/ui
 yarn add @nitrobrain/ui
 ```
 
-> **Requires** React 16.8+. This library uses Tailwind CSS utility classes.
-> Make sure Tailwind is installed and configured in your project.
+Requires React 16.8 or newer.
+
+## Styles
+
+Pick one of the two setups.
+
+### Without Tailwind
+
+Import the prebuilt stylesheet once, at the root of your app:
+
+```tsx
+import "@nitrobrain/ui/styles.css";
+```
+
+It includes a small base reset (box sizing, borders, margins) so components render the same everywhere.
+
+### With Tailwind CSS 3.4
+
+Use the preset so NitroUI compiles into your own Tailwind build, with no duplicate reset and no class conflicts:
+
+```js
+// tailwind.config.js
+import nitroui from "@nitrobrain/ui/tailwind";
+
+export default {
+  presets: [nitroui],
+  content: ["./src/**/*.{js,ts,jsx,tsx}", "./node_modules/@nitrobrain/ui/dist/**/*.{js,mjs,cjs}"],
+};
+```
+
+```css
+/* your main CSS file */
+@import "@nitrobrain/ui/tailwind.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
 
 ## Quick Start
 
@@ -27,13 +63,47 @@ import { Button, Card, Input } from "@nitrobrain/ui";
 
 export default function App() {
   return (
-    <Card>
+    <Card
+      title="Join the beta"
+      description="Get early access to new components."
+      buttonLabel="Sign up"
+    >
       <Input placeholder="Enter your email" />
-      <Button variant="primary">Get Started</Button>
     </Card>
   );
 }
 ```
+
+## Themes
+
+Three themes ship built in: `dark` (default), `white`, and `nitro`. Set one with the `data-theme` attribute, the `ThemeToggle` component, or the `useTheme` hook:
+
+```tsx
+import { ThemeToggle, useTheme } from "@nitrobrain/ui";
+
+function Header() {
+  return <ThemeToggle />;
+}
+
+function DarkModeButton() {
+  const { theme, setTheme } = useTheme();
+  return <button onClick={() => setTheme(theme === "dark" ? "white" : "dark")}>{theme}</button>;
+}
+```
+
+To pick a theme without JavaScript, set it on the root element: `<html data-theme="white">`.
+
+The choice is saved to `localStorage` and restored on the next visit.
+
+## Code highlighting
+
+`CodeSnippet` highlights code with [shiki](https://shiki.style), which is an optional dependency. Install it to get syntax colors; without it, code renders as plain text.
+
+```bash
+npm install shiki
+```
+
+Shiki loads lazily the first time a `CodeSnippet` renders, so apps that never use it don't pay for it.
 
 ## Components
 
@@ -94,12 +164,12 @@ export default function App() {
 
 ### Interactive
 
-| Component     | Description                      |
-| ------------- | -------------------------------- |
-| `Accordion`   | Expand/collapse content sections |
-| `Carousel`    | Image / content slideshow        |
-| `SpeedDial`   | Floating action menu             |
-| `ThemeToggle` | Light/dark mode toggle           |
+| Component     | Description                           |
+| ------------- | ------------------------------------- |
+| `Accordion`   | Expand/collapse content sections      |
+| `Carousel`    | Image / content slideshow             |
+| `SpeedDial`   | Floating action menu                  |
+| `ThemeToggle` | Dark, white, and nitro theme switcher |
 
 ### Miscellaneous
 
@@ -149,12 +219,22 @@ export default function Layout() {
 }
 ```
 
+On screens narrower than `lg` (1024px), the sidebar turns into a slide-in drawer with its own compact top bar, so it works on mobile without a navbar. If your app already has a menu button, control the drawer yourself and hide the bar:
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<Sidebar sections={sections} mobileOpen={open} onMobileOpenChange={setOpen} mobileBar={false} />;
+```
+
+Use `mobileLayout="inline"` to keep the sidebar in the page flow on small screens instead.
+
 ## TypeScript
 
 All components are fully typed. Import prop types:
 
 ```ts
-import type { SidebarProps, NavItem, FooterProps, PostCardProps } from "@nitrobrain/ui";
+import type { SidebarProps, NavItem, CardProps, FooterProps, PostCardProps } from "@nitrobrain/ui";
 ```
 
 ## License

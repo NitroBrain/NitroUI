@@ -29,6 +29,11 @@ import { Sidebar } from "@nitrobrain/ui";
 - `onItemSelect`: selection handler
 - `defaultCollapsed`: initial collapsed state
 - `sticky`: keeps the sidebar in view while the page scrolls
+- `navHeader`: content between the logo and the item list, such as a search input
+- `mobileLayout`: `drawer` (default) or `inline` below the mobile breakpoint
+- `mobileBreakpoint`: `sm`, `md`, `lg` (default), or `xl`
+- `mobileOpen`, `defaultMobileOpen`, `onMobileOpenChange`: control the mobile drawer
+- `mobileBar`: shows the built-in mobile top bar with the open button (default `true`)
 - `logo`, `footer`, and className customization props
 
 ## Behavior
@@ -36,6 +41,9 @@ import { Sidebar } from "@nitrobrain/ui";
 - sections can be grouped under meaningful titles
 - the rail can collapse to a compact version
 - active state stays visible while navigating the app
+- below the mobile breakpoint the sidebar becomes a slide-in drawer with a compact, pinned top bar
+- the drawer closes on the close button, the backdrop, Escape, or when an item is picked, and locks page scroll while open
+- set `mobileBar={false}` when another control, such as a navbar button, opens the drawer
 
 ## Accessibility
 
