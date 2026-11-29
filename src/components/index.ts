@@ -1,5 +1,6 @@
 export { Button } from "./Button";
 export { Card } from "./Card";
+export type { CardProps } from "./Card";
 export { Accordion } from "./Accordion";
 export { Alert } from "./Alert";
 export { Carousel } from "./Carousel";
@@ -10,6 +11,13 @@ export { Navbar } from "./Navbar";
 export { BottomNavbar } from "./BottomNavbar";
 export { Select } from "./Select";
 export { Sidebar } from "./Sidebar";
+export type {
+  SidebarProps,
+  NavItem,
+  NavSection,
+  SidebarSocialLink,
+  SidebarSurface,
+} from "./Sidebar";
 export { SpeedDial } from "./SpeedDial";
 export { Switch } from "./Switch";
 export { Tabs } from "./Tabs";
@@ -39,7 +47,9 @@ export type { Theme } from "./ThemeToggle";
 export { InfoCard } from "./InfoCard";
 export { CodeSnippet } from "./CodeSnippet";
 export { PostCard } from "./PostCard";
+export type { CardProps as PostCardProps } from "./PostCard";
 export { Footer } from "./Footer";
+export type { FooterProps, FooterLink, FooterSection, FooterSocial, FooterStatus } from "./Footer";
 export { Kbd, KbdGroup, KbdRoot } from "./Kbd";
 export type { KbdProps, KbdGroupProps, KbdKey, KbdSize, KbdVariant } from "./Kbd";
 export { Checkbox } from "./Checkbox";

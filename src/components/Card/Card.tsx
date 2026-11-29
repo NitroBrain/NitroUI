@@ -6,7 +6,7 @@ import type { Orientation, Size } from "../../type/common";
 
 type Variant = "default" | "glass" | "gradient" | "minimal" | "outlined";
 
-interface CardProps {
+export interface CardProps {
   title: string;
   description: string;
   eyebrow?: string;
