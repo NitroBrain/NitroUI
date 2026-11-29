@@ -48,11 +48,8 @@
     "access": "public"
   },
   "scripts": {
-    "dev": "vite",
     "build": "vite build && tsc -p tsconfig.lib.json --emitDeclarationOnly && node scripts/build-css.mjs",
-    "build:demo": "vite build --mode demo",
     "lint": "eslint .",
-    "preview": "vite preview",
     "test": "vitest",
     "prepare": "npm run build",
     "audit": "npm audit --audit-level=moderate",
