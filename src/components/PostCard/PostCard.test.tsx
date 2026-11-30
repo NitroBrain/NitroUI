@@ -19,7 +19,7 @@ describe("PostCard", () => {
   it("renders the formatted view count", () => {
     render(<PostCard title="Starter" views={1500} date="2026-08-18T10:00:00Z" />);
 
-    expect(screen.getByText("1.5K Views")).toBeInTheDocument();
+    expect(screen.getByText("1.5K views")).toBeInTheDocument();
   });
 
   it("renders tags when provided", () => {
