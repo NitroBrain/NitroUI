@@ -1,4 +1,4 @@
-const token = (name) => `rgb(var(--nb-${name}) / <alpha-value>)`;
+const token = (name) => `rgb(from var(--nb-${name}) r g b / <alpha-value>)`;
 
 module.exports = {
   theme: {
