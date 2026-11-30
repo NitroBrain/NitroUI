@@ -25,7 +25,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
   return (
     <div
       className={clsx(
-        "animate-shimmer bg-[linear-gradient(90deg,rgb(var(--nb-overlay)/0.05)_0%,rgb(var(--nb-overlay)/0.1)_50%,rgb(var(--nb-overlay)/0.05)_100%)] bg-[length:200%_100%]",
+        "animate-shimmer bg-[linear-gradient(90deg,rgb(from_var(--nb-overlay)_r_g_b/0.05)_0%,rgb(from_var(--nb-overlay)_r_g_b/0.12)_50%,rgb(from_var(--nb-overlay)_r_g_b/0.05)_100%)] bg-[length:200%_100%]",
         defaultSize.shape,
         className,
       )}
