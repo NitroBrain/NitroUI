@@ -81,7 +81,7 @@ const Drawer: React.FC<DrawerProps> = ({
   const drawerContent = (
     <>
       <div
-        className={`fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 z-30 ${
+        className={`fixed inset-0 bg-black/60 transition-opacity duration-200 z-30 ${
           isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       />
