@@ -54,7 +54,7 @@ const Modal: React.FC<ModalProps> = ({
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-black/60 p-4 backdrop-blur-sm transition-opacity duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-black/60 p-4 transition-opacity duration-200"
       role="presentation"
     >
       <div
@@ -65,7 +65,7 @@ const Modal: React.FC<ModalProps> = ({
       >
         {title && (
           <div className="flex justify-between items-center gap-4 px-5 py-4 border-b border-line">
-            <h3 id="modal-title" className="text-base font-medium text-fg tracking-tight">
+            <h3 id="modal-title" className="text-base font-medium text-fg">
               {title}
             </h3>
             <button
