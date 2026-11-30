@@ -24,6 +24,7 @@ interface PopoverContextValue {
   toggle: () => void;
   triggerRef: React.RefObject<HTMLElement | null>;
   contentRef: React.RefObject<HTMLDivElement | null>;
+  placement?: PopoverPlacement;
 }
 
 const PopoverContext = createContext<PopoverContextValue | null>(null);
@@ -42,7 +43,15 @@ export interface PopoverProps {
 export const Popover: React.FC<PopoverProps> & {
   Trigger: typeof PopoverTriggerComponent;
   Content: typeof PopoverContent;
-} = ({ children, trigger = "click", defaultOpen = false, open: controlledOpen, onOpenChange }) => {
+} = ({
+  children,
+  placement: rootPlacement,
+  trigger = "click",
+  defaultOpen = false,
+  open: controlledOpen,
+  onOpenChange,
+  className = "",
+}) => {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const isControlled = controlledOpen !== undefined;
   const isOpen = isControlled ? controlledOpen! : uncontrolledOpen;
@@ -98,9 +107,11 @@ export const Popover: React.FC<PopoverProps> & {
   }, [isOpen, close]);
 
   return (
-    <PopoverContext.Provider value={{ isOpen, open, close, toggle, triggerRef, contentRef }}>
+    <PopoverContext.Provider
+      value={{ isOpen, open, close, toggle, triggerRef, contentRef, placement: rootPlacement }}
+    >
       <div
-        className="relative inline-flex"
+        className={clsx("relative inline-flex", className)}
         onMouseEnter={trigger === "hover" ? open : undefined}
         onMouseLeave={trigger === "hover" ? close : undefined}
       >
@@ -161,7 +172,7 @@ const placementStyles: Record<PopoverPlacement, string> = {
 
 const PopoverContent: React.FC<PopoverContentProps> = ({
   children,
-  placement = "bottom",
+  placement: explicitPlacement,
   className = "",
 }) => {
   const ctx = useContext(PopoverContext);
@@ -174,19 +185,25 @@ const PopoverContent: React.FC<PopoverContentProps> = ({
     return null;
   }
 
+  const resolvedPlacement = explicitPlacement ?? ctx.placement ?? "bottom";
+
   const content = (
     <div
       ref={ctx.contentRef}
       role="dialog"
       className={clsx(
         "absolute z-50 min-w-[200px]",
-        "animate-fade-up",
-        "ui-elevated rounded-xl p-1 text-sm text-fg-soft",
-        placementStyles[placement],
-        className,
+        placementStyles[resolvedPlacement],
       )}
     >
-      {children}
+      <div
+        className={clsx(
+          "animate-fade-up ui-elevated rounded-xl p-1 text-sm text-fg-soft",
+          className,
+        )}
+      >
+        {children}
+      </div>
     </div>
   );
 
