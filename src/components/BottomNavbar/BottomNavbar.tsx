@@ -55,9 +55,9 @@ const accentStyles: Record<Variant, string> = {
 };
 
 const surfaceStyles: Record<NonNullable<BottomNavbarProps["surface"]>, string> = {
-  glass: "border-overlay/[0.08] bg-elevated/80 backdrop-blur-xl backdrop-saturate-150 shadow-float",
+  glass: "border-line-strong bg-elevated/95 shadow-float",
   solid: "ui-elevated",
-  muted: "border-line bg-inset shadow-highlight",
+  muted: "border-line bg-inset",
 };
 
 const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
@@ -284,7 +284,7 @@ export const BottomNavbar: React.FC<BottomNavbarProps> = ({
                 >
                   {item.icon}
                   {typeof item.badge === "number" && item.badge > 0 && (
-                    <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full border border-primary bg-primary px-1 font-mono text-[9px] font-medium leading-none text-primary-fg shadow-[0_0_0_2px_rgb(var(--nb-elevated))]">
+                    <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full border border-primary bg-primary px-1 font-mono text-[11px] font-medium tabular-nums leading-none text-primary-fg">
                       {item.badge > 99 ? "99+" : item.badge}
                     </span>
                   )}
