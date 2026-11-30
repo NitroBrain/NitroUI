@@ -57,14 +57,14 @@ const accentStyles: Record<Variant, string> = {
 
 const dockSurfaceStyles: Record<NonNullable<NavbarProps["surface"]>, string> = {
   glass:
-    "border border-overlay/[0.08] bg-elevated/90 backdrop-blur-xl backdrop-saturate-150 shadow-float",
+    "border border-line-strong bg-elevated/80 backdrop-blur-md shadow-[0_8px_20px_-6px_rgb(0_0_0/calc(var(--nb-shadow)*0.45))]",
   solid: "ui-elevated",
-  muted: "border border-line bg-inset shadow-highlight",
+  muted: "border border-line bg-inset",
 };
 
 const barSurfaceStyles: Record<NonNullable<NavbarProps["surface"]>, string> = {
   glass:
-    "border border-overlay/[0.06] bg-surface/60 shadow-highlight backdrop-blur-xl backdrop-saturate-150",
+    "border border-line bg-surface/80 backdrop-blur-md shadow-[0_4px_16px_-6px_rgb(0_0_0/calc(var(--nb-shadow)*0.3))]",
   solid: "ui-surface",
   muted: "border border-line bg-inset",
 };
@@ -364,8 +364,8 @@ const Navbar: React.FC<NavbarProps> = ({
               className={clsx(
                 "max-h-[calc(100dvh-6rem)] space-y-1 overflow-y-auto overscroll-contain p-3",
                 floating
-                  ? "rounded-2xl border border-overlay/[0.08] bg-elevated shadow-float"
-                  : "border-b border-line bg-surface shadow-float",
+                  ? "rounded-2xl border border-overlay/[0.08] bg-elevated/90 backdrop-blur-md shadow-[0_8px_20px_-6px_rgb(0_0_0/calc(var(--nb-shadow)*0.45))]"
+                  : "border-b border-line bg-surface/90 backdrop-blur-md shadow-[0_4px_16px_-6px_rgb(0_0_0/calc(var(--nb-shadow)*0.3))]",
                 mobileMenuClassName,
               )}
             >
