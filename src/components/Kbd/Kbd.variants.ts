@@ -38,15 +38,15 @@ export const KBD_KEY_MAP: Record<string, KeyDefinition> = {
 };
 
 export const baseKbdStyles =
-  "inline-flex items-center justify-center gap-0.5 whitespace-nowrap font-mono font-medium leading-none tabular-nums tracking-tight align-middle select-none transition-[color,background-color,box-shadow,transform] duration-150";
+  "inline-flex items-center justify-center gap-0.5 whitespace-nowrap font-mono font-medium leading-none tabular-nums align-middle select-none transition-[color,background-color,border-color] duration-150";
 
 export const variantStyles: Record<KbdVariant, string> = {
   outline:
-    "text-fg-soft border border-overlay/[0.08] bg-gradient-to-b from-elevated-2 to-elevated shadow-[inset_0_1px_0_rgb(255_255_255/calc(0.08*var(--nb-hl))),inset_0_-1.5px_0_rgb(0_0_0/calc(0.35*var(--nb-sk))),0_1px_0_rgb(0_0_0/calc(0.55*var(--nb-sk))),0_2px_4px_-1px_rgb(0_0_0/calc(0.45*var(--nb-sk)))]",
+    "text-fg-soft border border-line-strong border-b-2 bg-elevated",
   subtle:
-    "text-fg-muted border border-overlay/[0.06] bg-overlay/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/calc(0.04*var(--nb-hl)))]",
+    "text-fg-muted border border-line bg-inset",
   solid:
-    "text-primary-fg border border-primary-hi/60 bg-primary bg-gradient-to-b from-primary-hi to-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.3),inset_0_-1.5px_0_rgb(0_0_0/calc(0.18*var(--nb-sk))),0_1px_0_rgb(0_0_0/calc(0.6*var(--nb-sk)))]",
+    "text-primary-fg border border-primary bg-primary",
   ghost:
     "text-fg-muted border border-transparent bg-transparent hover:bg-overlay/[0.06] hover:text-fg-soft",
 };
