@@ -17,36 +17,26 @@ export const Divider: React.FC<DividerProps> = ({
   if (orientation === "vertical") {
     return (
       <div
-        className={clsx(
-          "inline-block h-full w-px bg-gradient-to-b from-transparent via-line-strong to-transparent",
-          className,
-        )}
+        className={clsx("inline-block h-full w-px bg-line", className)}
         aria-hidden="true"
       />
     );
   }
 
   if (!label) {
-    return (
-      <hr
-        className={clsx(
-          "h-px w-full border-0 bg-gradient-to-r from-transparent via-line-strong to-transparent",
-          className,
-        )}
-      />
-    );
+    return <hr className={clsx("h-px w-full border-0 bg-line", className)} />;
   }
 
   return (
     <div
       className={clsx(
-        "flex w-full items-center gap-3 font-mono text-[11px] tracking-wide text-fg-subtle",
+        "flex w-full items-center gap-3 font-mono text-[11px] text-fg-subtle",
         className,
       )}
     >
-      <span className="h-px flex-1 bg-gradient-to-r from-transparent to-line-strong" />
+      <span className="h-px flex-1 bg-line" />
       <span>{label}</span>
-      <span className="h-px flex-1 bg-gradient-to-l from-transparent to-line-strong" />
+      <span className="h-px flex-1 bg-line" />
     </div>
   );
 };
