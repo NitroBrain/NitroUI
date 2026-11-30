@@ -113,7 +113,7 @@ const SpeedDial: React.FC<SpeedDialProps> = ({
       </button>
 
       <div
-        className={`absolute ${getDirectionStyles()} transition-all duration-300 ${
+        className={`absolute ${getDirectionStyles()} transition-[transform,opacity] duration-200 ${
           isOpen
             ? "opacity-100 translate-x-0 translate-y-0"
             : `opacity-0 ${getClosedTransform()} pointer-events-none`
@@ -122,17 +122,17 @@ const SpeedDial: React.FC<SpeedDialProps> = ({
         {actions.map((action, index) => (
           <button
             key={action.id}
-            className={`ui-elevated flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-fg-soft hover:text-fg hover:bg-elevated-2 ui-interactive ui-press transition-all duration-300 opacity-0 ${
+            className={`ui-elevated flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-fg-soft hover:text-fg hover:bg-elevated-2 ui-interactive ui-press opacity-0 ${
               isOpen ? "opacity-100" : ""
             }`}
-            style={{ transitionDelay: `${(index + 1) * 100}ms` }}
+            style={{ transitionDelay: `${(index + 1) * 50}ms` }}
             onClick={() => {
               action.onClick();
               setIsOpen(false);
             }}
           >
             <action.icon className="h-4 w-4 text-fg-subtle" />
-            <span className="text-sm tracking-tight">{action.label}</span>
+            <span className="text-sm">{action.label}</span>
           </button>
         ))}
       </div>
