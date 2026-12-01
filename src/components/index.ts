@@ -74,3 +74,5 @@ export { DataTable } from "./DataTable";
 export { DatePicker } from "./DatePicker";
 export { TagInput } from "./TagInput";
 export { Slider } from "./Slider";
+export { NotFound } from "./NotFound";
+export type { NotFoundProps, NotFoundLink } from "./NotFound";
