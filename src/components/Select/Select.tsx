@@ -21,11 +21,14 @@ const accentText: Record<Variant, string> = {
   text: "text-fg-soft",
 };
 
+type Placement = "top" | "bottom";
+
 interface SelectProps {
   options: SelectOption[];
   variant?: Variant;
   defaultOptionId?: string;
   className?: string;
+  placement?: Placement;
   onOptionSelect?: (id: string) => void;
 }
 
@@ -34,6 +37,7 @@ const Select: React.FC<SelectProps> = ({
   variant = "primary",
   defaultOptionId = options[0]?.id,
   className = "",
+  placement = "bottom",
   onOptionSelect,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -98,7 +102,12 @@ const Select: React.FC<SelectProps> = ({
       {isOpen && (
         <div
           role="listbox"
-          className="ui-elevated absolute left-0 right-0 z-30 mt-1.5 max-h-72 origin-top animate-fade-up overflow-auto p-1"
+          className={clsx(
+            "ui-elevated absolute left-0 right-0 z-30 max-h-72 origin-top overflow-auto p-1 z-1000",
+            placement === "top"
+              ? "bottom-full mb-1.5 origin-bottom animate-fade-down"
+              : "top-full mt-1.5 origin-top animate-fade-up",
+          )}
         >
           {options.map((option) => {
             const selected = selectedOptionId === option.id;

@@ -1,0 +1,42 @@
+@layer base {
+  [data-theme="cosmos"] {
+    color-scheme: dark;
+
+    --nb-canvas: #07070c;
+    --nb-surface: #10101b;
+    --nb-inset: #151524;
+    --nb-elevated: #1b1b2e;
+    --nb-elevated-2: #23233b;
+
+    --nb-line: #23233a;
+    --nb-line-strong: #373759;
+
+    --nb-fg: #f0effa;
+    --nb-fg-soft: #ceccf0;
+    --nb-fg-muted: #8c8ab8;
+    --nb-fg-subtle: #615f8a;
+    --nb-fg-faint: #41405e;
+
+    --nb-success: #34d399;
+    --nb-info: #38bdf8;
+    --nb-warning: #fbbf24;
+    --nb-help: #c084fc;
+    --nb-danger: #fb7185;
+    --nb-pink: #f472b6;
+
+    --nb-primary: #6366f1;
+    --nb-primary-hi: #818cf8;
+    --nb-primary-fg: #ffffff;
+
+    --nb-overlay: #ffffff;
+    --nb-shadow: 0.78;
+    --nb-sk: 1;
+    --nb-glow: 0;
+    --nb-hl: 0.6;
+
+    --nb-raise: #ffffff;
+    --nb-raise-a: 0.06;
+    --nb-raise-border: rgb(from var(--nb-raise) r g b / 0.08);
+    --nb-raise-border-b: transparent;
+  }
+}

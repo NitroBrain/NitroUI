@@ -42,7 +42,7 @@ export { Panel } from "./Panel";
 export { SegmentedControl } from "./SegmentedControl";
 export { SimpleTable } from "./SimpleTable";
 export { StatusDot } from "./StatusDot";
-export { ThemeToggle, useTheme, getTheme, setTheme, THEMES } from "./ThemeToggle";
+export { ThemeToggle, useTheme, getTheme, setTheme, THEMES, THEME_META } from "./ThemeToggle";
 export type { Theme } from "./ThemeToggle";
 export { InfoCard } from "./InfoCard";
 export { CodeSnippet } from "./CodeSnippet";

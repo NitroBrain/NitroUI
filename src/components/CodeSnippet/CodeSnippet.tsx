@@ -22,7 +22,7 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
       .then(({ codeToTokens }) =>
         codeToTokens(code, {
           lang: language,
-          themes: { light: "github-light", dark: "vesper" },
+          themes: { light: "github-light", dark: "one-dark-pro" },
           defaultColor: false,
         }),
       )
@@ -97,7 +97,8 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
                     key={tokenIndex}
                     style={{
                       ...(token.htmlStyle as React.CSSProperties),
-                      fontStyle: token.fontStyle === 1 ? "italic" : undefined,
+                      fontStyle: (token.fontStyle ?? 0) & 1 ? "italic" : undefined,
+                      fontWeight: (token.fontStyle ?? 0) & 2 ? 600 : undefined,
                     }}
                   >
                     {token.content}

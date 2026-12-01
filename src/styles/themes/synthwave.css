@@ -1,0 +1,42 @@
+@layer base {
+  [data-theme="synthwave"] {
+    color-scheme: dark;
+
+    --nb-canvas: #100819;
+    --nb-surface: #190e26;
+    --nb-inset: #211333;
+    --nb-elevated: #29183f;
+    --nb-elevated-2: #341f4f;
+
+    --nb-line: #341f4f;
+    --nb-line-strong: #4f3078;
+
+    --nb-fg: #f8eefa;
+    --nb-fg-soft: #dec7e8;
+    --nb-fg-muted: #a686b8;
+    --nb-fg-subtle: #785a8a;
+    --nb-fg-faint: #503b5e;
+
+    --nb-success: #34d399;
+    --nb-info: #22d3ee;
+    --nb-warning: #facc15;
+    --nb-help: #c084fc;
+    --nb-danger: #fb7185;
+    --nb-pink: #f43f8e;
+
+    --nb-primary: #f43f8e;
+    --nb-primary-hi: #fb6ba8;
+    --nb-primary-fg: #ffffff;
+
+    --nb-overlay: #ffffff;
+    --nb-shadow: 0.78;
+    --nb-sk: 1;
+    --nb-glow: 0;
+    --nb-hl: 0.6;
+
+    --nb-raise: #ffffff;
+    --nb-raise-a: 0.06;
+    --nb-raise-border: rgb(from var(--nb-raise) r g b / 0.08);
+    --nb-raise-border-b: transparent;
+  }
+}
