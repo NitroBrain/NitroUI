@@ -52,6 +52,18 @@ module.exports = {
           "monospace",
         ],
       },
+      borderRadius: {
+        sm: "var(--nb-radius-xs, 0.375rem)",
+        DEFAULT: "var(--nb-radius-xl, 1.375rem)",
+        md: "var(--nb-radius-sm, 0.5rem)",
+        lg: "var(--nb-radius-md, 0.75rem)",
+        xl: "var(--nb-radius-lg, 1rem)",
+        "2xl": "var(--nb-radius-xl, 1.375rem)",
+        "3xl": "var(--nb-radius-2xl, 2rem)",
+      },
+      borderWidth: {
+        DEFAULT: "var(--nb-border-width, 1px)",
+      },
       boxShadow: {
         highlight: "inset 0 1px 0 0 rgb(255 255 255 / calc(0.05 * var(--nb-hl)))",
         "highlight-strong": "inset 0 1px 0 0 rgb(255 255 255 / calc(0.1 * var(--nb-hl)))",
@@ -67,6 +79,10 @@ module.exports = {
           from: { opacity: "0", transform: "translateY(6px) scale(0.98)" },
           to: { opacity: "1", transform: "translateY(0) scale(1)" },
         },
+        "nb-fade-down": {
+          from: { opacity: "0", transform: "translateY(-6px) scale(0.98)" },
+          to: { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
         "nb-shimmer": {
           from: { backgroundPosition: "200% 0" },
           to: { backgroundPosition: "-200% 0" },
@@ -74,6 +90,7 @@ module.exports = {
       },
       animation: {
         "fade-up": "nb-fade-up 180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "fade-down": "nb-fade-down 180ms cubic-bezier(0.16, 1, 0.3, 1)",
         shimmer: "nb-shimmer 2.2s linear infinite",
       },
     },
