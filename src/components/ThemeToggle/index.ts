@@ -1,3 +1,3 @@
 export { default as ThemeToggle } from "./ThemeToggle";
 export * from "./ThemeToggle";
-export { useTheme, getTheme, setTheme, THEMES, type Theme } from "./useTheme";
+export { useTheme, getTheme, setTheme, THEMES, THEME_META, type Theme } from "./useTheme";
