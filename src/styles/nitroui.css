@@ -1,4 +1,5 @@
 @import "./themes/index.css";
+@import "./borders.css";
 
 @layer base {
   html {
@@ -47,13 +48,12 @@
   }
 
   .ui-control {
-    @apply rounded-xl border border-line bg-inset text-fg placeholder:text-fg-subtle
-      focus:border-line-strong focus:bg-elevated focus:outline-none focus:ring-2 focus:ring-overlay/[0.08];
+    @apply rounded-xl border border-line bg-inset text-fg placeholder:text-fg-subtle focus:border-line-strong focus:bg-elevated focus:outline-none focus:ring-2 focus:ring-overlay/[0.08];
   }
 
   .ui-active {
     @apply text-fg;
-    border: 1px solid var(--nb-raise-border);
+    border: var(--nb-border-width, 1px) solid var(--nb-raise-border);
     border-bottom-color: var(--nb-raise-border-b);
     background-color: rgb(from var(--nb-raise) r g b / var(--nb-raise-a));
   }
@@ -118,12 +118,15 @@ input[type="search"]::-webkit-search-results-decoration {
   .range-thumb {
     @apply h-5 outline-none;
   }
+
   .range-thumb.absolute {
     pointer-events: none;
   }
+
   .range-thumb::-webkit-slider-runnable-track {
     background: transparent;
   }
+
   .range-thumb::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
@@ -139,17 +142,21 @@ input[type="search"]::-webkit-search-results-decoration {
       background-color 150ms ease,
       transform 150ms ease;
   }
+
   .range-thumb:hover::-webkit-slider-thumb,
   .range-thumb:focus-visible::-webkit-slider-thumb {
     background: var(--nb-primary-hi);
   }
+
   .range-thumb:active::-webkit-slider-thumb {
     cursor: grabbing;
     transform: scale(0.95);
   }
+
   .range-thumb::-moz-range-track {
     background: transparent;
   }
+
   .range-thumb::-moz-range-thumb {
     pointer-events: auto;
     height: 16px;
@@ -166,6 +173,9 @@ input[type="search"]::-webkit-search-results-decoration {
   color: var(--shiki-dark);
 }
 
-[data-theme="white"] .nb-code span[style] {
+[data-theme="white"] .nb-code span[style],
+[data-theme="sky"] .nb-code span[style],
+[data-theme="desert"] .nb-code span[style],
+[data-theme="arctic"] .nb-code span[style] {
   color: var(--shiki-light);
 }
