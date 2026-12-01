@@ -27,6 +27,7 @@ import { Select } from "@nitrobrain/ui";
 - `options`: list of option items with `id`, `label`, and optional `icon`
 - `defaultOptionId`: initial selected option
 - `onOptionSelect`: selection handler
+- `placement`: `"bottom"` (default) or `"top"` to open the listbox above the trigger
 - `variant`: visual treatment token
 
 ## Behavior
