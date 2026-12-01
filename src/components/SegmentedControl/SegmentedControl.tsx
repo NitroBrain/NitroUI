@@ -21,7 +21,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
 }) => (
   <div
     className={clsx(
-      "inline-flex gap-0.5 rounded-xl border border-line bg-inset p-1 shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.4*var(--nb-sk)))]",
+      "inline-flex gap-1 rounded-xl border border-line bg-inset p-1",
       className,
     )}
     role="tablist"
@@ -36,7 +36,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
           aria-selected={active}
           onClick={() => onChange(item.id)}
           className={clsx(
-            "rounded-lg border px-3.5 py-1.5 text-[13px] ui-interactive ui-focus",
+            "rounded-lg border px-3 py-1.5 text-[13px] ui-interactive ui-focus",
             active ? "ui-active" : "border-transparent text-fg-subtle hover:text-fg-soft",
           )}
         >

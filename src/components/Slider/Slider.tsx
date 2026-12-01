@@ -121,7 +121,7 @@ export const Slider: React.FC<SliderProps> = ({
         <div className="relative flex items-center">
           <div
             className={clsx(
-              "absolute w-full bg-overlay/[0.06] rounded-full shadow-[inset_0_1px_1px_rgb(0_0_0/calc(0.5*var(--nb-sk)))]",
+              "absolute w-full bg-overlay/[0.08] rounded-full",
               trackSizes[size],
             )}
           >
@@ -208,13 +208,13 @@ export const Slider: React.FC<SliderProps> = ({
       <div className="relative flex items-center">
         <div
           className={clsx(
-            "absolute w-full bg-overlay/[0.06] rounded-full shadow-[inset_0_1px_1px_rgb(0_0_0/calc(0.5*var(--nb-sk)))]",
+            "absolute w-full bg-overlay/[0.08] rounded-full",
             trackSizes[size],
           )}
         >
           <div
             className={clsx(
-              "absolute left-0 rounded-full transition-all",
+              "absolute left-0 rounded-full",
               trackColors[variant],
               trackSizes[size],
             )}

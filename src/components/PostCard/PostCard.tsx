@@ -35,22 +35,17 @@ const PostCard: React.FC<CardProps> = ({
   return (
     <article
       className={clsx(
-        "group relative overflow-hidden rounded-2xl text-fg transition-[transform,border-color,background-color] duration-300 hover:-translate-y-0.5",
+        "group relative overflow-hidden rounded-2xl text-fg transition-[border-color,background-color] duration-150",
         variantStyles[variant],
         sizeStyles[size],
         orientationStyles[orientation],
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-overlay/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-      />
-
       {imageUrl && (
         <div
           className={clsx(
-            "relative overflow-hidden rounded-xl border border-line bg-inset shadow-highlight",
+            "relative overflow-hidden rounded-xl border border-line bg-inset",
             imageStyles[orientation],
           )}
         >
@@ -60,7 +55,7 @@ const PostCard: React.FC<CardProps> = ({
               alt={title}
               loading="lazy"
               onError={() => setFailedImage(imageUrl ?? null)}
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              className="absolute inset-0 h-full w-full object-cover"
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center">
@@ -90,12 +85,12 @@ const PostCard: React.FC<CardProps> = ({
             )}
             <span className="inline-flex shrink-0 items-center gap-1.5">
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{formatNumber(views)} Views</span>
+              <span>{formatNumber(views)} views</span>
             </span>
           </div>
         )}
 
-        <h3 className="mt-2 text-[15px] font-medium leading-snug tracking-tight text-fg">
+        <h3 className="mt-2 text-[15px] font-medium leading-snug text-fg">
           {title}
         </h3>
 
@@ -115,7 +110,7 @@ const PostCard: React.FC<CardProps> = ({
               <span
                 key={value}
                 className={clsx(
-                  "inline-flex h-6 items-center rounded-md border border-line bg-inset px-2 font-medium text-fg-soft shadow-highlight",
+                  "inline-flex h-6 items-center rounded-md border border-line bg-inset px-2 font-medium text-fg-soft",
                   meta,
                 )}
               >
@@ -125,9 +120,9 @@ const PostCard: React.FC<CardProps> = ({
           </div>
           <span
             aria-hidden="true"
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-inset text-fg-subtle shadow-highlight transition-[color,background-color,border-color,box-shadow] duration-300 group-hover:ui-active"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-inset text-fg-subtle transition-colors duration-150 group-hover:border-line-strong group-hover:text-fg"
           >
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px" />
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         </div>
       </div>

@@ -409,12 +409,12 @@ const Sidebar: React.FC<SidebarProps> = ({
         >
           {resolvedLogo ?? (
             <div className="flex items-center gap-2.5 shrink-0">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-b from-primary-hi to-primary text-primary-fg font-semibold text-sm">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-fg font-semibold text-sm">
                 N
               </div>
               <span
                 className={clsx(
-                  "font-medium text-[17px] tracking-tight text-fg whitespace-nowrap overflow-hidden transition-[opacity,max-width] duration-[350ms] ease-smooth",
+                  "font-medium text-[17px] text-fg whitespace-nowrap overflow-hidden transition-[opacity,max-width] duration-[350ms] ease-smooth",
                   isCollapsed ? "opacity-0 max-w-0" : "opacity-100 max-w-xs",
                 )}
               >
@@ -450,7 +450,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               onClick={toggleCollapse}
               aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
               title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-              className="group/toggle inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg transition-all duration-200"
+              className="group/toggle inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg transition-colors duration-150"
             >
               <ChevronLeft
                 className={clsx(
@@ -602,7 +602,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                                   disabled={child.disabled}
                                   onClick={() => handleChildClick(child)}
                                   className={clsx(
-                                    "group/child flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] transition-all duration-150 text-left",
+                                    "group/child flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] transition-colors duration-150 text-left",
                                     child.disabled && "opacity-40 cursor-not-allowed",
                                     childActive
                                       ? clsx(theme.activeChild, childActiveItemClassName)
@@ -762,7 +762,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     <div
       className={clsx(
         "fixed inset-x-3 top-3 z-40 flex h-14 items-center gap-2 rounded-2xl pl-2 pr-4 text-fg",
-        "border border-overlay/[0.08] bg-elevated/90 shadow-float backdrop-blur-xl backdrop-saturate-150",
+        "border border-line-strong bg-elevated/95 shadow-float",
         mobileBarClassName,
       )}
     >
@@ -777,7 +777,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       </button>
       <div className="flex min-w-0 flex-1 items-center overflow-hidden">
         {resolvedLogo ?? (
-          <span className="text-[15px] font-medium tracking-tight text-fg">NitroUI</span>
+          <span className="text-[15px] font-medium text-fg">NitroUI</span>
         )}
       </div>
     </div>
@@ -800,7 +800,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               aria-hidden="true"
               onClick={closeDrawer}
               className={clsx(
-                "fixed inset-0 z-[60] bg-black/50 backdrop-blur-[2px] transition-opacity duration-300 ease-smooth motion-reduce:transition-none",
+                "fixed inset-0 z-[60] bg-black/50 transition-opacity duration-300 ease-smooth motion-reduce:transition-none",
                 mobileOpen ? "opacity-100" : "pointer-events-none opacity-0",
               )}
             />

@@ -41,7 +41,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         aria-valuenow={safeValue}
         aria-valuemin={0}
         aria-valuemax={max}
-        className="relative h-1.5 w-full overflow-hidden rounded-full bg-overlay/[0.06] shadow-[inset_0_1px_1px_rgb(0_0_0/calc(0.4*var(--nb-sk)))]"
+        className="relative h-1.5 w-full overflow-hidden rounded-full bg-overlay/[0.08]"
       >
         <div
           className={clsx(

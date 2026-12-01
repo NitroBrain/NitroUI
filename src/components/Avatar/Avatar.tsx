@@ -17,7 +17,7 @@ export const Avatar: React.FC<AvatarProps> = ({
   return (
     <div
       className={clsx(
-        "relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-gradient-to-b from-elevated-2 to-elevated font-medium tracking-tight text-fg-soft shadow-highlight-strong ring-1 ring-overlay/[0.08]",
+        "relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-elevated border border-line-strong font-medium text-fg-soft",
         sizeStyles[size],
         shapeStyles[shape],
         className,

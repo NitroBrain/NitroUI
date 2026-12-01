@@ -23,16 +23,16 @@ export interface CardProps {
 
 const variantStyles: Record<Variant, string> = {
   default: "ui-surface",
-  glass: "border-overlay/[0.08] bg-overlay/[0.03] shadow-highlight-strong backdrop-blur-xl",
+  glass: "border-line-strong bg-surface/95",
   gradient:
-    "border-line bg-surface bg-[radial-gradient(90%_120%_at_100%_0%,rgb(var(--nb-help)/0.16),transparent_55%),radial-gradient(80%_100%_at_0%_100%,rgb(var(--nb-info)/0.12),transparent_60%)] shadow-highlight",
+    "border-line-strong bg-[linear-gradient(125deg,transparent_18%,rgb(from_var(--nb-primary)_r_g_b/0.12)_48%,rgb(from_var(--nb-primary)_r_g_b/0.03)_58%,transparent_80%),linear-gradient(180deg,var(--nb-elevated)_0%,var(--nb-surface)_48%,var(--nb-canvas)_100%)] shadow-[inset_0_1px_0_rgb(from_var(--nb-primary)_r_g_b/0.22)]",
   minimal: "border-transparent bg-transparent hover:bg-overlay/[0.02]",
   outlined: "border-line-strong border-dashed bg-transparent",
 };
 
 const bodyPadding: Record<Size, string> = {
-  sm: "p-2.5",
-  md: "p-3.5",
+  sm: "p-3",
+  md: "p-4",
   lg: "p-5",
 };
 
@@ -56,28 +56,20 @@ const Card: React.FC<CardProps> = ({
   return (
     <article
       className={clsx(
-        "group relative w-full overflow-hidden rounded-2xl border p-1.5 text-fg",
-        "transition-[border-color,background-color,transform] duration-300 hover:border-line-strong",
-        horizontal ? "flex flex-row items-stretch gap-1" : "flex flex-col gap-1",
+        "group relative w-full overflow-hidden rounded-2xl border p-2 text-fg",
+        "transition-[border-color,background-color] duration-150 hover:border-line-strong",
+        horizontal ? "flex flex-row items-stretch gap-2" : "flex flex-col gap-2",
         variantStyles[variant],
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute inset-x-8 top-0 h-px
-          bg-gradient-to-r from-transparent via-overlay/40 to-transparent
-          opacity-0 transition-opacity duration-300
-          group-hover:opacity-100
-        "
-      />
-
       {imageUrl && (
         <div
           className={clsx(
-            "relative shrink-0 overflow-hidden rounded-xl border border-line bg-inset shadow-highlight",
-            horizontal ? "w-32 self-stretch min-h-32" : "aspect-[16/9] w-full",
+            "relative shrink-0 overflow-hidden rounded-lg border border-line bg-inset",
+            horizontal
+              ? "w-[36%] min-w-[144px] max-w-[260px] self-stretch min-h-[144px]"
+              : "aspect-[16/9] w-full",
           )}
         >
           <img src={imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
@@ -89,14 +81,14 @@ const Card: React.FC<CardProps> = ({
           <div className="mb-4 flex items-start justify-between gap-3">
             {eyebrow ? <span className="ui-caption pt-0.5">{eyebrow}</span> : <span />}
             {icon && (
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-inset text-fg-soft shadow-highlight [&_svg]:h-4 [&_svg]:w-4">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-inset text-fg-soft [&_svg]:h-4 [&_svg]:w-4">
                 {icon}
               </span>
             )}
           </div>
         )}
 
-        <h3 className="text-[15px] font-medium leading-snug tracking-tight text-fg">{title}</h3>
+        <h3 className="text-[15px] font-medium leading-snug text-fg">{title}</h3>
         <p className="mt-1 max-w-2xl text-[13px] leading-5 text-fg-muted">{description}</p>
 
         {children && <div className="mt-3">{children}</div>}
@@ -113,9 +105,9 @@ const Card: React.FC<CardProps> = ({
           )}
           <span
             aria-hidden="true"
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-inset text-fg-subtle shadow-highlight transition-[color,background-color,border-color,box-shadow] duration-300 group-hover:ui-active"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-inset text-fg-subtle transition-colors duration-150 group-hover:border-line-strong group-hover:text-fg"
           >
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px" />
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         </div>
       </div>

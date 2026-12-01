@@ -8,10 +8,9 @@ export const textSizeVariant: Record<TextSIze, string> = {
 
 export const variantStyles: Record<Variant, string> = {
   default: "ui-surface hover:border-line-strong",
-  glass:
-    "border border-overlay/[0.08] bg-overlay/[0.03] shadow-highlight-strong backdrop-blur-xl hover:border-overlay/[0.14]",
+  glass: "border border-line-strong bg-surface/95 hover:border-fg-faint",
   gradient:
-    "border border-line bg-surface bg-[radial-gradient(90%_120%_at_100%_0%,rgb(var(--nb-help)/0.16),transparent_55%),radial-gradient(70%_90%_at_0%_100%,rgb(var(--nb-pink)/0.08),transparent_60%)] shadow-highlight hover:border-line-strong",
+    "border border-line-strong bg-[linear-gradient(125deg,transparent_18%,rgb(from_var(--nb-primary)_r_g_b/0.12)_48%,rgb(from_var(--nb-primary)_r_g_b/0.03)_58%,transparent_80%),linear-gradient(180deg,var(--nb-elevated)_0%,var(--nb-surface)_48%,var(--nb-canvas)_100%)] shadow-[inset_0_1px_0_rgb(from_var(--nb-primary)_r_g_b/0.22)] hover:border-fg-faint",
   minimal: "border border-transparent bg-transparent hover:bg-overlay/[0.02]",
   outlined: "border border-dashed border-line-strong bg-transparent hover:border-fg-faint",
 };

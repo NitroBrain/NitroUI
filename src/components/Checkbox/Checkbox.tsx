@@ -68,12 +68,12 @@ export const Checkbox: React.FC<CheckboxProps> = ({
     >
       <span
         className={clsx(
-          "relative flex shrink-0 items-center justify-center border transition-all duration-200",
+          "relative flex shrink-0 items-center justify-center border transition-colors duration-150",
           "mt-0.5 ring-0 ring-offset-2 ring-offset-canvas focus-within:ring-2",
           sizeStyles[size].box,
           isChecked
             ? [variantStyles[variant], "border-transparent"]
-            : "border-line-strong bg-inset shadow-[inset_0_1px_2px_rgb(0_0_0/calc(0.5*var(--nb-sk)))] group-hover:border-fg-faint",
+            : "border-line-strong bg-inset group-hover:border-fg-faint",
           focusRingStyles[variant],
           disabled && "pointer-events-none",
         )}

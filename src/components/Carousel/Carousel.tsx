@@ -6,9 +6,8 @@ const SLIDE_MS = 600;
 const navButton = (side: string) =>
   [
     "absolute top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl",
-    "border border-overlay/[0.1] bg-elevated/70 text-fg-soft backdrop-blur-md",
-    "shadow-[inset_0_1px_0_rgb(255_255_255/calc(0.08*var(--nb-hl))),0_4px_16px_-4px_rgb(0_0_0/calc(0.6*var(--nb-sk)))]",
-    "opacity-0 transition-[opacity,background-color,color,transform] duration-200",
+    "border border-line-strong bg-elevated/95 text-fg-soft shadow-float",
+    "opacity-0 transition-[opacity,background-color,color,transform] duration-150",
     "group-hover/carousel:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 hover:bg-elevated-2/90 hover:text-fg active:scale-95 ui-focus",
     side,
   ].join(" ");
@@ -149,13 +148,13 @@ const Carousel: React.FC<CarouselProps> = ({
           >
             <ChevronRight className="h-4 w-4" />
           </button>
-          <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-overlay/[0.08] bg-black/40 px-2 py-1.5 backdrop-blur-md">
+          <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-line-strong bg-canvas/85 px-2 py-1.5">
             {items.map((item, index) => (
               <button
                 type="button"
                 key={resolveNodeKey(item, "dot")}
                 onClick={() => goToIndex(index)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
+                className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
                   currentIndex === index
                     ? "w-5 bg-primary"
                     : "w-1.5 bg-overlay/25 hover:bg-overlay/50"

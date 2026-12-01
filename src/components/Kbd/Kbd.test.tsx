@@ -44,10 +44,10 @@ describe("Kbd", () => {
 
   it("applies variant classes properly", () => {
     const { rerender } = render(<Kbd variant="outline">A</Kbd>);
-    expect(screen.getByText("A")).toHaveClass("from-elevated-2");
+    expect(screen.getByText("A")).toHaveClass("bg-elevated");
 
     rerender(<Kbd variant="subtle">A</Kbd>);
-    expect(screen.getByText("A")).toHaveClass("bg-overlay/[0.06]");
+    expect(screen.getByText("A")).toHaveClass("bg-inset");
 
     rerender(<Kbd variant="solid">A</Kbd>);
     expect(screen.getByText("A")).toHaveClass("bg-primary");

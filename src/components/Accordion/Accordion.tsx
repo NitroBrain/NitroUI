@@ -29,7 +29,7 @@ const Accordion: React.FC<AccordionProps> = ({
         return (
           <div key={item.id} className="relative group/item transition-colors duration-200">
             <div
-              className={`absolute left-0 top-4 h-5 w-[2px] rounded-r-full z-10 pointer-events-none transition-all duration-300 ${
+              className={`absolute left-0 top-4 h-5 w-[2px] rounded-r-full z-10 pointer-events-none transition-colors duration-200 ${
                 isOpen ? `${config.accentBg} ${config.iconColor}` : "bg-transparent"
               }`}
             />
@@ -44,7 +44,7 @@ const Accordion: React.FC<AccordionProps> = ({
             >
               <div className="flex items-center flex-1 min-w-0 pl-1">
                 <span
-                  className={`text-sm tracking-tight truncate transition-colors duration-200 ${
+                  className={`text-sm truncate transition-colors duration-200 ${
                     isOpen ? config.textColor : "text-fg-soft"
                   }`}
                 >
@@ -70,7 +70,7 @@ const Accordion: React.FC<AccordionProps> = ({
 
             <div
               id={`accordion-content-${item.id}`}
-              className={`grid overflow-hidden ease-[cubic-bezier(0.22,1,0.36,1)] transition-all duration-300 ${
+              className={`grid overflow-hidden ease-[cubic-bezier(0.22,1,0.36,1)] transition-[grid-template-rows,opacity] duration-200 ${
                 isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               }`}
             >

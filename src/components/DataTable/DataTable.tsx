@@ -274,7 +274,7 @@ export function DataTable<T extends Record<string, unknown>>({
                     "border-b border-line last:border-b-0 transition-colors",
                     selectable && "cursor-pointer",
                     isSelected(row)
-                      ? "bg-overlay/[0.04] shadow-[inset_2px_0_0_rgb(var(--nb-primary))]"
+                      ? "bg-overlay/[0.04] shadow-[inset_2px_0_0_rgb(from_var(--nb-primary)_r_g_b)]"
                       : striped && i % 2 === 1
                         ? "bg-overlay/[0.015]"
                         : "",
