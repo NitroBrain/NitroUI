@@ -96,6 +96,10 @@ export function getTheme(): Theme {
   return "dark";
 }
 
+if (typeof document !== "undefined" && !document.documentElement.dataset.theme) {
+  document.documentElement.dataset.theme = getTheme();
+}
+
 export function setTheme(theme: Theme) {
   if (typeof document === "undefined") {
     return;
