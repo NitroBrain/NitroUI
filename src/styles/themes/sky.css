@@ -1,0 +1,42 @@
+@layer base {
+  [data-theme="sky"] {
+    color-scheme: light;
+
+    --nb-canvas: #f0f6fc;
+    --nb-surface: #ffffff;
+    --nb-inset: #e4eef8;
+    --nb-elevated: #ffffff;
+    --nb-elevated-2: #eaf2fa;
+
+    --nb-line: #d4e2f0;
+    --nb-line-strong: #b6cce2;
+
+    --nb-fg: #0f172a;
+    --nb-fg-soft: #27364f;
+    --nb-fg-muted: #526582;
+    --nb-fg-subtle: #788ca8;
+    --nb-fg-faint: #a7b8cf;
+
+    --nb-success: #0d9488;
+    --nb-info: #0284c7;
+    --nb-warning: #d97706;
+    --nb-help: #7c3aed;
+    --nb-danger: #e11d48;
+    --nb-pink: #db2777;
+
+    --nb-primary: #0284c7;
+    --nb-primary-hi: #0ea5e9;
+    --nb-primary-fg: #ffffff;
+
+    --nb-overlay: #0f172a;
+    --nb-shadow: 0.1;
+    --nb-sk: 0.28;
+    --nb-glow: 0;
+    --nb-hl: 10;
+
+    --nb-raise: #ffffff;
+    --nb-raise-a: 1;
+    --nb-raise-border: rgb(from #0f172a r g b / 0.07);
+    --nb-raise-border-b: rgb(from #0f172a r g b / 0.11);
+  }
+}
