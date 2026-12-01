@@ -1,0 +1,42 @@
+@layer base {
+  [data-theme="cyberpunk"] {
+    color-scheme: dark;
+
+    --nb-canvas: #05060a;
+    --nb-surface: #0b0e17;
+    --nb-inset: #0e121f;
+    --nb-elevated: #131829;
+    --nb-elevated-2: #1a2138;
+
+    --nb-line: #1d2742;
+    --nb-line-strong: #2e406b;
+
+    --nb-fg: #eef6ff;
+    --nb-fg-soft: #c2d6f0;
+    --nb-fg-muted: #7c95ba;
+    --nb-fg-subtle: #4f6485;
+    --nb-fg-faint: #303f59;
+
+    --nb-success: #00f59b;
+    --nb-info: #00f0ff;
+    --nb-warning: #fcee0a;
+    --nb-help: #c084fc;
+    --nb-danger: #ff2a6d;
+    --nb-pink: #ff2a85;
+
+    --nb-primary: #fcee0a;
+    --nb-primary-hi: #fff852;
+    --nb-primary-fg: #05060a;
+
+    --nb-overlay: #00f0ff;
+    --nb-shadow: 0.85;
+    --nb-sk: 1;
+    --nb-glow: 0;
+    --nb-hl: 0.6;
+
+    --nb-raise: #00f0ff;
+    --nb-raise-a: 0.06;
+    --nb-raise-border: rgb(from var(--nb-raise) r g b / 0.14);
+    --nb-raise-border-b: transparent;
+  }
+}
