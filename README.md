@@ -76,13 +76,19 @@ export default function App() {
 
 ## Themes
 
-Three themes ship built in: `dark` (default), `white`, and `nitro`. Set one with the `data-theme` attribute, the `ThemeToggle` component, or the `useTheme` hook:
+Fifteen original themes ship built in:
+
+- **Core:** `dark` (default), `white`, `nitro`
+- **Dark:** `brain`, `cyberpunk`, `alien`, `farcry`, `aurora`, `volcano`, `abyss`, `synthwave`, `cosmos`
+- **Light:** `sky`, `desert`, `arctic`
+
+Set one with the `data-theme` attribute, the `ThemeToggle` component (`mode="segmented"` or `mode="dropdown"`), or the `useTheme` hook:
 
 ```tsx
 import { ThemeToggle, useTheme } from "@nitrobrain/ui";
 
 function Header() {
-  return <ThemeToggle />;
+  return <ThemeToggle mode="dropdown" placement="top" />;
 }
 
 function DarkModeButton() {
@@ -93,7 +99,35 @@ function DarkModeButton() {
 
 To pick a theme without JavaScript, set it on the root element: `<html data-theme="white">`.
 
-The choice is saved to `localStorage` and restored on the next visit.
+The choice is saved to `localStorage` and restored on import. If your CSS loads before JS, add this snippet to `<head>` to avoid an initial paint flash:
+
+```html
+<script>
+  document.documentElement.dataset.theme = localStorage.getItem("nitro-ui-theme") || "dark";
+</script>
+```
+
+## Borders & Corners
+
+Components default to Apple-style continuous squircle corners (`corner-shape: squircle` where supported, gracefully falling back to `border-radius`). Configure corner geometry, radius scale, and border width via `data-corners` or CSS custom properties:
+
+```html
+<!-- Presets: "apple" (default) | "round" | "sharp" -->
+<html data-corners="apple"></html>
+```
+
+```css
+:root {
+  --nb-corner-shape: squircle;
+  --nb-radius-xs: 0.375rem;
+  --nb-radius-sm: 0.5rem;
+  --nb-radius-md: 0.75rem;
+  --nb-radius-lg: 1rem;
+  --nb-radius-xl: 1.375rem;
+  --nb-radius-2xl: 2rem;
+  --nb-border-width: 1px;
+}
+```
 
 ## Code highlighting
 
@@ -146,8 +180,9 @@ Shiki loads lazily the first time a `CodeSnippet` renders, so apps that never us
 | `Modal`       | Dialog overlay                 |
 | `Drawer`      | Slide-in panel                 |
 | `Tooltip`     | Hover label                    |
-| `EmptyState`  | Zero-data placeholder          |
-| `ProgressBar` | Linear progress indicator      |
+| `EmptyState`  | Zero-data placeholder            |
+| `NotFound`    | Full-screen 404 route error page |
+| `ProgressBar` | Linear progress indicator        |
 | `Skeleton`    | Loading placeholder shimmer    |
 
 ### Forms & Controls
@@ -169,7 +204,7 @@ Shiki loads lazily the first time a `CodeSnippet` renders, so apps that never us
 | `Accordion`   | Expand/collapse content sections      |
 | `Carousel`    | Image / content slideshow             |
 | `SpeedDial`   | Floating action menu                  |
-| `ThemeToggle` | Dark, white, and nitro theme switcher |
+| `ThemeToggle` | Multi-theme segmented or dropdown switcher |
 
 ### Miscellaneous
 
@@ -234,7 +269,16 @@ Use `mobileLayout="inline"` to keep the sidebar in the page flow on small screen
 All components are fully typed. Import prop types:
 
 ```ts
-import type { SidebarProps, NavItem, CardProps, FooterProps, PostCardProps } from "@nitrobrain/ui";
+import type {
+  SidebarProps,
+  NavItem,
+  CardProps,
+  FooterProps,
+  PostCardProps,
+  NotFoundProps,
+  NotFoundLink,
+  Theme,
+} from "@nitrobrain/ui";
 ```
 
 ## License

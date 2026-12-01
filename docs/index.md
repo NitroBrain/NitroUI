@@ -27,6 +27,7 @@ These pages describe the public component library only. They are not part of the
 - [ListGroup](./listgroup.md)
 - [Modal](./modal.md)
 - [Navbar](./navbar.md)
+- [NotFound](./notfound.md)
 - [NumberTicker](./numberticker.md)
 - [Pagination](./pagination.md)
 - [Panel](./panel.md)
