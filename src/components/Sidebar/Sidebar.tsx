@@ -715,7 +715,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
       <div
         className={clsx(
-          "border-t border-line px-[17px] py-3 shrink-0 bg-transparent overflow-hidden w-full",
+          "border-t border-line px-[17px] py-3 shrink-0 bg-transparent w-full",
           footerClassName,
         )}
       >
