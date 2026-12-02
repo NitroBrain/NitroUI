@@ -61,6 +61,7 @@ export const NotFound: React.FC<NotFoundProps> = ({
       onHome();
       return;
     }
+
     if (typeof window !== "undefined") {
       window.location.assign(safeHome);
     }
@@ -71,6 +72,7 @@ export const NotFound: React.FC<NotFoundProps> = ({
       onBack();
       return;
     }
+
     if (typeof window !== "undefined") {
       window.history.back();
     }
@@ -80,11 +82,13 @@ export const NotFound: React.FC<NotFoundProps> = ({
     if (!showBack) {
       return;
     }
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         handleBack();
       }
     };
+
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [showBack, handleBack]);

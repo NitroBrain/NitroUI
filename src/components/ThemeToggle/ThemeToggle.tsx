@@ -59,6 +59,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
 
     document.addEventListener("mousedown", onMouseDown);
     document.addEventListener("keydown", onKeyDown);
+
     return () => {
       document.removeEventListener("mousedown", onMouseDown);
       document.removeEventListener("keydown", onKeyDown);
