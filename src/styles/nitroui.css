@@ -176,6 +176,7 @@ input[type="search"]::-webkit-search-results-decoration {
 }
 
 [data-theme="white"] .nb-code span[style],
+[data-theme="sakura"] .nb-code span[style],
 [data-theme="sky"] .nb-code span[style],
 [data-theme="desert"] .nb-code span[style],
 [data-theme="arctic"] .nb-code span[style] {
