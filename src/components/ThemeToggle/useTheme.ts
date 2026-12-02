@@ -5,34 +5,34 @@ export type Theme =
   | "white"
   | "nitro"
   | "brain"
-  | "cyberpunk"
-  | "alien"
+  | "sakura"
+  | "macaron"
   | "sky"
   | "dust"
   | "farcry"
   | "aurora"
   | "volcano"
   | "abyss"
-  | "synthwave"
+  | "graphite"
   | "arctic"
-  | "cosmos";
+  | "dusk";
 
 export const THEMES: Theme[] = [
   "dark",
   "white",
   "nitro",
   "brain",
-  "cyberpunk",
-  "alien",
+  "sakura",
+  "macaron",
   "sky",
   "dust",
   "farcry",
   "aurora",
   "volcano",
   "abyss",
-  "synthwave",
+  "graphite",
   "arctic",
-  "cosmos",
+  "dusk",
 ];
 
 export const THEME_META: Record<
@@ -43,17 +43,17 @@ export const THEME_META: Record<
   white: { label: "Warm Sand", scheme: "light", swatch: "#f4f1ea" },
   nitro: { label: "Nitro", scheme: "dark", swatch: "#28a745" },
   brain: { label: "Brain", scheme: "dark", swatch: "#8b5cf6" },
-  cyberpunk: { label: "Cyberpunk", scheme: "dark", swatch: "#fcee0a" },
-  alien: { label: "Alien", scheme: "dark", swatch: "#a3e635" },
+  sakura: { label: "Sakura", scheme: "light", swatch: "#c2456b" },
+  macaron: { label: "Macaron", scheme: "dark", swatch: "#ffb59a" },
   sky: { label: "Sky", scheme: "light", swatch: "#0284c7" },
   dust: { label: "Dust", scheme: "light", swatch: "#b4711f" },
-  farcry: { label: "Far Cry", scheme: "dark", swatch: "#e64227" },
+  farcry: { label: "Far Cry", scheme: "dark", swatch: "#6bc50e" },
   aurora: { label: "Aurora", scheme: "dark", swatch: "#2dd4bf" },
   volcano: { label: "Volcano", scheme: "dark", swatch: "#f97316" },
   abyss: { label: "Abyss", scheme: "dark", swatch: "#06b6d4" },
-  synthwave: { label: "Synthwave", scheme: "dark", swatch: "#f43f8e" },
+  graphite: { label: "Graphite", scheme: "dark", swatch: "#2f5bff" },
   arctic: { label: "Arctic", scheme: "light", swatch: "#0f6f6b" },
-  cosmos: { label: "Cosmos", scheme: "dark", swatch: "#6366f1" },
+  dusk: { label: "Dusk", scheme: "dark", swatch: "#f0a870" },
 };
 
 const STORAGE_KEY = "nitro-ui-theme";
