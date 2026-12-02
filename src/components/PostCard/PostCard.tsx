@@ -90,9 +90,7 @@ const PostCard: React.FC<CardProps> = ({
           </div>
         )}
 
-        <h3 className="mt-2 text-[15px] font-medium leading-snug text-fg">
-          {title}
-        </h3>
+        <h3 className="mt-2 text-[15px] font-medium leading-snug text-fg">{title}</h3>
 
         {description && (
           <p className="mt-1 line-clamp-2 whitespace-pre-wrap break-words text-[13px] leading-5 text-fg-muted">

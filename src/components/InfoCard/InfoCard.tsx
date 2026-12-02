@@ -24,9 +24,7 @@ export const InfoCard: React.FC<InfoCardProps> = ({
           </Badge>
         </div>
         {title && (
-          <h1 className="text-4xl font-medium tracking-tight text-fg sm:text-5xl">
-            {title}
-          </h1>
+          <h1 className="text-4xl font-medium tracking-tight text-fg sm:text-5xl">{title}</h1>
         )}
         {description && (
           <p className="max-w-2xl text-base leading-7 text-fg-muted">{description}</p>

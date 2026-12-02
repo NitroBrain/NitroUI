@@ -1,39 +1,39 @@
 @layer base {
   [data-theme="nitro"] {
     color-scheme: dark;
-  
+
     --nb-canvas: #101714;
     --nb-surface: #19251f;
     --nb-inset: #1f2d26;
     --nb-elevated: #24342c;
     --nb-elevated-2: #2c3e35;
-  
+
     --nb-line: #2b3b32;
     --nb-line-strong: #394e43;
-  
+
     --nb-fg: #e5f0e9;
     --nb-fg-soft: #c7d8ce;
     --nb-fg-muted: #92a89b;
     --nb-fg-subtle: #6b8074;
     --nb-fg-faint: #4b5e53;
-  
+
     --nb-success: #4ac878;
     --nb-info: #7aa7f0;
     --nb-warning: #ebbe69;
     --nb-help: #b096eb;
     --nb-danger: #eb7684;
     --nb-pink: #e18caf;
-  
+
     --nb-primary: #28a745;
     --nb-primary-hi: #38b856;
     --nb-primary-fg: #ffffff;
-  
+
     --nb-overlay: #ffffff;
     --nb-shadow: 0.5;
     --nb-sk: 1;
     --nb-glow: 0;
     --nb-hl: 0.5;
-  
+
     --nb-raise: #ffffff;
     --nb-raise-a: 0.06;
     --nb-raise-border: rgb(from var(--nb-raise) r g b / 0.08);

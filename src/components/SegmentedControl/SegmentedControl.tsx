@@ -20,10 +20,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
   className = "",
 }) => (
   <div
-    className={clsx(
-      "inline-flex gap-1 rounded-xl border border-line bg-inset p-1",
-      className,
-    )}
+    className={clsx("inline-flex gap-1 rounded-xl border border-line bg-inset p-1", className)}
     role="tablist"
   >
     {items.map((item) => {

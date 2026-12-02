@@ -119,12 +119,7 @@ export const Slider: React.FC<SliderProps> = ({
           </div>
         )}
         <div className="relative flex items-center">
-          <div
-            className={clsx(
-              "absolute w-full bg-overlay/[0.08] rounded-full",
-              trackSizes[size],
-            )}
-          >
+          <div className={clsx("absolute w-full bg-overlay/[0.08] rounded-full", trackSizes[size])}>
             <div
               className={clsx("absolute rounded-full", trackColors[variant], trackSizes[size])}
               style={{ left: `${loPercent}%`, width: `${hiPercent - loPercent}%` }}
@@ -206,18 +201,9 @@ export const Slider: React.FC<SliderProps> = ({
       )}
 
       <div className="relative flex items-center">
-        <div
-          className={clsx(
-            "absolute w-full bg-overlay/[0.08] rounded-full",
-            trackSizes[size],
-          )}
-        >
+        <div className={clsx("absolute w-full bg-overlay/[0.08] rounded-full", trackSizes[size])}>
           <div
-            className={clsx(
-              "absolute left-0 rounded-full",
-              trackColors[variant],
-              trackSizes[size],
-            )}
+            className={clsx("absolute left-0 rounded-full", trackColors[variant], trackSizes[size])}
             style={{ width: `${percent}%` }}
           />
         </div>

@@ -2,39 +2,39 @@
   :root,
   [data-theme="dark"] {
     color-scheme: dark;
-  
+
     --nb-canvas: #09090b;
     --nb-surface: #18181b;
     --nb-inset: #1f1f23;
     --nb-elevated: #27272a;
     --nb-elevated-2: #303036;
-  
+
     --nb-line: #27272a;
     --nb-line-strong: #3f3f46;
-  
+
     --nb-fg: #fafafa;
     --nb-fg-soft: #e4e4e7;
     --nb-fg-muted: #a1a1aa;
     --nb-fg-subtle: #71717a;
     --nb-fg-faint: #52525b;
-  
+
     --nb-success: #34d399;
     --nb-info: #60a5fa;
     --nb-warning: #fbbf24;
     --nb-help: #a78bfa;
     --nb-danger: #f87171;
     --nb-pink: #f472b6;
-  
+
     --nb-primary: #fafafa;
     --nb-primary-hi: #ffffff;
     --nb-primary-fg: #09090b;
-  
+
     --nb-overlay: #ffffff;
     --nb-shadow: 0.7;
     --nb-sk: 1;
     --nb-glow: 0;
     --nb-hl: 1;
-  
+
     --nb-raise: #ffffff;
     --nb-raise-a: 0.08;
     --nb-raise-border: rgb(from var(--nb-raise) r g b / 0.08);

@@ -776,9 +776,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         <PanelLeft className="h-4 w-4" />
       </button>
       <div className="flex min-w-0 flex-1 items-center overflow-hidden">
-        {resolvedLogo ?? (
-          <span className="text-[15px] font-medium text-fg">NitroUI</span>
-        )}
+        {resolvedLogo ?? <span className="text-[15px] font-medium text-fg">NitroUI</span>}
       </div>
     </div>
   ) : null;

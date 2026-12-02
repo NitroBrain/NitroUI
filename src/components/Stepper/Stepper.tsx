@@ -43,10 +43,7 @@ export const Stepper: React.FC<StepperProps> = ({ items, activeStep, className =
           </span>
           {index < items.length - 1 && (
             <span
-              className={clsx(
-                "mx-3 h-px min-w-4 flex-1",
-                isComplete ? "bg-success/40" : "bg-line",
-              )}
+              className={clsx("mx-3 h-px min-w-4 flex-1", isComplete ? "bg-success/40" : "bg-line")}
             />
           )}
         </li>

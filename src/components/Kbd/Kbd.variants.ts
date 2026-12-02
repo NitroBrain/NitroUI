@@ -41,12 +41,9 @@ export const baseKbdStyles =
   "inline-flex items-center justify-center gap-0.5 whitespace-nowrap font-mono font-medium leading-none tabular-nums align-middle select-none transition-[color,background-color,border-color] duration-150";
 
 export const variantStyles: Record<KbdVariant, string> = {
-  outline:
-    "text-fg-soft border border-line-strong border-b-2 bg-elevated",
-  subtle:
-    "text-fg-muted border border-line bg-inset",
-  solid:
-    "text-primary-fg border border-primary bg-primary",
+  outline: "text-fg-soft border border-line-strong border-b-2 bg-elevated",
+  subtle: "text-fg-muted border border-line bg-inset",
+  solid: "text-primary-fg border border-primary bg-primary",
   ghost:
     "text-fg-muted border border-transparent bg-transparent hover:bg-overlay/[0.06] hover:text-fg-soft",
 };

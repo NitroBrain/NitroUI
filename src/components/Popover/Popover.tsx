@@ -191,10 +191,7 @@ const PopoverContent: React.FC<PopoverContentProps> = ({
     <div
       ref={ctx.contentRef}
       role="dialog"
-      className={clsx(
-        "absolute z-50 min-w-[200px]",
-        placementStyles[resolvedPlacement],
-      )}
+      className={clsx("absolute z-50 min-w-[200px]", placementStyles[resolvedPlacement])}
     >
       <div
         className={clsx(

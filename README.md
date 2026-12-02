@@ -173,17 +173,17 @@ Shiki loads lazily the first time a `CodeSnippet` renders, so apps that never us
 
 ### Feedback & Overlays
 
-| Component     | Description                    |
-| ------------- | ------------------------------ |
-| `Alert`       | Inline status messages         |
-| `Banner`      | Full-width notification banner |
-| `Modal`       | Dialog overlay                 |
-| `Drawer`      | Slide-in panel                 |
-| `Tooltip`     | Hover label                    |
+| Component     | Description                      |
+| ------------- | -------------------------------- |
+| `Alert`       | Inline status messages           |
+| `Banner`      | Full-width notification banner   |
+| `Modal`       | Dialog overlay                   |
+| `Drawer`      | Slide-in panel                   |
+| `Tooltip`     | Hover label                      |
 | `EmptyState`  | Zero-data placeholder            |
 | `NotFound`    | Full-screen 404 route error page |
 | `ProgressBar` | Linear progress indicator        |
-| `Skeleton`    | Loading placeholder shimmer    |
+| `Skeleton`    | Loading placeholder shimmer      |
 
 ### Forms & Controls
 
@@ -199,11 +199,11 @@ Shiki loads lazily the first time a `CodeSnippet` renders, so apps that never us
 
 ### Interactive
 
-| Component     | Description                           |
-| ------------- | ------------------------------------- |
-| `Accordion`   | Expand/collapse content sections      |
-| `Carousel`    | Image / content slideshow             |
-| `SpeedDial`   | Floating action menu                  |
+| Component     | Description                                |
+| ------------- | ------------------------------------------ |
+| `Accordion`   | Expand/collapse content sections           |
+| `Carousel`    | Image / content slideshow                  |
+| `SpeedDial`   | Floating action menu                       |
 | `ThemeToggle` | Multi-theme segmented or dropdown switcher |
 
 ### Miscellaneous
