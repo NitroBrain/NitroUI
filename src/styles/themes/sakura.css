@@ -1,0 +1,42 @@
+@layer base {
+  [data-theme="sakura"] {
+    color-scheme: light;
+
+    --nb-canvas: #fbeef1;
+    --nb-surface: #fff6f8;
+    --nb-inset: #f4e1e6;
+    --nb-elevated: #ffffff;
+    --nb-elevated-2: #fffafb;
+
+    --nb-line: #ecd3da;
+    --nb-line-strong: #d2aab6;
+
+    --nb-fg: #2b1a20;
+    --nb-fg-soft: #4a3038;
+    --nb-fg-muted: #7a5f68;
+    --nb-fg-subtle: #a58b94;
+    --nb-fg-faint: #cdb9bf;
+
+    --nb-success: #3f8a5a;
+    --nb-info: #2f74b5;
+    --nb-warning: #b7791f;
+    --nb-help: #7a56c2;
+    --nb-danger: #c8402f;
+    --nb-pink: #d96a93;
+
+    --nb-primary: #c2456b;
+    --nb-primary-hi: #d65a80;
+    --nb-primary-fg: #ffffff;
+
+    --nb-overlay: #000000;
+    --nb-shadow: 0.14;
+    --nb-sk: 1;
+    --nb-glow: 0;
+    --nb-hl: 0.8;
+
+    --nb-raise: #000000;
+    --nb-raise-a: 0.04;
+    --nb-raise-border: rgb(from var(--nb-raise) r g b / 0.08);
+    --nb-raise-border-b: transparent;
+  }
+}
