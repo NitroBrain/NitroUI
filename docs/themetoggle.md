@@ -11,8 +11,8 @@ import { ThemeToggle, useTheme, getTheme, setTheme, THEMES, THEME_META } from "@
 ## Available themes
 
 - **Core:** `dark` (Zinc), `white` (Warm Sand), `nitro` (Emerald)
-- **Dark:** `brain`, `cyberpunk`, `alien`, `farcry`, `aurora`, `volcano`, `abyss`, `synthwave`, `cosmos`
-- **Light:** `sky`, `desert`, `arctic`
+- **Dark:** `brain`, `macaron`, `farcry`, `aurora`, `volcano`, `abyss`, `graphite`, `dusk`
+- **Light:** `sakura`, `sky`, `desert`, `arctic`
 
 ## API overview
 
