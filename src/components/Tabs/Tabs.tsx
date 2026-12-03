@@ -55,7 +55,7 @@ const Tabs: React.FC<TabsProps> = ({
   return (
     <div className={`w-full max-w-3xl flex flex-col md:flex-row ${className}`}>
       <div
-        className="no-scrollbar flex md:flex-col w-full md:w-48 shrink-0 overflow-x-auto pb-3 md:pb-0 md:pr-4 gap-1"
+        className="no-scrollbar flex md:flex-col w-full md:w-auto md:min-w-48 md:max-w-xs shrink-0 overflow-x-auto md:overflow-visible pb-3 md:pb-0 md:pr-4 gap-1"
         role="tablist"
         aria-orientation="vertical"
       >
@@ -65,7 +65,7 @@ const Tabs: React.FC<TabsProps> = ({
             <button
               type="button"
               key={item.id}
-              className={`flex items-center gap-2.5 whitespace-nowrap rounded-xl border px-3 py-2 text-sm tracking-tight ui-interactive ui-focus ${
+              className={`flex md:w-full items-center gap-2.5 whitespace-nowrap rounded-xl border px-3 py-2 text-left text-sm tracking-tight ui-interactive ui-focus ${
                 activeTabId === item.id
                   ? "ui-active"
                   : "border-transparent text-fg-muted hover:bg-overlay/[0.03] hover:text-fg-soft"
@@ -79,7 +79,7 @@ const Tabs: React.FC<TabsProps> = ({
               <Icon
                 className={`h-4 w-4 flex-shrink-0 ${activeTabId === item.id ? accentText[variant] : "text-fg-subtle"}`}
               />
-              {item.label}
+              <span className="truncate">{item.label}</span>
             </button>
           );
         })}
