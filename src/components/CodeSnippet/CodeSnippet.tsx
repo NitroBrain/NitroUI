@@ -1,11 +1,12 @@
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, FileCode2, Terminal } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
-import { IconButton } from "../IconButton";
+import clsx from "clsx";
 import type { CodeSnippetProps, ThemedToken, TokenResult } from "./CodeSnippet.types";
 
 const CodeSnippet: React.FC<CodeSnippetProps> = ({
   code,
   language = "javascript",
+  title,
   showLineNumbers = true,
   copyable = true,
   className = "",
@@ -14,7 +15,7 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
   const [copied, setCopied] = useState<boolean>(false);
 
   useEffect(() => {
-    let cancelled: boolean = false;
+    let cancelled = false;
 
     setTokens(null);
 
@@ -40,9 +41,7 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(code);
-
     setCopied(true);
-
     window.setTimeout(() => {
       setCopied(false);
     }, 1500);
@@ -53,39 +52,78 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
     [code],
   );
   const lines = tokens?.tokens ?? plainLines;
-
-  const icon = copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />;
+  const isShell = language === "bash" || language === "shell";
 
   return (
-    <section className={`ui-surface overflow-hidden bg-inset ${className}`}>
-      <header className="flex h-10 items-center justify-between border-b border-line bg-overlay/[0.015] pl-4 pr-1.5">
-        <span className="flex items-center gap-2 ui-caption">
-          <span className="flex gap-1" aria-hidden="true">
-            <span className="h-2 w-2 rounded-full bg-overlay/10" />
-            <span className="h-2 w-2 rounded-full bg-overlay/10" />
-            <span className="h-2 w-2 rounded-full bg-overlay/10" />
+    <section
+      className={clsx(
+        "group/code overflow-hidden rounded-2xl border border-line bg-inset shadow-highlight transition-colors hover:border-line-strong/70",
+        className,
+      )}
+    >
+      <header className="flex h-11 items-center justify-between gap-3 border-b border-line bg-surface/70 px-3.5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className="flex px-2 py-1 shrink-0 items-center justify-center rounded-md border border-line bg-inset text-fg-subtle"
+          >
+            {isShell ? <Terminal className="h-3.5 w-3.5" /> : <FileCode2 className="h-3.5 w-3.5" />}
           </span>
-          {language}
-        </span>
+          <span className="rounded-md border border-line bg-inset px-2 py-1 text-[9px] uppercase tracking-wider text-fg-muted">
+            {language}
+          </span>
+          {title && (
+            <span className="truncate text-xs font-medium tracking-tight text-fg-soft">
+              {title}
+            </span>
+          )}
+        </div>
 
-        {copyable && (
-          <IconButton
-            icon={icon}
-            size="sm"
-            label={copied ? "Copied" : "Copy code"}
-            onClick={handleCopy}
-          />
-        )}
+        <div className="flex shrink-0 items-center gap-2.5">
+          {lines.length > 1 && (
+            <span className="hidden font-mono text-[11px] tabular-nums text-fg-faint sm:inline">
+              {lines.length} lines
+            </span>
+          )}
+          {copyable && (
+            <button
+              type="button"
+              onClick={handleCopy}
+              aria-label={copied ? "Copied" : "Copy code"}
+              className={clsx(
+                "inline-flex h-7 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium ui-interactive ui-press ui-focus",
+                copied
+                  ? "border-success/30 bg-success/10 text-success"
+                  : "border-line bg-inset text-fg-muted shadow-highlight hover:border-line-strong hover:text-fg",
+              )}
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>Copy</span>
+                </>
+              )}
+            </button>
+          )}
+        </div>
       </header>
 
-      <pre className="nb-code min-w-0 overflow-x-auto p-4 [contain:inline-size] font-mono text-[13px] leading-6 text-fg-soft">
+      <pre className="nb-code min-w-0 overflow-x-auto px-4 py-3.5 [contain:inline-size] font-mono text-[13px] leading-6 text-fg-soft">
         <code>
           {lines.map((line, lineIndex) => (
-            <span key={lineIndex} className="flex min-w-max">
+            <span
+              key={lineIndex}
+              className="-mx-2 flex min-w-max rounded-md px-2 transition-colors duration-100 hover:bg-overlay/[0.03]"
+            >
               {showLineNumbers && (
                 <span
                   aria-hidden="true"
-                  className="mr-6 w-6 shrink-0 select-none text-right text-fg-faint"
+                  className="mr-4 w-7 shrink-0 select-none text-right font-mono text-[12px] tabular-nums text-fg-faint"
                 >
                   {lineIndex + 1}
                 </span>

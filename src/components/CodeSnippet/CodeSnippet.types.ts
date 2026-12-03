@@ -18,6 +18,7 @@ type CodeLanguage =
 interface CodeSnippetProps {
   code: string;
   language?: CodeLanguage;
+  title?: string;
   showLineNumbers?: boolean;
   copyable?: boolean;
   className?: string;
