@@ -117,10 +117,7 @@ const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, position, onDis
   );
 };
 
-const variantConfig: Record<
-  ToastVariant,
-  { ring: string; icon: React.ElementType }
-> = {
+const variantConfig: Record<ToastVariant, { ring: string; icon: React.ElementType }> = {
   success: {
     ring: "bg-success/15 text-success ring-1 ring-inset ring-success/30",
     icon: CircleCheck,
@@ -209,7 +206,9 @@ const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss, fromTop }) => {
 
             <div className="min-w-0 flex-1 pt-0.5">
               {toast.title && (
-                <p className="text-sm font-medium tracking-tight leading-5 text-fg">{toast.title}</p>
+                <p className="text-sm font-medium tracking-tight leading-5 text-fg">
+                  {toast.title}
+                </p>
               )}
               {toast.description && (
                 <p className="mt-0.5 text-[13px] leading-relaxed text-fg-muted">
