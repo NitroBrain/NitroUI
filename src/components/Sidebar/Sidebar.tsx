@@ -474,7 +474,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           aria-hidden={isCollapsed || undefined}
         >
           <div className="min-h-0 overflow-hidden">
-            <div className="px-3 pb-2">{navHeader}</div>
+            <div className="px-3 pb-2 pt-2">{navHeader}</div>
           </div>
         </div>
       )}
