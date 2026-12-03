@@ -159,18 +159,20 @@ const Navbar: React.FC<NavbarProps> = ({
       }
     };
 
-    const onPointerDown = (e: PointerEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+    const onOutsideClick = (e: MouseEvent) => {
+      const nav = navRef.current;
+
+      if (nav && !e.composedPath().includes(nav)) {
         setIsOpen(false);
       }
     };
 
     document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("click", onOutsideClick);
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("click", onOutsideClick);
     };
   }, [isOpen]);
 
@@ -222,12 +224,19 @@ const Navbar: React.FC<NavbarProps> = ({
       ref={navRef}
       className={clsx(
         "relative w-full",
-        floating ? dockSurfaceStyles[surface] : barSurfaceStyles[surface],
         roundedStyles[rounded ?? (floating ? "2xl" : "none")],
         sticky && !floating && "sticky top-0 z-40",
         className,
       )}
     >
+      <div
+        aria-hidden="true"
+        className={clsx(
+          "pointer-events-none absolute inset-0 -z-10",
+          floating ? dockSurfaceStyles[surface] : barSurfaceStyles[surface],
+          roundedStyles[rounded ?? (floating ? "2xl" : "none")],
+        )}
+      />
       <div
         className={clsx(
           "flex items-center gap-3",
@@ -255,8 +264,7 @@ const Navbar: React.FC<NavbarProps> = ({
               <span
                 aria-hidden="true"
                 className={clsx(
-                  "pointer-events-none absolute left-0 top-0",
-                  floating ? "rounded-[10px]" : "rounded-lg",
+                  "pointer-events-none absolute left-0 top-0 rounded-lg",
                   variant === "text" ? "border border-transparent" : "ui-active",
                   indicator.animate &&
                     "transition-[transform,width,height,opacity] duration-500 ease-glide",
@@ -283,8 +291,8 @@ const Navbar: React.FC<NavbarProps> = ({
                     onClick={() => onItemClick?.(item)}
                     aria-current={active ? "page" : undefined}
                     className={clsx(
-                      "relative inline-flex items-center gap-2 border border-transparent text-[13px] transition-colors duration-300 ui-focus",
-                      floating ? "h-10 rounded-[10px] px-4" : "h-8 rounded-lg px-3",
+                      "relative inline-flex items-center gap-2 border border-transparent text-[13px] transition-colors duration-300 ui-focus rounded-lg cursor-pointer",
+                      floating ? "h-10 px-4" : "h-8 px-3",
                       active
                         ? "text-fg"
                         : "text-fg-subtle hover:bg-overlay/[0.04] hover:text-fg-soft",
@@ -351,21 +359,21 @@ const Navbar: React.FC<NavbarProps> = ({
           id={menuId}
           aria-hidden={!isOpen}
           className={clsx(
-            "absolute inset-x-0 top-full z-50 origin-top md:hidden",
+            "pointer-events-none absolute inset-x-0 top-full z-50 md:hidden",
             floating && "pt-2",
-            "transition-[transform,opacity] duration-300 ease-smooth motion-reduce:transition-none",
-            isOpen
-              ? "translate-y-0 scale-100 opacity-100"
-              : "pointer-events-none -translate-y-2 scale-[0.98] opacity-0",
           )}
         >
           <div>
             <div
               className={clsx(
-                "max-h-[calc(100dvh-6rem)] space-y-1 overflow-y-auto overscroll-contain p-3",
+                "max-h-[calc(100dvh-6rem)] origin-top space-y-1 overflow-y-auto overscroll-contain p-3",
+                "transition-[transform,opacity] duration-300 ease-smooth motion-reduce:transition-none",
                 floating
-                  ? "rounded-2xl border border-overlay/[0.08] bg-elevated/90 backdrop-blur-md shadow-[0_8px_20px_-6px_rgb(0_0_0/calc(var(--nb-shadow)*0.45))]"
-                  : "border-b border-line bg-surface/90 backdrop-blur-md shadow-[0_4px_16px_-6px_rgb(0_0_0/calc(var(--nb-shadow)*0.3))]",
+                  ? "rounded-2xl border border-overlay/[0.08] bg-elevated/85 backdrop-blur-xl shadow-[0_8px_20px_-6px_rgb(0_0_0/calc(var(--nb-shadow)*0.45))]"
+                  : "rounded-2xl border border-line bg-surface/85 backdrop-blur-xl shadow-[0_4px_16px_-6px_rgb(0_0_0/calc(var(--nb-shadow)*0.3))]",
+                isOpen
+                  ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
+                  : "pointer-events-none -translate-y-2 scale-[0.98] opacity-0",
                 mobileMenuClassName,
               )}
             >
@@ -395,12 +403,6 @@ const Navbar: React.FC<NavbarProps> = ({
                       clsx("h-4 w-4 shrink-0", active ? accentStyles[variant] : "text-fg-subtle"),
                     )}
                     <span className="flex-1">{item.label}</span>
-                    {active && (
-                      <span
-                        className={clsx("ui-dot !h-1.5 !w-1.5", accentStyles[variant])}
-                        aria-hidden="true"
-                      />
-                    )}
                   </a>
                 );
               })}
