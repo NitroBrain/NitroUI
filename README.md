@@ -1,66 +1,46 @@
-# Nitro UI
+
+# NitroUI
 
 ### Build beautiful interfaces. Ship faster.
 
-A modern React component library built with TypeScript and Tailwind CSS.
+A modern React component library built with TypeScript and Tailwind CSS. Designed for developers who value clean interfaces, flexibility, and a consistent design system.
 
-<img width="1855" height="982" alt="image" src="https://github.com/user-attachments/assets/9e065a56-6488-4bec-b017-c2605ef44fbc" />
+<img width="1855" height="982" alt="NitroUI component library preview" src="https://github.com/user-attachments/assets/9e065a56-6488-4bec-b017-c2605ef44fbc" />
 
 [![npm version](https://img.shields.io/npm/v/@nitrobrain/ui)](https://www.npmjs.com/package/@nitrobrain/ui)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
 
+## Why NitroUI?
+
+- **Ready-to-use components** - Build interfaces without starting from scratch.
+- **15 built-in themes** - Choose from a range of carefully designed color systems.
+- **Customizable geometry** - Configure squircle, rounded, and sharp corners.
+- **Tailwind CSS integration** - Use NitroUI with your existing Tailwind workflow.
+- **TypeScript support** - Fully typed components and props.
+- **Lightweight highlighting** - Optional Shiki integration with lazy loading.
+- **Responsive components** - Designed to work across desktop and mobile layouts.
+
 ## Installation
+
+Install NitroUI using your preferred package manager:
 
 ```bash
 npm install @nitrobrain/ui
+
 # or
 pnpm add @nitrobrain/ui
+
 # or
 yarn add @nitrobrain/ui
 ```
 
 Requires React 16.8 or newer.
 
-## Styles
+## Getting Started
 
-Pick one of the two setups.
-
-### Without Tailwind
-
-Import the prebuilt stylesheet once, at the root of your app:
-
-```tsx
-import "@nitrobrain/ui/styles.css";
-```
-
-It includes a small base reset (box sizing, borders, margins) so components render the same everywhere.
-
-### With Tailwind CSS 3.4
-
-Use the preset so NitroUI compiles into your own Tailwind build, with no duplicate reset and no class conflicts:
-
-```js
-// tailwind.config.js
-import nitroui from "@nitrobrain/ui/tailwind";
-
-export default {
-  presets: [nitroui],
-  content: ["./src/**/*.{js,ts,jsx,tsx}", "./node_modules/@nitrobrain/ui/dist/**/*.{js,mjs,cjs}"],
-};
-```
-
-```css
-/* your main CSS file */
-@import "@nitrobrain/ui/tailwind.css";
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-```
-
-## Quick Start
+Import the components you need:
 
 ```tsx
 import { Button, Card, Input } from "@nitrobrain/ui";
@@ -78,15 +58,65 @@ export default function App() {
 }
 ```
 
+## Styles
+
+Choose one of the following setups depending on your project.
+
+### Without Tailwind CSS
+
+Import the prebuilt stylesheet once at the root of your application:
+
+```tsx
+import "@nitrobrain/ui/styles.css";
+```
+
+It includes a small base reset covering box sizing, borders, and margins to help components render consistently.
+
+### With Tailwind CSS 3.4
+
+Use the NitroUI preset to integrate its styles into your existing Tailwind build.
+
+**1. Configure Tailwind**
+
+```js
+// tailwind.config.js
+import nitroui from "@nitrobrain/ui/tailwind";
+
+export default {
+  presets: [nitroui],
+  content: [
+    "./src/**/*.{js,ts,jsx,tsx}",
+    "./node_modules/@nitrobrain/ui/dist/**/*.{js,mjs,cjs}",
+  ],
+};
+```
+
+**2. Import NitroUI styles**
+
+```css
+/* Your main CSS file */
+@import "@nitrobrain/ui/tailwind.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+This setup avoids duplicating the base reset and helps prevent style conflicts.
+
 ## Themes
 
-Fifteen original themes ship built in:
+NitroUI includes 15 built-in themes.
 
-- **Core:** `dark` (default), `white`, `nitro`
-- **Dark:** `brain`, `cyberpunk`, `alien`, `farcry`, `aurora`, `volcano`, `abyss`, `synthwave`, `cosmos`
-- **Light:** `sky`, `desert`, `arctic`
+| Category | Themes |
+| --- | --- |
+| Core | `dark` (default), `white`, `nitro` |
+| Dark | `brain`, `cyberpunk`, `alien`, `farcry`, `aurora`, `volcano`, `abyss`, `synthwave`, `cosmos` |
+| Light | `sky`, `desert`, `arctic` |
 
-Set one with the `data-theme` attribute, the `ThemeToggle` component (`mode="segmented"` or `mode="dropdown"`), or the `useTheme` hook:
+### Changing themes
+
+You can change themes using the `data-theme` attribute, `ThemeToggle` component, or `useTheme` hook.
 
 ```tsx
 import { ThemeToggle, useTheme } from "@nitrobrain/ui";
@@ -97,133 +127,163 @@ function Header() {
 
 function DarkModeButton() {
   const { theme, setTheme } = useTheme();
-  return <button onClick={() => setTheme(theme === "dark" ? "white" : "dark")}>{theme}</button>;
+
+  return (
+    <button
+      onClick={() =>
+        setTheme(theme === "dark" ? "white" : "dark")
+      }
+    >
+      {theme}
+    </button>
+  );
 }
 ```
 
-To pick a theme without JavaScript, set it on the root element: `<html data-theme="white">`.
+You can also set a theme directly on the root HTML element:
 
-The choice is saved to `localStorage` and restored on import. If your CSS loads before JS, add this snippet to `<head>` to avoid an initial paint flash:
+```html
+<html data-theme="white">
+```
+
+The selected theme is saved to `localStorage` and restored on import.
+
+To prevent an initial theme flash before JavaScript loads, add this snippet inside `<head>`:
 
 ```html
 <script>
-  document.documentElement.dataset.theme = localStorage.getItem("nitro-ui-theme") || "dark";
+  document.documentElement.dataset.theme =
+    localStorage.getItem("nitro-ui-theme") || "dark";
 </script>
 ```
 
 ## Borders & Corners
 
-Components default to Apple-style continuous squircle corners (`corner-shape: squircle` where supported, gracefully falling back to `border-radius`). Configure corner geometry, radius scale, and border width via `data-corners` or CSS custom properties:
+NitroUI uses continuous squircle corners by default, with graceful fallback to standard `border-radius` where `corner-shape` is unsupported.
+
+Choose a corner preset using `data-corners`:
 
 ```html
-<!-- Presets: "apple" (default) | "round" | "sharp" -->
-<html data-corners="apple"></html>
+<!-- Available: apple (default), round, sharp -->
+<html data-corners="apple">
 ```
+
+Customize the geometry and radius scale with CSS custom properties:
 
 ```css
 :root {
   --nb-corner-shape: squircle;
+
   --nb-radius-xs: 0.375rem;
   --nb-radius-sm: 0.5rem;
   --nb-radius-md: 0.75rem;
   --nb-radius-lg: 1rem;
   --nb-radius-xl: 1.375rem;
   --nb-radius-2xl: 2rem;
+
   --nb-border-width: 1px;
 }
 ```
 
-## Code highlighting
+## Code Highlighting
 
-`CodeSnippet` highlights code with [shiki](https://shiki.style), which is an optional dependency. Install it to get syntax colors; without it, code renders as plain text.
+`CodeSnippet` supports syntax highlighting through [Shiki](https://shiki.style).
+
+Shiki is an optional dependency. Without it, code renders as plain text.
+
+Install it to enable syntax highlighting:
 
 ```bash
 npm install shiki
 ```
 
-Shiki loads lazily the first time a `CodeSnippet` renders, so apps that never use it don't pay for it.
+Shiki loads lazily when `CodeSnippet` first renders, so applications that do not use it do not incur the additional dependency cost.
 
 ## Components
 
+NitroUI provides components for common interface patterns, organized into the following categories.
+
 ### Layout & Navigation
 
-| Component      | Description                                             |
-| -------------- | ------------------------------------------------------- |
-| `Navbar`       | Top navigation bar                                      |
-| `BottomNavbar` | Mobile bottom navigation                                |
-| `Sidebar`      | Collapsible sidebar with sections, submenus, and badges |
-| `Breadcrumbs`  | Hierarchical page location trail                        |
-| `Tabs`         | Tabbed content panels                                   |
-| `Pagination`   | Page navigation controls                                |
-| `Footer`       | Site footer with sections, links, and socials           |
+| Component | Description |
+| --- | --- |
+| `Navbar` | Top navigation bar |
+| `BottomNavbar` | Mobile bottom navigation |
+| `Sidebar` | Collapsible sidebar with sections, submenus, and badges |
+| `Breadcrumbs` | Hierarchical page location trail |
+| `Tabs` | Tabbed content panels |
+| `Pagination` | Page navigation controls |
+| `Footer` | Site footer with sections, links, and socials |
 
 ### Data Display
 
-| Component      | Description                        |
-| -------------- | ---------------------------------- |
-| `Card`         | Versatile content container        |
-| `InfoCard`     | Metric / stat card                 |
-| `PostCard`     | Blog / article preview card        |
-| `SimpleTable`  | Lightweight HTML table wrapper     |
-| `KeyValueList` | Label–value pair list              |
-| `ListGroup`    | Styled list with optional actions  |
-| `Timeline`     | Vertical timeline of events        |
-| `Avatar`       | User avatar with fallback initials |
-| `Badge`        | Small status indicator pill        |
-| `Chip`         | Dismissible tag / filter chip      |
-| `StatusDot`    | Colored presence indicator dot     |
-| `NumberTicker` | Animated number counter            |
-| `CodeSnippet`  | Syntax-highlighted code block      |
+| Component | Description |
+| --- | --- |
+| `Card` | Versatile content container |
+| `InfoCard` | Metric and statistic card |
+| `PostCard` | Blog and article preview card |
+| `SimpleTable` | Lightweight HTML table wrapper |
+| `KeyValueList` | Label-value pair list |
+| `ListGroup` | Styled list with optional actions |
+| `Timeline` | Vertical timeline of events |
+| `Avatar` | User avatar with fallback initials |
+| `Badge` | Small status indicator pill |
+| `Chip` | Dismissible tag or filter chip |
+| `StatusDot` | Colored presence indicator |
+| `NumberTicker` | Animated number counter |
+| `CodeSnippet` | Syntax-highlighted code block |
 
 ### Feedback & Overlays
 
-| Component     | Description                      |
-| ------------- | -------------------------------- |
-| `Alert`       | Inline status messages           |
-| `Banner`      | Full-width notification banner   |
-| `Modal`       | Dialog overlay                   |
-| `Drawer`      | Slide-in panel                   |
-| `Tooltip`     | Hover label                      |
-| `EmptyState`  | Zero-data placeholder            |
-| `NotFound`    | Full-screen 404 route error page |
-| `ProgressBar` | Linear progress indicator        |
-| `Skeleton`    | Loading placeholder shimmer      |
+| Component | Description |
+| --- | --- |
+| `Alert` | Inline status messages |
+| `Banner` | Full-width notification banner |
+| `Modal` | Dialog overlay |
+| `Drawer` | Slide-in panel |
+| `Tooltip` | Hover label |
+| `EmptyState` | Zero-data placeholder |
+| `NotFound` | Full-screen 404 route error page |
+| `ProgressBar` | Linear progress indicator |
+| `Skeleton` | Loading placeholder shimmer |
 
 ### Forms & Controls
 
-| Component          | Description                     |
-| ------------------ | ------------------------------- |
-| `Button`           | Multi-variant action button     |
-| `IconButton`       | Icon-only button                |
-| `Input`            | Text input with label/error     |
-| `Select`           | Dropdown selector               |
-| `Switch`           | Toggle switch                   |
+| Component | Description |
+| --- | --- |
+| `Button` | Multi-variant action button |
+| `IconButton` | Icon-only button |
+| `Input` | Text input with label and error |
+| `Select` | Dropdown selector |
+| `Switch` | Toggle switch |
 | `SegmentedControl` | Mutually exclusive option group |
-| `Stepper`          | Multi-step form progress        |
+| `Stepper` | Multi-step form progress |
 
 ### Interactive
 
-| Component     | Description                                |
-| ------------- | ------------------------------------------ |
-| `Accordion`   | Expand/collapse content sections           |
-| `Carousel`    | Image / content slideshow                  |
-| `SpeedDial`   | Floating action menu                       |
+| Component | Description |
+| --- | --- |
+| `Accordion` | Expandable content sections |
+| `Carousel` | Image and content slideshow |
+| `SpeedDial` | Floating action menu |
 | `ThemeToggle` | Multi-theme segmented or dropdown switcher |
 
 ### Miscellaneous
 
-| Component | Description                      |
-| --------- | -------------------------------- |
+| Component | Description |
+| --- | --- |
 | `Divider` | Horizontal or vertical separator |
-| `Panel`   | Collapsible content panel        |
+| `Panel` | Collapsible content panel |
 
 ## Variants
 
-Most components accept a `variant` prop:
+Most components support a `variant` prop:
 
-`"primary"` · `"secondary"` · `"success"` · `"info"` · `"warning"` · `"danger"` · `"help"` · `"text"` · `"white"`
+`primary` · `secondary` · `success` · `info` · `warning` · `danger` · `help` · `text` · `white`
 
 ## Sidebar Example
+
+Build responsive application layouts using the `Sidebar` component.
 
 ```tsx
 import { Sidebar } from "@nitrobrain/ui";
@@ -239,7 +299,9 @@ const sections = [
   },
   {
     title: "System",
-    items: [{ id: "settings", label: "Settings", icon: Settings, href: "/settings" }],
+    items: [
+      { id: "settings", label: "Settings", icon: Settings, href: "/settings" },
+    ],
   },
 ];
 
@@ -252,25 +314,35 @@ export default function Layout() {
         onItemSelect={(id) => console.log("Navigated to", id)}
         collapsible
       />
+
       <main style={{ flex: 1 }}>...</main>
     </div>
   );
 }
 ```
 
-On screens narrower than `lg` (1024px), the sidebar turns into a slide-in drawer with its own compact top bar, so it works on mobile without a navbar. If your app already has a menu button, control the drawer yourself and hide the bar:
+On screens narrower than `lg` (1024px), the sidebar becomes a slide-in drawer with its own compact top bar.
+
+If your application already has a menu button, control the drawer yourself and hide the built-in mobile bar:
 
 ```tsx
 const [open, setOpen] = useState(false);
 
-<Sidebar sections={sections} mobileOpen={open} onMobileOpenChange={setOpen} mobileBar={false} />;
+<Sidebar
+  sections={sections}
+  mobileOpen={open}
+  onMobileOpenChange={setOpen}
+  mobileBar={false}
+/>;
 ```
 
-Use `mobileLayout="inline"` to keep the sidebar in the page flow on small screens instead.
+Use `mobileLayout="inline"` to keep the sidebar in the page flow on smaller screens.
 
 ## TypeScript
 
-All components are fully typed. Import prop types:
+All components are fully typed.
+
+Import component prop types and other exported types directly:
 
 ```ts
 import type {
