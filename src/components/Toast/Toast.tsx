@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useCallback, useState } from "react";
 import clsx from "clsx";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { Bell, CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
 
 import { ToastContext } from "./ToastContext";
 import type { ToastItem, ToastPosition, ToastVariant } from "./Toast.types";
@@ -117,12 +117,30 @@ const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, position, onDis
   );
 };
 
-const variantConfig: Record<ToastVariant, { accent: string }> = {
-  success: { accent: "text-success" },
-  error: { accent: "text-danger" },
-  warning: { accent: "text-warning" },
-  info: { accent: "text-info" },
-  default: { accent: "text-fg-subtle" },
+const variantConfig: Record<
+  ToastVariant,
+  { ring: string; icon: React.ElementType }
+> = {
+  success: {
+    ring: "bg-success/15 text-success ring-1 ring-inset ring-success/30",
+    icon: CircleCheck,
+  },
+  error: {
+    ring: "bg-danger/15 text-danger ring-1 ring-inset ring-danger/30",
+    icon: CircleAlert,
+  },
+  warning: {
+    ring: "bg-warning/15 text-warning ring-1 ring-inset ring-warning/30",
+    icon: TriangleAlert,
+  },
+  info: {
+    ring: "bg-info/15 text-info ring-1 ring-inset ring-info/30",
+    icon: Info,
+  },
+  default: {
+    ring: "bg-inset/80 text-fg-muted ring-1 ring-inset ring-line-strong",
+    icon: Bell,
+  },
 };
 
 interface ToastCardProps {
@@ -133,6 +151,7 @@ interface ToastCardProps {
 
 const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss, fromTop }) => {
   const cfg = variantConfig[toast.variant ?? "default"];
+  const Icon = cfg.icon;
   const [entered, setEntered] = useState(false);
 
   useEffect(() => {
@@ -152,7 +171,7 @@ const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss, fromTop }) => {
   return (
     <div
       className={clsx(
-        "grid w-[360px] max-w-[calc(100vw-2rem)] motion-reduce:transition-none",
+        "grid w-[380px] max-w-[calc(100vw-2rem)] motion-reduce:transition-none",
         toast.leaving
           ? "transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.4,0,1,1)]"
           : "transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
@@ -165,8 +184,8 @@ const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss, fromTop }) => {
             role="status"
             aria-live="polite"
             className={clsx(
-              "group pointer-events-auto relative flex w-full items-start gap-3",
-              "ui-elevated rounded-xl px-4 py-3.5",
+              "group pointer-events-auto relative flex w-full items-center gap-3 overflow-hidden",
+              "rounded-2xl border border-line-strong bg-elevated/80 px-3.5 py-3 shadow-float backdrop-blur-xl",
               "motion-reduce:transition-none",
               toast.leaving
                 ? "transition-[transform] duration-300 ease-[cubic-bezier(0.4,0,1,1)]"
@@ -178,16 +197,22 @@ const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss, fromTop }) => {
                   : "translate-y-3 scale-[0.96]",
             )}
           >
-            <span aria-hidden="true" className={clsx("flex h-5 shrink-0 items-center", cfg.accent)}>
-              <span className="ui-dot" />
+            <span
+              aria-hidden="true"
+              className={clsx(
+                "flex h-7 w-7 shrink-0 items-center justify-center rounded-full",
+                cfg.ring,
+              )}
+            >
+              <Icon className="h-3.5 w-3.5" />
             </span>
 
-            <div className="flex-1 min-w-0">
+            <div className="min-w-0 flex-1 pt-0.5">
               {toast.title && (
-                <p className="text-sm font-medium leading-5 text-fg">{toast.title}</p>
+                <p className="text-sm font-medium tracking-tight leading-5 text-fg">{toast.title}</p>
               )}
               {toast.description && (
-                <p className="mt-1 text-[13px] leading-relaxed text-fg-muted">
+                <p className="mt-0.5 text-[13px] leading-relaxed text-fg-muted">
                   {toast.description}
                 </p>
               )}
@@ -195,9 +220,7 @@ const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss, fromTop }) => {
                 <button
                   type="button"
                   onClick={toast.action.onClick}
-                  className={clsx(
-                    "mt-2.5 inline-flex h-7 items-center rounded-lg border border-line-strong bg-overlay/[0.04] px-2.5 text-xs font-medium text-fg-soft hover:bg-overlay/[0.08] hover:text-fg",
-                  )}
+                  className="mt-2.5 inline-flex h-7 items-center rounded-lg border border-line bg-inset px-2.5 text-xs font-medium text-fg-soft shadow-highlight ui-interactive ui-press ui-focus hover:border-line-strong hover:text-fg"
                 >
                   {toast.action.label}
                 </button>
@@ -208,7 +231,7 @@ const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss, fromTop }) => {
               type="button"
               onClick={() => onDismiss(toast.id)}
               aria-label="Dismiss"
-              className="-mr-1 shrink-0 rounded-md p-1 text-fg-subtle opacity-60 transition hover:bg-overlay/[0.06] hover:text-fg group-hover:opacity-100"
+              className="-mr-1 -mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-transparent text-fg-subtle ui-interactive ui-press ui-focus hover:border-line hover:bg-inset hover:text-fg"
             >
               <X className="h-3.5 w-3.5" />
             </button>
