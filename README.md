@@ -1,9 +1,14 @@
 # Nitro UI
 
-A minimal, modern React component library built with Tailwind CSS and TypeScript.
+### Build beautiful interfaces. Ship faster.
+
+A modern React component library built with TypeScript and Tailwind CSS.
 
 [![npm version](https://img.shields.io/npm/v/@nitrobrain/ui)](https://www.npmjs.com/package/@nitrobrain/ui)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+<img width="1855" height="982" alt="image" src="https://github.com/user-attachments/assets/9e065a56-6488-4bec-b017-c2605ef44fbc" />
+
 
 ---
 
