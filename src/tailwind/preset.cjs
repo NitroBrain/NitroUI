@@ -54,12 +54,12 @@ module.exports = {
       },
       borderRadius: {
         sm: "var(--nb-radius-xs, 0.375rem)",
-        DEFAULT: "var(--nb-radius-xl, 1.375rem)",
-        md: "var(--nb-radius-sm, 0.5rem)",
-        lg: "var(--nb-radius-md, 0.75rem)",
-        xl: "var(--nb-radius-lg, 1rem)",
-        "2xl": "var(--nb-radius-xl, 1.375rem)",
-        "3xl": "var(--nb-radius-2xl, 2rem)",
+        DEFAULT: "var(--nb-radius-sm, 0.625rem)",
+        md: "var(--nb-radius-md, 0.875rem)",
+        lg: "var(--nb-radius-lg, 1rem)",
+        xl: "var(--nb-radius-xl, 1.25rem)",
+        "2xl": "var(--nb-radius-2xl, 1.5rem)",
+        "3xl": "var(--nb-radius-3xl, 2rem)",
       },
       borderWidth: {
         DEFAULT: "var(--nb-border-width, 1px)",
