@@ -1,4 +1,3 @@
-
 # NitroUI
 
 ### Build beautiful interfaces. Ship faster.
@@ -84,10 +83,7 @@ import nitroui from "@nitrobrain/ui/tailwind";
 
 export default {
   presets: [nitroui],
-  content: [
-    "./src/**/*.{js,ts,jsx,tsx}",
-    "./node_modules/@nitrobrain/ui/dist/**/*.{js,mjs,cjs}",
-  ],
+  content: ["./src/**/*.{js,ts,jsx,tsx}", "./node_modules/@nitrobrain/ui/dist/**/*.{js,mjs,cjs}"],
 };
 ```
 
@@ -108,11 +104,11 @@ This setup avoids duplicating the base reset and helps prevent style conflicts.
 
 NitroUI includes 15 built-in themes.
 
-| Category | Themes |
-| --- | --- |
-| Core | `dark` (default), `white`, `nitro` |
-| Dark | `brain`, `cyberpunk`, `alien`, `farcry`, `aurora`, `volcano`, `abyss`, `synthwave`, `cosmos` |
-| Light | `sky`, `desert`, `arctic` |
+| Category | Themes                                                                                       |
+| -------- | -------------------------------------------------------------------------------------------- |
+| Core     | `dark` (default), `white`, `nitro`                                                           |
+| Dark     | `brain`, `cyberpunk`, `alien`, `farcry`, `aurora`, `volcano`, `abyss`, `synthwave`, `cosmos` |
+| Light    | `sky`, `desert`, `arctic`                                                                    |
 
 ### Changing themes
 
@@ -128,22 +124,14 @@ function Header() {
 function DarkModeButton() {
   const { theme, setTheme } = useTheme();
 
-  return (
-    <button
-      onClick={() =>
-        setTheme(theme === "dark" ? "white" : "dark")
-      }
-    >
-      {theme}
-    </button>
-  );
+  return <button onClick={() => setTheme(theme === "dark" ? "white" : "dark")}>{theme}</button>;
 }
 ```
 
 You can also set a theme directly on the root HTML element:
 
 ```html
-<html data-theme="white">
+<html data-theme="white"></html>
 ```
 
 The selected theme is saved to `localStorage` and restored on import.
@@ -152,8 +140,7 @@ To prevent an initial theme flash before JavaScript loads, add this snippet insi
 
 ```html
 <script>
-  document.documentElement.dataset.theme =
-    localStorage.getItem("nitro-ui-theme") || "dark";
+  document.documentElement.dataset.theme = localStorage.getItem("nitro-ui-theme") || "dark";
 </script>
 ```
 
@@ -165,7 +152,7 @@ Choose a corner preset using `data-corners`:
 
 ```html
 <!-- Available: apple (default), round, sharp -->
-<html data-corners="apple">
+<html data-corners="apple"></html>
 ```
 
 Customize the geometry and radius scale with CSS custom properties:
@@ -205,75 +192,75 @@ NitroUI provides components for common interface patterns, organized into the fo
 
 ### Layout & Navigation
 
-| Component | Description |
-| --- | --- |
-| `Navbar` | Top navigation bar |
-| `BottomNavbar` | Mobile bottom navigation |
-| `Sidebar` | Collapsible sidebar with sections, submenus, and badges |
-| `Breadcrumbs` | Hierarchical page location trail |
-| `Tabs` | Tabbed content panels |
-| `Pagination` | Page navigation controls |
-| `Footer` | Site footer with sections, links, and socials |
+| Component      | Description                                             |
+| -------------- | ------------------------------------------------------- |
+| `Navbar`       | Top navigation bar                                      |
+| `BottomNavbar` | Mobile bottom navigation                                |
+| `Sidebar`      | Collapsible sidebar with sections, submenus, and badges |
+| `Breadcrumbs`  | Hierarchical page location trail                        |
+| `Tabs`         | Tabbed content panels                                   |
+| `Pagination`   | Page navigation controls                                |
+| `Footer`       | Site footer with sections, links, and socials           |
 
 ### Data Display
 
-| Component | Description |
-| --- | --- |
-| `Card` | Versatile content container |
-| `InfoCard` | Metric and statistic card |
-| `PostCard` | Blog and article preview card |
-| `SimpleTable` | Lightweight HTML table wrapper |
-| `KeyValueList` | Label-value pair list |
-| `ListGroup` | Styled list with optional actions |
-| `Timeline` | Vertical timeline of events |
-| `Avatar` | User avatar with fallback initials |
-| `Badge` | Small status indicator pill |
-| `Chip` | Dismissible tag or filter chip |
-| `StatusDot` | Colored presence indicator |
-| `NumberTicker` | Animated number counter |
-| `CodeSnippet` | Syntax-highlighted code block |
+| Component      | Description                        |
+| -------------- | ---------------------------------- |
+| `Card`         | Versatile content container        |
+| `InfoCard`     | Metric and statistic card          |
+| `PostCard`     | Blog and article preview card      |
+| `SimpleTable`  | Lightweight HTML table wrapper     |
+| `KeyValueList` | Label-value pair list              |
+| `ListGroup`    | Styled list with optional actions  |
+| `Timeline`     | Vertical timeline of events        |
+| `Avatar`       | User avatar with fallback initials |
+| `Badge`        | Small status indicator pill        |
+| `Chip`         | Dismissible tag or filter chip     |
+| `StatusDot`    | Colored presence indicator         |
+| `NumberTicker` | Animated number counter            |
+| `CodeSnippet`  | Syntax-highlighted code block      |
 
 ### Feedback & Overlays
 
-| Component | Description |
-| --- | --- |
-| `Alert` | Inline status messages |
-| `Banner` | Full-width notification banner |
-| `Modal` | Dialog overlay |
-| `Drawer` | Slide-in panel |
-| `Tooltip` | Hover label |
-| `EmptyState` | Zero-data placeholder |
-| `NotFound` | Full-screen 404 route error page |
-| `ProgressBar` | Linear progress indicator |
-| `Skeleton` | Loading placeholder shimmer |
+| Component     | Description                      |
+| ------------- | -------------------------------- |
+| `Alert`       | Inline status messages           |
+| `Banner`      | Full-width notification banner   |
+| `Modal`       | Dialog overlay                   |
+| `Drawer`      | Slide-in panel                   |
+| `Tooltip`     | Hover label                      |
+| `EmptyState`  | Zero-data placeholder            |
+| `NotFound`    | Full-screen 404 route error page |
+| `ProgressBar` | Linear progress indicator        |
+| `Skeleton`    | Loading placeholder shimmer      |
 
 ### Forms & Controls
 
-| Component | Description |
-| --- | --- |
-| `Button` | Multi-variant action button |
-| `IconButton` | Icon-only button |
-| `Input` | Text input with label and error |
-| `Select` | Dropdown selector |
-| `Switch` | Toggle switch |
+| Component          | Description                     |
+| ------------------ | ------------------------------- |
+| `Button`           | Multi-variant action button     |
+| `IconButton`       | Icon-only button                |
+| `Input`            | Text input with label and error |
+| `Select`           | Dropdown selector               |
+| `Switch`           | Toggle switch                   |
 | `SegmentedControl` | Mutually exclusive option group |
-| `Stepper` | Multi-step form progress |
+| `Stepper`          | Multi-step form progress        |
 
 ### Interactive
 
-| Component | Description |
-| --- | --- |
-| `Accordion` | Expandable content sections |
-| `Carousel` | Image and content slideshow |
-| `SpeedDial` | Floating action menu |
+| Component     | Description                                |
+| ------------- | ------------------------------------------ |
+| `Accordion`   | Expandable content sections                |
+| `Carousel`    | Image and content slideshow                |
+| `SpeedDial`   | Floating action menu                       |
 | `ThemeToggle` | Multi-theme segmented or dropdown switcher |
 
 ### Miscellaneous
 
-| Component | Description |
-| --- | --- |
+| Component | Description                      |
+| --------- | -------------------------------- |
 | `Divider` | Horizontal or vertical separator |
-| `Panel` | Collapsible content panel |
+| `Panel`   | Collapsible content panel        |
 
 ## Variants
 
@@ -299,9 +286,7 @@ const sections = [
   },
   {
     title: "System",
-    items: [
-      { id: "settings", label: "Settings", icon: Settings, href: "/settings" },
-    ],
+    items: [{ id: "settings", label: "Settings", icon: Settings, href: "/settings" }],
   },
 ];
 
@@ -328,12 +313,7 @@ If your application already has a menu button, control the drawer yourself and h
 ```tsx
 const [open, setOpen] = useState(false);
 
-<Sidebar
-  sections={sections}
-  mobileOpen={open}
-  onMobileOpenChange={setOpen}
-  mobileBar={false}
-/>;
+<Sidebar sections={sections} mobileOpen={open} onMobileOpenChange={setOpen} mobileBar={false} />;
 ```
 
 Use `mobileLayout="inline"` to keep the sidebar in the page flow on smaller screens.
