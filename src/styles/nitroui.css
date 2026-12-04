@@ -54,7 +54,7 @@
   .ui-active {
     @apply text-fg;
     border: var(--nb-border-width, 1px) solid var(--nb-raise-border);
-    border-bottom-color: var(--nb-raise-border-b);
+    border-bottom-color: var(--nb-raise-border);
     background-color: rgb(from var(--nb-raise) r g b / var(--nb-raise-a));
   }
 
