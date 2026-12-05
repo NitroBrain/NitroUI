@@ -17,7 +17,7 @@ export const variantStyles: Record<Variant, VariantStyles> = {
   },
   white: {
     filled:
-      "text-fg border border-[var(--nb-raise-border)] border-b-[var(--nb-raise-border-b)] bg-[rgb(from_var(--nb-raise)_r_g_b_/_var(--nb-raise-a))] hover:bg-overlay/[0.11] focus-visible:ring-overlay/25",
+      "text-fg border border-[var(--nb-raise-border)] bg-[rgb(from_var(--nb-raise)_r_g_b_/_var(--nb-raise-a))] hover:bg-overlay/[0.11] focus-visible:ring-overlay/25",
     outlined:
       "text-fg-soft border border-line bg-transparent hover:bg-overlay/[0.05] hover:text-fg focus-visible:ring-overlay/25",
     badge: "bg-overlay/[0.06] text-fg-soft border border-overlay/[0.08]",

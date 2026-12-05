@@ -81,7 +81,7 @@ const Select: React.FC<SelectProps> = ({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         className={clsx(
-          "ui-control flex h-10 w-full items-center justify-between gap-2 px-3 text-left text-sm ui-interactive",
+          "ui-control flex h-10 w-full items-center justify-between gap-2 rounded-md px-3 text-left text-sm ui-interactive",
           isOpen && "border-line-strong bg-elevated ring-4 ring-overlay/[0.04]",
         )}
         onClick={() => setIsOpen((prev) => !prev)}
@@ -103,7 +103,7 @@ const Select: React.FC<SelectProps> = ({
         <div
           role="listbox"
           className={clsx(
-            "ui-elevated absolute left-0 right-0 z-30 max-h-72 origin-top overflow-auto p-1 z-1000",
+            "ui-elevated absolute left-0 right-0 z-30 flex max-h-72 origin-top flex-col gap-1 overflow-auto rounded-md p-1 z-1000",
             placement === "top"
               ? "bottom-full mb-1.5 origin-bottom animate-fade-down"
               : "top-full mt-1.5 origin-top animate-fade-up",
@@ -119,7 +119,7 @@ const Select: React.FC<SelectProps> = ({
                 role="option"
                 aria-selected={selected}
                 className={clsx(
-                  "flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm ui-interactive",
+                  "flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-sm ui-interactive",
                   selected
                     ? "bg-overlay/[0.06] text-fg"
                     : "text-fg-muted hover:bg-overlay/[0.04] hover:text-fg",
