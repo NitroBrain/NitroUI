@@ -224,7 +224,7 @@ export function DataTable<T extends Record<string, unknown>>({
                   key={col.key}
                   style={{ width: col.width }}
                   className={clsx(
-                    "px-4 text-left font-mono text-[11px] font-normal tracking-wide text-fg-subtle select-none",
+                    "px-4 text-left text-[11px] font-normal tracking-wide text-fg-subtle select-none",
                     compact ? "py-2" : "py-3",
                     col.align === "center" && "text-center",
                     col.align === "right" && "text-right",
@@ -323,7 +323,7 @@ export function DataTable<T extends Record<string, unknown>>({
                 setPageSize(Number(e.target.value));
                 setPage(1);
               }}
-              className="ui-control h-7 px-2 font-mono text-xs"
+              className="ui-control h-7 px-2 text-xs"
             >
               {pageSizeOptions.map((s) => (
                 <option key={s} value={s}>

@@ -24,7 +24,7 @@ export const SimpleTable = <T extends Record<string, React.ReactNode>>({
           {columns.map((column) => (
             <th
               key={String(column.key)}
-              className="px-4 py-3 font-mono text-[11px] font-normal tracking-wide"
+              className="px-4 py-3 text-[11px] font-normal tracking-wide"
             >
               {column.header}
             </th>

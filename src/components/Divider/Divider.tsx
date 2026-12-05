@@ -25,12 +25,7 @@ export const Divider: React.FC<DividerProps> = ({
   }
 
   return (
-    <div
-      className={clsx(
-        "flex w-full items-center gap-3 font-mono text-[11px] text-fg-subtle",
-        className,
-      )}
-    >
+    <div className={clsx("flex w-full items-center gap-3 text-[11px] text-fg-subtle", className)}>
       <span className="h-px flex-1 bg-line" />
       <span>{label}</span>
       <span className="h-px flex-1 bg-line" />

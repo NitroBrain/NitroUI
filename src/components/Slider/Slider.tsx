@@ -165,9 +165,7 @@ export const Slider: React.FC<SliderProps> = ({
                 style={{ left: `${toPercent(m.value)}%`, transform: "translateX(-50%)" }}
               >
                 <div className="h-1.5 w-px bg-line-strong" />
-                {m.label && (
-                  <span className="mt-1 font-mono text-[10px] text-fg-subtle">{m.label}</span>
-                )}
+                {m.label && <span className="mt-1 text-[10px] text-fg-subtle">{m.label}</span>}
               </div>
             ))}
           </div>
@@ -232,9 +230,7 @@ export const Slider: React.FC<SliderProps> = ({
               style={{ left: `${toPercent(m.value)}%`, transform: "translateX(-50%)" }}
             >
               <div className="h-1.5 w-px bg-line-strong" />
-              {m.label && (
-                <span className="mt-1 font-mono text-[10px] text-fg-subtle">{m.label}</span>
-              )}
+              {m.label && <span className="mt-1 text-[10px] text-fg-subtle">{m.label}</span>}
             </div>
           ))}
         </div>

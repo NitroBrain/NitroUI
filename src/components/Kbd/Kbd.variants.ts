@@ -38,7 +38,7 @@ export const KBD_KEY_MAP: Record<string, KeyDefinition> = {
 };
 
 export const baseKbdStyles =
-  "inline-flex items-center justify-center gap-0.5 whitespace-nowrap font-mono font-medium leading-none tabular-nums align-middle select-none transition-[color,background-color,border-color] duration-150";
+  "inline-flex items-center justify-center gap-0.5 whitespace-nowrap font-medium leading-none tabular-nums align-middle select-none transition-[color,background-color,border-color] duration-150";
 
 export const variantStyles: Record<KbdVariant, string> = {
   outline: "text-fg-soft border border-line-strong border-b-2 bg-elevated",

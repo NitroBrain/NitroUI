@@ -284,7 +284,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     if (typeof badgeProp === "number" || typeof badgeProp === "string") {
       if (inCollapsed) {
         return (
-          <span className="absolute -top-1 -right-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-primary px-1 font-mono text-[8px] font-medium leading-none text-primary-fg ring-2 ring-surface pointer-events-none">
+          <span className="absolute -top-1 -right-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-primary px-1 text-[8px] font-medium leading-none text-primary-fg ring-2 ring-surface pointer-events-none">
             {typeof badgeProp === "number" && badgeProp > 99 ? "99+" : badgeProp}
           </span>
         );
@@ -293,7 +293,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       return (
         <span
           className={clsx(
-            "ml-auto inline-flex shrink-0 items-center font-mono text-[11px] tabular-nums opacity-80",
+            "ml-auto inline-flex shrink-0 items-center text-[11px] tabular-nums opacity-80",
             theme.badge,
           )}
         >
@@ -319,7 +319,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         return (
           <span
             className={clsx(
-              "absolute -top-1 -right-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-elevated-2 px-1 font-mono text-[8px] leading-none ring-2 ring-surface pointer-events-none",
+              "absolute -top-1 -right-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-elevated-2 px-1 text-[8px] leading-none ring-2 ring-surface pointer-events-none",
               badgeProp.variant ? variantThemes[badgeProp.variant].badge : theme.badge,
             )}
           >
@@ -331,7 +331,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       return (
         <span
           className={clsx(
-            "ml-auto inline-flex shrink-0 items-center font-mono text-[11px] tabular-nums opacity-80",
+            "ml-auto inline-flex shrink-0 items-center text-[11px] tabular-nums opacity-80",
             badgeProp.variant ? variantThemes[badgeProp.variant].badge : theme.badge,
           )}
         >

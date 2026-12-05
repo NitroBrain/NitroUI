@@ -101,10 +101,7 @@ export const KbdGroup = forwardRef<HTMLDivElement, KbdGroupProps>(
           {items.map((child, index) => (
             <React.Fragment key={index}>
               {index > 0 && separator !== undefined && (
-                <span
-                  aria-hidden="true"
-                  className="select-none font-mono text-[10px] text-fg-faint"
-                >
+                <span aria-hidden="true" className="select-none text-[10px] text-fg-faint">
                   {separator}
                 </span>
               )}
@@ -129,10 +126,7 @@ export const KbdRoot = forwardRef<HTMLElement, KbdProps>(
             return (
               <React.Fragment key={index}>
                 {index > 0 && separator !== undefined && (
-                  <span
-                    aria-hidden="true"
-                    className="select-none font-mono text-[10px] text-fg-faint"
-                  >
+                  <span aria-hidden="true" className="select-none text-[10px] text-fg-faint">
                     {separator}
                   </span>
                 )}

@@ -16,7 +16,7 @@ export const KeyValueList: React.FC<KeyValueListProps> = ({ items, className = "
     {items.map((item) => (
       <div key={item.key} className="grid grid-cols-2 gap-3 px-4 py-3 text-sm">
         <dt className="text-fg-muted">{item.key}</dt>
-        <dd className="text-right font-mono text-[13px] tabular-nums text-fg-soft">{item.value}</dd>
+        <dd className="text-right text-[13px] tabular-nums text-fg-soft">{item.value}</dd>
       </div>
     ))}
   </dl>

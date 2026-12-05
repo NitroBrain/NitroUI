@@ -299,7 +299,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
 
           <div className="grid grid-cols-7 mb-1">
             {DAYS.map((d) => (
-              <div key={d} className="text-center font-mono text-[10px] text-fg-subtle py-1">
+              <div key={d} className="text-center text-[10px] text-fg-subtle py-1">
                 {d}
               </div>
             ))}
@@ -323,7 +323,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
                   onMouseEnter={() => rangeAnchor && setHoverDate(day)}
                   onMouseLeave={() => setHoverDate(null)}
                   className={clsx(
-                    "relative h-8 w-full font-mono text-xs tabular-nums transition-colors focus:outline-none",
+                    "relative h-8 w-full text-xs tabular-nums transition-colors focus:outline-none",
                     inRange && !selected && "bg-overlay/[0.06]",
                     isStart && !isEnd && "rounded-l-full",
                     isEnd && !isStart && "rounded-r-full",
