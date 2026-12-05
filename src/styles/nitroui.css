@@ -59,11 +59,11 @@
   }
 
   .ui-meta {
-    @apply font-mono text-xs tabular-nums text-fg-subtle;
+    @apply text-xs tabular-nums text-fg-subtle;
   }
 
   .ui-caption {
-    @apply font-mono text-[11px] text-fg-subtle;
+    @apply text-[11px] text-fg-subtle;
   }
 
   .ui-focus {
