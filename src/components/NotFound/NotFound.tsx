@@ -27,7 +27,6 @@ export interface NotFoundProps {
   showBack?: boolean;
   links?: NotFoundLink[];
   actions?: React.ReactNode;
-  brand?: React.ReactNode;
   fullScreen?: boolean;
   className?: string;
 }
@@ -46,7 +45,6 @@ export const NotFound: React.FC<NotFoundProps> = ({
   showBack = true,
   links,
   actions,
-  brand,
   fullScreen = true,
   className = "",
 }) => {
@@ -103,18 +101,10 @@ export const NotFound: React.FC<NotFoundProps> = ({
         className,
       )}
     >
-      {brand ? (
-        <header className="relative mx-auto flex w-full max-w-3xl items-center">
-          <div className="min-w-0">{brand}</div>
-        </header>
-      ) : (
-        <div aria-hidden="true" />
-      )}
-
       <section className="relative mx-auto my-auto flex w-full max-w-2xl flex-col items-center py-12 text-center">
         <div
           aria-label={`Error ${code}`}
-          className="select-none font-mono text-[clamp(4.75rem,15vw,9rem)] font-semibold leading-none tracking-[-0.04em] tabular-nums"
+          className="select-none text-[clamp(4.75rem,15vw,9rem)] font-semibold leading-none tracking-[-0.04em] tabular-nums"
         >
           {digits.map((char, idx) => (
             <span
@@ -127,7 +117,7 @@ export const NotFound: React.FC<NotFoundProps> = ({
         </div>
 
         {showPath && resolvedPath && (
-          <div className="mt-5 inline-flex max-w-full items-center gap-2 rounded-lg border border-line bg-inset px-3 py-1.5 font-mono text-xs">
+          <div className="mt-5 inline-flex max-w-full items-center gap-2 rounded-lg border border-line bg-inset px-3 py-1.5 text-xs">
             <span className="shrink-0 font-semibold text-primary">GET</span>
             <span className="truncate text-fg-soft" title={resolvedPath}>
               {resolvedPath}
@@ -177,7 +167,7 @@ export const NotFound: React.FC<NotFoundProps> = ({
                       <p className="mt-0.5 truncate text-xs text-fg-muted">{link.description}</p>
                     )}
                   </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-fg-subtle transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-fg-subtle transition-colors duration-150 group-hover:text-primary" />
                 </>
               );
 
