@@ -34,7 +34,9 @@
 
   @supports (corner-shape: squircle) {
     :where(
-      [class*="rounded-"]:not([class*="rounded-full"]):not([class*="rounded-none"]),
+      :is([class~="rounded"], [class*=":rounded"], [class*="!rounded"], [class*="rounded-"]):not(
+          [class*="rounded-full"]
+        ):not([class*="rounded-none"]),
       .ui-surface,
       .ui-surface-muted,
       .ui-elevated,
@@ -42,6 +44,38 @@
       .ui-active
     ) {
       corner-shape: var(--nb-corner-shape, squircle);
+    }
+  }
+
+  @supports not (corner-shape: squircle) {
+    :root:not([data-corners="sharp"]) {
+      --nb-radius-xs: 0.1875rem;
+      --nb-radius-sm: 0.25rem;
+      --nb-radius-md: 0.375rem;
+      --nb-radius-lg: 0.5rem;
+      --nb-radius-xl: 0.625rem;
+      --nb-radius-2xl: 0.875rem;
+    }
+
+    :where(
+      :is([class~="rounded"], [class*=":rounded"], [class*="!rounded"], [class*="rounded-"]):not(
+          [class*="rounded-full"]
+        ):not([class*="rounded-none"]),
+      .ui-surface,
+      .ui-surface-muted,
+      .ui-elevated,
+      .ui-control,
+      .ui-active
+    ) {
+      corner-shape: round;
+    }
+
+    :where(.ui-surface, .ui-surface-muted, .ui-elevated) {
+      border-radius: var(--nb-radius-2xl, 0.875rem);
+    }
+
+    .ui-control {
+      border-radius: var(--nb-radius-xl, 0.625rem);
     }
   }
 }
