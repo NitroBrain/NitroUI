@@ -1,4 +1,4 @@
-import { Github, Globe, Twitter } from "lucide-react";
+import { Bird, GitBranch, Globe } from "lucide-react";
 import type { Variant } from "../theme";
 import type { SidebarSocialLink, SidebarSurface, VariantTheme } from "./types";
 
@@ -34,8 +34,8 @@ export const variantThemes: Record<Variant, VariantTheme> = {
 };
 
 export const defaultSocialsList: SidebarSocialLink[] = [
-  { label: "GitHub", href: "https://github.com", icon: Github },
-  { label: "Twitter", href: "https://twitter.com", icon: Twitter },
+  { label: "GitHub", href: "https://github.com", icon: GitBranch },
+  { label: "Twitter", href: "https://twitter.com", icon: Bird },
   { label: "Website", href: "https://nitrobrain.dev", icon: Globe },
 ];
 
