@@ -35,6 +35,8 @@ const Navbar: React.FC<NavbarProps> = ({
   activeItemId,
   onItemClick,
   logo,
+  logoHref,
+  onLogoClick,
   startSlot,
   endSlot,
   search = false,
@@ -173,7 +175,19 @@ const Navbar: React.FC<NavbarProps> = ({
       >
         {logo && (
           <div className="flex min-w-0 shrink items-center pr-1">
-            <span className="truncate text-[15px] font-medium tracking-tight text-fg">{logo}</span>
+            {logoHref ? (
+              <a
+                href={safeHref(logoHref)}
+                onClick={onLogoClick}
+                className="inline-flex min-w-0 items-center truncate rounded-lg text-[15px] font-medium tracking-tight text-fg ui-focus"
+              >
+                {logo}
+              </a>
+            ) : (
+              <span className="truncate text-[15px] font-medium tracking-tight text-fg">
+                {logo}
+              </span>
+            )}
           </div>
         )}
 

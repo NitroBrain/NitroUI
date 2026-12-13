@@ -20,6 +20,8 @@ export interface NavbarProps {
   activeItemId?: string;
   onItemClick?: (item: NavItem) => void;
   logo?: React.ReactNode;
+  logoHref?: string;
+  onLogoClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
   startSlot?: React.ReactNode;
   endSlot?: React.ReactNode;
   search?: boolean;
