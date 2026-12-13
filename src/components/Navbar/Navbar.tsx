@@ -5,24 +5,9 @@ import { Kbd } from "../Kbd";
 import { useSlidingIndicator } from "../../utils/useSlidingIndicator";
 import { useDismissableLayer } from "../../utils/useDismissableLayer";
 import { safeHref } from "../../utils/safeHref";
-import type { NavItem, NavbarProps } from "./types";
+import { renderIcon } from "../../utils/renderIcon";
+import type { NavbarProps } from "./types";
 import { accentStyles, barSurfaceStyles, dockSurfaceStyles, roundedStyles } from "./styles";
-
-const renderIcon = (icon: NavItem["icon"], className: string) => {
-  if (!icon) {
-    return null;
-  }
-
-  if (
-    typeof icon === "function" ||
-    (typeof icon === "object" && icon !== null && "render" in icon)
-  ) {
-    const Icon = icon as React.ElementType;
-    return <Icon className={className} aria-hidden="true" />;
-  }
-
-  return <span className={clsx("inline-flex", className)}>{icon as React.ReactNode}</span>;
-};
 
 const Navbar: React.FC<NavbarProps> = ({
   variant = "primary",
