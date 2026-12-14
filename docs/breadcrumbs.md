@@ -26,12 +26,16 @@ import { Breadcrumbs } from "@nitrobrain/ui";
 
 - `items`: ordered trail of locations
 - each item can be clickable or static depending on whether it is the current page
-- separators are typically visual only and should not distract from the path
+- `icon`: optional leading icon for an item
+- `variant`: `"plain"` (default) or `"contained"` for a subtle inset route bar
+- `separator`: replaces the default chevron separator
+- `ariaLabel`: navigation landmark label, defaults to `"Breadcrumb"`
 
 ## Behavior
 
-- the last item represents the current page
+- the last item represents the current page and is rendered with `aria-current="page"`
 - parents are clickable when a destination exists
+- the trail stays on one line and scrolls horizontally when space is tight
 - the trail should stay short enough to scan at a glance
 
 ## Accessibility
@@ -44,6 +48,8 @@ import { Breadcrumbs } from "@nitrobrain/ui";
 
 - keep breadcrumbs visually light
 - they should provide structure without becoming the loudest thing on the page
+- the default trail uses compact pills, chevron separators, and a raised active item
+- use the contained variant when the trail sits over busy or scrolling page content
 - trim very deep paths or collapse them if the UI requires it
 
 ## Example
@@ -52,6 +58,19 @@ import { Breadcrumbs } from "@nitrobrain/ui";
 
 ```tsx
 <Breadcrumbs items={[{ label: "Projects" }, { label: "NitroUI" }, { label: "Accordion" }]} />
+```
+
+### Contained route bar
+
+```tsx
+<Breadcrumbs
+  variant="contained"
+  items={[
+    { label: "Workspace", href: "/", icon: House },
+    { label: "Design", href: "/design" },
+    { label: "Tokens" },
+  ]}
+/>
 ```
 
 ## Notes
