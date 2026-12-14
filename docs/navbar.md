@@ -28,7 +28,8 @@ import { Navbar } from "@nitrobrain/ui";
 - `activeItemId`: current item state
 - `search`: enables the search affordance
 - `searchValue` and `onSearchChange`: controlled search input
-- `logo`, `startSlot`, `endSlot`, and `userMenu`: header content slots
+- `logo`, `logoHref`, `onLogoClick`, `startSlot`, `endSlot`, and `userMenu`: header content slots
+- `logoHref` makes the logo a link (typically back to the home page)
 - `surface`, `rounded`, and `variant`: visual treatment
 
 ## Behavior
