@@ -27,5 +27,20 @@ export default defineConfig({
     globals: true,
     environment: "jsdom",
     setupFiles: "./setupTests.ts",
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "html", "lcov"],
+      reportsDirectory: "./coverage",
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: [
+        "src/**/*.test.{ts,tsx}",
+        "src/tests/**",
+        "src/**/*.d.ts",
+        "src/type/**",
+        "src/main.tsx",
+        "src/App.tsx",
+        "src/index.ts",
+      ],
+    },
   },
 });

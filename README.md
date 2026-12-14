@@ -367,6 +367,17 @@ import type {
 } from "@nitrobrain/ui";
 ```
 
+## Development
+
+```bash
+npm run test:unit      # run tests in watch mode
+npm run test:coverage  # run tests and report coverage
+```
+
+Coverage is collected with `@vitest/coverage-v8` and written to `coverage/`
+(text summary in the terminal, HTML report at `coverage/index.html`, and
+`lcov.info` for CI uploads).
+
 ## License
 
 [MIT](LICENSE) © NitroBrain
