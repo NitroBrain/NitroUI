@@ -30,6 +30,7 @@ import { KeyValueList } from "@nitrobrain/ui";
 ## Behavior
 
 - keys and values are visually aligned in a simple two-column layout
+- long values wrap inside their column instead of overflowing the surface
 - row spacing keeps the data scannable
 - the component works best for short, stable pieces of information
 
