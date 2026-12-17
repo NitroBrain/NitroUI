@@ -27,6 +27,7 @@ import { Carousel } from "@nitrobrain/ui";
 - `items`: array of slide content
 - `autoSlide`: optional automatic progression
 - `autoSlideInterval`: slide timing when auto slide is enabled
+- `fullWidth`: stretch the carousel to its container instead of the default narrow width
 
 ## Behavior
 
@@ -52,6 +53,12 @@ import { Carousel } from "@nitrobrain/ui";
 
 ```tsx
 <Carousel items={[<div key="1">Slide one</div>, <div key="2">Slide two</div>]} />
+```
+
+### Full width
+
+```tsx
+<Carousel fullWidth items={[<div key="1">Slide one</div>, <div key="2">Slide two</div>]} />
 ```
 
 ### Auto-rotating slides
