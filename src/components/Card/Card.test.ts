@@ -16,4 +16,24 @@ describe("Card", () => {
     expect(screen.getByText("A simple card")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Explore" })).toBeInTheDocument();
   });
+
+  it("renders custom actions and a stretched link", () => {
+    render(
+      React.createElement(Card, {
+        title: "Project",
+        description: "A project card",
+        href: "/projects/project",
+        actions: React.createElement("a", { href: "https://example.com" }, "External"),
+      }),
+    );
+
+    expect(screen.getByRole("link", { name: "Project" })).toHaveAttribute(
+      "href",
+      "/projects/project",
+    );
+    expect(screen.getByRole("link", { name: "External" })).toHaveAttribute(
+      "href",
+      "https://example.com",
+    );
+  });
 });
