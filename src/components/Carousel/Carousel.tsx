@@ -10,6 +10,7 @@ const Carousel: React.FC<CarouselProps> = ({
   autoSlide = false,
   autoSlideInterval = 3000,
   label = "Carousel",
+  fullWidth = false,
   className = "",
 }) => {
   const count = items?.length ?? 0;
@@ -130,7 +131,7 @@ const Carousel: React.FC<CarouselProps> = ({
 
         setIsFocused(false);
       }}
-      className={`group/carousel relative w-full min-w-0 max-w-3xl mx-auto ui-surface overflow-hidden [contain:inline-size] ${className}`}
+      className={`group/carousel relative w-full min-w-0 ui-surface overflow-hidden [contain:inline-size] ${fullWidth ? "max-w-none" : "max-w-3xl mx-auto"} ${className}`}
     >
       <div
         className="flex"

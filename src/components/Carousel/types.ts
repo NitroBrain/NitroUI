@@ -5,5 +5,6 @@ export interface CarouselProps {
   autoSlide?: boolean;
   autoSlideInterval?: number;
   label?: string;
+  fullWidth?: boolean;
   className?: string;
 }
