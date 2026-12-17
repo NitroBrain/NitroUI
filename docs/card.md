@@ -32,6 +32,9 @@ import { Card } from "@nitrobrain/ui";
 - `size`: compact, medium, or large padding and width presets
 - `orientation`: vertical or horizontal layout
 - `imageUrl`, `buttonLabel`, `onButtonClick`: optional media and action support
+- `actions`: custom footer content, such as multiple links or buttons
+- `href`, `linkComponent`, `linkLabel`, `external`: optional stretched link for the whole card
+- `showArrow`: show or hide the footer arrow affordance
 
 ## Behavior
 
@@ -39,6 +42,9 @@ import { Card } from "@nitrobrain/ui";
 - image support is optional and can be omitted without changing the layout structure
 - the action button sits in a footer row with an arrow affordance
 - `buttonLabel` defaults to "Learn More"; pass an empty string to show only the arrow
+- `actions` replaces the default action button in the footer row
+- `href` makes the whole card a link; `actions` stay above the stretched link
+- `linkComponent` lets an app pass its router link (for example Next.js `Link`)
 
 ## Accessibility
 
@@ -69,6 +75,22 @@ import { Card } from "@nitrobrain/ui";
   description="Version 1.0 is ready for production use."
   imageUrl="/release.png"
   buttonLabel="Read more"
+/>
+```
+
+### Action card
+
+```tsx
+<Card
+  title="NitroUI"
+  description="A typed React component library."
+  href="/projects/nitroui"
+  actions={
+    <>
+      <a href="https://ui.nitrobrain.dev">Live</a>
+      <a href="https://github.com/NitroUI">GitHub</a>
+    </>
+  }
 />
 ```
 
