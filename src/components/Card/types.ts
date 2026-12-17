@@ -14,6 +14,12 @@ export interface CardProps {
   imageUrl?: string;
   buttonLabel?: string;
   onButtonClick?: () => void;
+  actions?: React.ReactNode;
+  href?: string;
+  linkComponent?: React.ElementType;
+  linkLabel?: string;
+  external?: boolean;
+  showArrow?: boolean;
   className?: string;
   children?: React.ReactNode;
 }

@@ -18,6 +18,12 @@ const Card: React.FC<CardProps> = ({
   imageUrl,
   buttonLabel = "Learn More",
   onButtonClick,
+  actions,
+  href,
+  linkComponent: LinkComponent = "a",
+  linkLabel,
+  external = false,
+  showArrow = true,
   className = "",
   children,
 }) => {
@@ -66,22 +72,44 @@ const Card: React.FC<CardProps> = ({
 
         <div className="min-h-4 flex-1" aria-hidden="true" />
 
-        <div className="flex items-center justify-between gap-3 border-t border-line pt-3">
-          {buttonLabel ? (
-            <Button type="button" size="sm" variant="white" onClick={onButtonClick}>
-              {buttonLabel}
-            </Button>
-          ) : (
-            <span />
-          )}
-          <span
-            aria-hidden="true"
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-inset text-fg-subtle transition-colors duration-150 group-hover:border-line-strong group-hover:text-fg"
-          >
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </span>
-        </div>
+        {(actions || buttonLabel || showArrow) && (
+          <div className="flex items-center justify-between gap-3 border-t border-line pt-3">
+            {actions ? (
+              <div className="relative z-10 flex flex-wrap items-center gap-2">{actions}</div>
+            ) : buttonLabel ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="white"
+                onClick={onButtonClick}
+                className="relative z-10"
+              >
+                {buttonLabel}
+              </Button>
+            ) : (
+              <span />
+            )}
+            {showArrow && (
+              <span
+                aria-hidden="true"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-inset text-fg-subtle transition-colors duration-150 group-hover:border-line-strong group-hover:text-fg"
+              >
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
+            )}
+          </div>
+        )}
       </div>
+
+      {href && (
+        <LinkComponent
+          href={href}
+          aria-label={linkLabel ?? title}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
+          className="absolute inset-0 z-0 rounded-2xl ui-focus"
+        />
+      )}
     </article>
   );
 };
